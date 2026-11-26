@@ -44,10 +44,14 @@ Item {
     // A ring wave from the connected orbit: outward when a device connects,
     // inward when one leaves. Two waves, so a quick second edge still shows.
     function emitWave(outward) {
+        if (!world.scene.motion)
+            return;
         (waveA.busy ? waveB : waveA).fire(outward);
     }
 
     function pulseCore() {
+        if (!world.scene.motion)
+            return;
         core.pulse();
     }
 

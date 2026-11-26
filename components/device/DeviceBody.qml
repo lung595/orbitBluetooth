@@ -152,13 +152,19 @@ BodyState {
         motion.pop();
     }
     function celebrate() {
+        if (!body.scene.motion)
+            return;
         lockRing.lock();
         motion.pulseTether();
     }
     function release() {
+        if (!body.scene.motion)
+            return;
         lockRing.release();
     }
     function shake() {
+        if (!body.scene.motion)
+            return;
         motion.shake();
     }
     // Spirals into the black hole, then the scene hides it for good
