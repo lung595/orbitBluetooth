@@ -42,7 +42,7 @@ Item {
     readonly property real stroke: Math.max(hero ? 7 : 3, radius * (hero ? 0.085 : 0.12))
     readonly property real arcRadius: radius - stroke / 2 - 1
     readonly property bool dim: info.muted || !info.ready
-    readonly property color accent: paper.level(info.color)
+    readonly property color accent: info.color
     readonly property color tint: dim ? paper.fg(0.3) : accent
     // A readable ink on the accent
     readonly property color onAccent: accent.hslLightness > 0.55 ? "#101114" : "#FFFFFF"

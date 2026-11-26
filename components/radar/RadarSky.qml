@@ -27,8 +27,8 @@ Canvas {
     required property real actionsY
     required property real headerHeight
 
-    readonly property color tint: paper.level(colors[0])
-    readonly property color tint2: paper.level(colors[1] ?? fallback)
+    readonly property color tint: colors[0]
+    readonly property color tint2: colors[1] ?? fallback
     readonly property bool light: paper.light
 
     function rgba(c, a) {

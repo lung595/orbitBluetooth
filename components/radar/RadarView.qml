@@ -177,7 +177,7 @@ Item {
     MemberPalette {
         id: palette
         count: view.radar.members.length
-        bases: [view.night.primary, view.night.secondary, view.night.tertiary]
+        bases: view.paper.light ? [Theme.primary, Theme.secondary, Theme.tertiary] : [view.night.primary, view.night.secondary, view.night.tertiary]
     }
 
     RadarCard {
@@ -204,7 +204,7 @@ Item {
         opacity: view.cardIn
         paper: view.paper
         colors: palette.colors
-        fallback: view.night.tertiary
+        fallback: view.paper.light ? Theme.tertiary : view.night.tertiary
         places: view.places
         cx: view.cx
         cy: view.cy
