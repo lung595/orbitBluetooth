@@ -114,7 +114,7 @@ Item {
             border.width: 1.5
             border.color: fx.body.night.primary
             opacity: fx.body.phase === "connecting" ? 0.5 * Math.pow(1 - phase, 2) : 0
-            visible: opacity > 0.01
+            visible: fx.body.scene.motion && opacity > 0.01
         }
     }
 }
