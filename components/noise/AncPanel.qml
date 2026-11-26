@@ -191,10 +191,18 @@ Column {
             id: levelValue
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
+            // As wide as the largest value, so the track keeps its length while dragging
+            width: Math.ceil(levelMax.advanceWidth)
+            horizontalAlignment: Text.AlignRight
             text: Math.round(level.value)
             color: panel.ink
             font.pixelSize: Theme.fontSizeSmall
             font.weight: Font.DemiBold
+            TextMetrics {
+                id: levelMax
+                font: levelValue.font
+                text: String(level.max)
+            }
         }
         Item {
             id: track
