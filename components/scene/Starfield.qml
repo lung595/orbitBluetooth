@@ -53,6 +53,9 @@ Item {
             function onTintChanged() {
                 canvas.requestPaint();
             }
+            function onTint2Changed() {
+                canvas.requestPaint();
+            }
             function onDensityChanged() {
                 canvas.requestPaint();
             }
