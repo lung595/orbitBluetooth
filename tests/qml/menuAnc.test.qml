@@ -37,8 +37,10 @@ Item {
         function ancWatch(a, on) {
             service.watch(a, on);
         }
+        // The modes arrive after the menu opened, as from the helper
+        property var anc: null
         function ancFor(a) {
-            return null;
+            return anc;
         }
     }
     readonly property var body: ({
@@ -73,6 +75,20 @@ Item {
         },
         () => {
             tally.check("destroyed while open: the view is given back too", calls, ["00:00:00:00:00:01+", "00:00:00:00:00:01-"]);
+            // Opened near the bottom, then the modes arrive: the menu stays inside the scene
+            menu = menuMaker.createObject(fakeScene);
+            menu.popup(body, Qt.point(10, 280));
+            fakeScene.anc = {
+                "features": {
+                    "modes": ["nc", "ambient", "off"]
+                }
+            };
+        },
+        () => {
+            const panel = menu.children.find(c => c.width === 168);
+            tally.check("rows added after opening stay inside the scene", panel.y + panel.height <= fakeScene.height - 8 && panel.y >= 8, true);
+            menu.close();
+            menu.destroy();
         }
     ]
     property int at: 0

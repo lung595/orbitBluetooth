@@ -27,6 +27,7 @@ Item {
     property bool confirmForget: false
     // The group chooser is open in place of the entries
     property bool choosing: false
+    property point _at
 
     readonly property var entries: {
         const b = body;
@@ -51,10 +52,8 @@ Item {
     function popup(b, point) {
         confirmForget = false;
         choosing = false;
+        _at = point;
         body = b;
-        // Keep the menu inside the scene
-        panel.x = Math.max(8, Math.min(point.x, scene.width - panel.width - 8));
-        panel.y = Math.max(8, Math.min(point.y, scene.height - panel.height - 8));
         if (b.ancCapable)
             scene.ancWatch(b.address, true);   // fetch the current mode
         _watching = b.ancCapable ? b.address : "";
@@ -135,6 +134,9 @@ Item {
     Rectangle {
         id: panel
         visible: !menu.choosing
+        // Keep the menu inside the scene
+        x: Math.max(8, Math.min(menu._at.x, menu.scene.width - width - 8))
+        y: Math.max(8, Math.min(menu._at.y, menu.scene.height - height - 8))
         width: 168
         height: menu.entries.length * 32 + 10   // known before layout, for placement
         radius: 14
