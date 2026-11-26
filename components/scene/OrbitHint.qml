@@ -10,6 +10,8 @@ StyledText {
     required property int bodyCount   // device bodies in the orbit
 
     anchors.horizontalCenter: parent.horizontalCenter
+    width: Math.min(implicitWidth, parent.width - 96)
+    horizontalAlignment: Text.AlignHCenter
     anchors.bottom: parent.bottom
     anchors.bottomMargin: hint.scene.glass ? Math.round(hint.scene.height * 0.1) : Theme.spacingS
     opacity: hint.scene.cardOpen ? 0 : hint.text ? 0.6 : 0
