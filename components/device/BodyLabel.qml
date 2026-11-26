@@ -83,7 +83,7 @@ Item {
             visible: !caption.body.charging && !(caption.body.minutesLeft > 0) && caption.body.connected && caption.body.scene.sinceFor(caption.body.address) > 0 && !(caption.body.charge?.minutesToFull > 0)
             text: Catalog.formatDuration(caption.body.scene.now - caption.body.scene.sinceFor(caption.body.address))
             color: Theme.withAlpha(caption.body.night.primary, 0.75)
-            font.family: "monospace"
+            isMonospace: true
             font.pixelSize: Math.max(8, Math.round(caption.body.diameter * 0.17))
         }
     }

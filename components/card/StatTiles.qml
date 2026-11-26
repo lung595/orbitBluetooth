@@ -44,7 +44,7 @@ Row {
                     horizontalAlignment: Text.AlignHCenter
                     text: modelData.value
                     color: tiles.ink
-                    font.family: "monospace"
+                    isMonospace: true
                     font.pixelSize: Theme.fontSizeSmall
                     font.weight: Font.Medium
                 }
