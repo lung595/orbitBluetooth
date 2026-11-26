@@ -4,6 +4,7 @@ import qs.Widgets
 import "../device"
 import "../device/DeviceCatalog.js" as Catalog
 import "../together/Member.js" as Member
+import "../together/Wired.js" as Wired
 
 // What the black hole holds: the hidden devices (Bluetooth ones and wired
 // outputs, hidden from the group chooser), each with a "Show" button that spits
@@ -159,7 +160,7 @@ Item {
                         visible: row.wired
                         x: 13
                         anchors.verticalCenter: parent.verticalCenter
-                        name: "cable"
+                        name: Wired.ICONS.other
                         size: 20
                         color: card.paper.fg(0.75)
                     }
