@@ -14,11 +14,17 @@ StyledText {
     horizontalAlignment: Text.AlignHCenter
     anchors.bottom: parent.bottom
     anchors.bottomMargin: hint.scene.glass ? Math.round(hint.scene.height * 0.1) : Theme.spacingS
-    opacity: hint.scene.cardOpen ? 0 : hint.text ? 0.6 : 0
+    opacity: hint.scene.cardOpen ? 0 : hint.live ? 0.6 : 0
     color: "white"
     font.pixelSize: Theme.fontSizeSmall - 1
     font.letterSpacing: 0.4
-    text: {
+    // The last hint shown, so it fades out with its words on
+    property string last: ""
+    onLiveChanged: if (live)
+        last = live
+    Component.onCompleted: last = live
+    text: live || last
+    readonly property string live: {
         const b = hint.scene.dragBody;
         if (b && b.hideArmed)
             return hint.scene.together.isMember(b.address) ? "It listens together: pull it out of the group first" : "Release to hide";

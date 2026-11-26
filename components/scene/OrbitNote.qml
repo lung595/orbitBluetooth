@@ -13,6 +13,11 @@ Rectangle {
     required property var scene
     // { title, hint, anchor }: set by scene.explain(), null when gone
     readonly property var info: scene.note
+    // The last note shown, so the card keeps its words while it fades out
+    property var last: null
+    onInfoChanged: if (info)
+        last = info
+    Component.onCompleted: last = info
 
     visible: opacity > 0.01
     opacity: info ? 1 : 0
@@ -53,14 +58,14 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 1
             StyledText {
-                text: note.info ? note.info.title : ""
+                text: note.last ? note.last.title : ""
                 width: Math.min(implicitWidth, note.parent.width - 96)
                 font.pixelSize: Theme.fontSizeSmall
                 font.weight: Font.Medium
                 color: note.scene.night.ink(0.9)
             }
             StyledText {
-                text: note.info ? note.info.hint : ""
+                text: note.last ? note.last.hint : ""
                 width: Math.min(implicitWidth, note.parent.width - 96)
                 font.pixelSize: Theme.fontSizeSmall - 1
                 color: note.scene.night.ink(0.6)
@@ -68,7 +73,7 @@ Rectangle {
         }
         GuideLink {
             anchors.verticalCenter: parent.verticalCenter
-            anchor: note.info ? note.info.anchor : ""
+            anchor: note.last ? note.last.anchor : ""
             color: note.scene.night.ink(0.6)
             hoverColor: note.scene.night.primary
         }

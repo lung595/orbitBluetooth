@@ -4,7 +4,8 @@ import "components/scene"
 // Test of the hint under the orbit: its longest line (a connected device
 // dragged while it could join a group) stays inside the desktop widget's
 // default width (440) and wraps onto centred lines, instead of running past
-// both edges. A short hint keeps its own width. Run with tests/qml/run.sh.
+// both edges. A short hint keeps its own width, and a hint that goes away
+// fades out with its words still on. Run with tests/qml/run.sh.
 Item {
     id: h
     width: 440
@@ -51,6 +52,8 @@ Item {
         fake.dragBody = null;
         hint.bodyCount = 0;
         tally.check("a short hint keeps its own width", [hint.text, hint.width === hint.implicitWidth, hint.lineCount], ["Tap the center to scan", true, 1]);
+        hint.bodyCount = 2;
+        tally.check("a hint that goes away keeps its words while it fades", [hint.text, hint.opacity < 0.6], ["Tap the center to scan", true]);
         tally.finish();
     }
 }
