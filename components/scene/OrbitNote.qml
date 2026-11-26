@@ -54,12 +54,14 @@ Rectangle {
             spacing: 1
             StyledText {
                 text: note.info ? note.info.title : ""
+                width: Math.min(implicitWidth, note.parent.width - 96)
                 font.pixelSize: Theme.fontSizeSmall
                 font.weight: Font.Medium
                 color: note.scene.night.ink(0.9)
             }
             StyledText {
                 text: note.info ? note.info.hint : ""
+                width: Math.min(implicitWidth, note.parent.width - 96)
                 font.pixelSize: Theme.fontSizeSmall - 1
                 color: note.scene.night.ink(0.6)
             }
