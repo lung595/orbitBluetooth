@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Common
 
 // The scope's own screen behind the picture (PolarScope): a faint glow,
 // guide rings and the L / R lines, like an Ozone-style goniometer.
@@ -23,6 +24,12 @@ Canvas {
             gridCanvas.requestPaint();
         }
         function onDeviceColorChanged() {
+            gridCanvas.requestPaint();
+        }
+    }
+    Connections {
+        target: Theme
+        function onFontFamilyChanged() {
             gridCanvas.requestPaint();
         }
     }
@@ -61,7 +68,7 @@ Canvas {
             ctx.stroke();
         }
         ctx.fillStyle = ink(0.32);
-        ctx.font = "600 " + Math.max(9, Math.round(scope.outer * 0.075)) + "px sans-serif";
+        ctx.font = "600 " + Math.max(9, Math.round(scope.outer * 0.075)) + "px '" + Theme.fontFamily + "'";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         for (const [deg, t] of [[225, "L"], [315, "R"]]) {
