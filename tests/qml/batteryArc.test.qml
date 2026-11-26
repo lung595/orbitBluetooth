@@ -1,11 +1,12 @@
 import QtQuick
+import QtQuick.Shapes
 import "components/device"
 import "components/scene"
 
 // Test of the battery arc around a device's disc (BodyArcs): its colour drifts
 // from the theme's red through its amber to its green as the level climbs, a
 // point of level moves it, and it keeps a colour of its own while the device
-// charges. The colours are the scene's (NightColors); the body is a stand-in
+// charges, and the noise-control halo keeps its mode's look while it fades out. The colours are the scene's (NightColors); the body is a stand-in
 // with only what the arcs read. Run with tests/qml/run.sh.
 Item {
     id: h
@@ -78,6 +79,11 @@ Item {
         tally.check("and not the green of a full battery", same(tint(100, true), green), false);
         tally.check("a device that stops charging gets its level's colour back", same(tint(100), green), true);
 
+        // The noise-control halo keeps the look of the mode it leaves while it fades
+        const halo = arcs.children.find(c => "shownMode" in c);
+        fake.ancMode = "ambient";
+        fake.ancMode = "off";
+        tally.check("an ambient halo fading out stays dashed", [halo.shownMode, halo.data.filter(p => "strokeStyle" in p)[0].strokeStyle], ["ambient", ShapePath.DashLine]);
         tally.finish();
     }
 }

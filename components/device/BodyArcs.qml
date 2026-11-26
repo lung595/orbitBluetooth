@@ -52,6 +52,12 @@ Item {
         visible: opacity > 0
         preferredRendererType: Shape.CurveRenderer
         readonly property real r: width / 2 - 1.5
+        // The last mode that was on, so the fade-out keeps its look
+        readonly property string liveMode: arcs.body.ancMode
+        property string shownMode: ""
+        onLiveModeChanged: if (liveMode && liveMode !== "off")
+            shownMode = liveMode
+        Component.onCompleted: shownMode = liveMode
         Behavior on opacity {
             enabled: arcs.body.scene.motion
             NumberAnimation {
@@ -60,9 +66,9 @@ Item {
         }
 
         ShapePath {
-            strokeColor: Theme.withAlpha(arcs.body.night.primary, arcs.body.ancMode === "nc" ? 0.75 : 0.6)
+            strokeColor: Theme.withAlpha(arcs.body.night.primary, ancHalo.shownMode === "nc" ? 0.75 : 0.6)
             strokeWidth: 1.5
-            strokeStyle: arcs.body.ancMode === "ambient" ? ShapePath.DashLine : ShapePath.SolidLine
+            strokeStyle: ancHalo.shownMode === "ambient" ? ShapePath.DashLine : ShapePath.SolidLine
             dashPattern: [1.5, 3]
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
@@ -76,7 +82,7 @@ Item {
             }
         }
         ShapePath {
-            strokeColor: arcs.body.ancMode === "adaptive" ? Theme.withAlpha(arcs.body.night.primary, 0.35) : "transparent"
+            strokeColor: ancHalo.shownMode === "adaptive" ? Theme.withAlpha(arcs.body.night.primary, 0.35) : "transparent"
             strokeWidth: 1
             fillColor: "transparent"
             PathAngleArc {
