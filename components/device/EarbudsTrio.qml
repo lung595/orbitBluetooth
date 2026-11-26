@@ -117,6 +117,7 @@ Item {
             // The card is paper: the theme's own colours, not the night sky's
             startColor: Theme.primary
             endColor: trio.night.chargingTheme
+            railColor: trio.paper.ink
             whiteCore: trio.paper.light ? 0 : 1
             running: trio.animate
             time: trio.time
