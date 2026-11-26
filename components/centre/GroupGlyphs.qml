@@ -71,7 +71,14 @@ Item {
     // Made only while it is asked for: nothing waits at rest
     Loader {
         active: glyphs.named
-        x: (row.width - width) / 2
+        // Centred on the row, but kept inside the clipped scene like the row is
+        // (glyphs.x and parent.x are read so this follows the callers' clamp)
+        x: {
+            glyphs.x;
+            glyphs.parent.x;
+            const left = glyphs.mapToItem(glyphs.scene, 0, 0).x;
+            return Math.max(8 - left, Math.min(glyphs.scene.width - 8 - left - width, (row.width - width) / 2));
+        }
         y: glyphs.above ? -height - 4 : row.height + 4
         sourceComponent: Rectangle {
             implicitWidth: lines.implicitWidth + 14

@@ -130,6 +130,12 @@ Item {
                 tally.check("Fedora's view: the group is smaller, so are its discs", icons.disc < scene.coreSize * 0.34 + 0.5, true);
                 tally.check("the icons clear Fedora's disc and the group's ring (P183)", h.around().map(circle => h.clearance(b, circle) > 0), [true, true]);
                 tally.check("over the group on the far side of the ring, under it on the near side", b.y > c.group.y, c.group.depth >= 0);
+                // The row kept just off the left edge, as the callers' clamp does
+                icons.x += 8 - h.box(icons).x;
+                icons.named = true;
+                const tip = h.box(h.drawn(icons)[0].parent.parent);
+                tally.check("the names' tip stays inside the clipped scene", [tip.x >= 7.5, tip.x + tip.w <= scene.width - 7.5], [true, true]);
+                icons.named = false;
                 scene.centre.release();
             }
         },
