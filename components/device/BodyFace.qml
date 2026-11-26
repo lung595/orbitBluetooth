@@ -28,6 +28,7 @@ Item {
             color: Theme.withAlpha(face.body.night.primary, 0.07)
             opacity: face.body.connected && !face.body.focused ? 1 : 0
             Behavior on opacity {
+                enabled: face.body.scene.motion
                 NumberAnimation {
                     duration: 500
                 }
@@ -43,6 +44,7 @@ Item {
             color: Theme.withAlpha(face.body.night.primary, 0.05)
             opacity: face.body.focused ? 1 : 0
             Behavior on opacity {
+                enabled: face.body.scene.motion
                 NumberAnimation {
                     duration: 400
                 }
@@ -54,6 +56,7 @@ Item {
             radius: width / 2
             opacity: face.body.focused ? 0 : 1
             Behavior on opacity {
+                enabled: face.body.scene.motion
                 NumberAnimation {
                     duration: 260
                 }
@@ -63,6 +66,7 @@ Item {
             border.color: face.body.armed && face.body.holding ? Theme.withAlpha(face.body.night.error, 0.8) : face.body.armed ? Theme.withAlpha(face.body.night.primary, 0.9) : face.body.connected ? face.body.night.connectedEdge : Qt.rgba(1, 1, 1, face.body.dormant ? 0.11 : 0.17)
 
             Behavior on color {
+                enabled: face.body.scene.motion
                 ColorAnimation {
                     duration: 350
                 }
@@ -82,7 +86,7 @@ Item {
         // A copy's colour follows its depth every frame: only the others change
         // it in steps
         Behavior on color {
-            enabled: face.body.role !== "copy"
+            enabled: face.body.role !== "copy" && face.body.scene.motion
             ColorAnimation {
                 duration: 300
             }

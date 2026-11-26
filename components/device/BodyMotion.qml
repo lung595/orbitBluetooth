@@ -38,13 +38,13 @@ Item {
     SequentialAnimation {
         id: focusGrow
         PauseAnimation {
-            duration: 140
+            duration: motion.body.scene.motion ? 140 : 0
         }
         NumberAnimation {
             target: motion.body
             property: "focusScale"
             to: motion.body.scene.focusGlyphScale
-            duration: 520
+            duration: motion.body.scene.motion ? 520 : 0
             easing.type: Easing.OutBack
             easing.overshoot: 1.1
         }
@@ -54,7 +54,7 @@ Item {
         target: motion.body
         property: "focusScale"
         to: 1
-        duration: 340
+        duration: motion.body.scene.motion ? 340 : 0
         easing.type: Easing.OutCubic
     }
     Connections {

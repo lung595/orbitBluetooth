@@ -52,6 +52,7 @@ BodyState {
     property real swallowScale: 1
     property real hideMix: hideArmed ? 0.7 : 1
     Behavior on hideMix {
+        enabled: body.scene.motion
         NumberAnimation {
             duration: 180
             easing.type: Easing.OutCubic
@@ -75,6 +76,7 @@ BodyState {
     // transitions are smoothed; per-frame depth changes stay unanimated.
     property real slotMix: inSlot ? 1 : 0
     Behavior on slotMix {
+        enabled: body.scene.motion
         NumberAnimation {
             duration: 320
             easing.type: Easing.OutCubic
@@ -82,6 +84,7 @@ BodyState {
     }
     property real hoverScale: hovered || dragging ? 1.07 : 1
     Behavior on hoverScale {
+        enabled: body.scene.motion
         NumberAnimation {
             duration: 180
             easing.type: Easing.OutCubic
@@ -91,6 +94,7 @@ BodyState {
     // Connected devices shrink by 15%: the ring stays airy with several of them
     property real connectedMix: connected ? 0.85 : 1
     Behavior on connectedMix {
+        enabled: body.scene.motion
         NumberAnimation {
             duration: 420
             easing.type: Easing.OutCubic
@@ -127,6 +131,7 @@ BodyState {
     opacity: leaving ? 0 : (spawned ? 1 : 0) * ((scene.cardOpen && !focused) ? 0.1 : 1) * (inSlot ? 1 : dormant ? 0.75 : 0.8 + 0.2 * signal)
 
     Behavior on opacity {
+        enabled: body.scene.motion
         NumberAnimation {
             duration: 380
             easing.type: Easing.OutCubic
