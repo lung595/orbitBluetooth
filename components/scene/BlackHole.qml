@@ -66,7 +66,7 @@ Item {
         // Lensing needs an opaque sky to redraw; the desktop's sky is
         // see-through (redrawing it would leave a grey disc), so it is off there
         readonly property real lens: hole.scene.glass ? 0 : 1
-        readonly property color backdrop: "#06070b"
+        readonly property color backdrop: hole.night.sky
         // Both shaders share one uniform block: switching style is just this
         fragmentShader: hole.scene.prefs.holeStyle === "tesseract" ? Qt.resolvedUrl("../../shaders/tesseract.frag.qsb") : Qt.resolvedUrl("../../shaders/gargantua.frag.qsb")
 

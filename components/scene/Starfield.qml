@@ -32,11 +32,11 @@ Item {
         gradient: Gradient {
             GradientStop {
                 position: 0
-                color: Qt.tint("#07080c", Theme.withAlpha(root.tint2, 0.06))
+                color: Qt.tint(root.night.sky, Theme.withAlpha(root.tint2, 0.06))
             }
             GradientStop {
                 position: 1
-                color: Qt.tint("#040407", Theme.withAlpha(root.tint, 0.05))
+                color: Qt.tint(root.night.skyDeep, Theme.withAlpha(root.tint, 0.05))
             }
         }
     }
