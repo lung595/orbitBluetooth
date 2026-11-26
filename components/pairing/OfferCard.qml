@@ -14,7 +14,8 @@ Rectangle {
     anchors.bottom: parent.bottom
     anchors.bottomMargin: (scene.glass ? Math.round(scene.height * 0.1) : Theme.spacingS) + Theme.spacingXL
     width: Math.min(parent.width - Theme.spacingL * 2, offerRow.implicitWidth + Theme.spacingL * 2)
-    height: Theme.fontSizeSmall + Theme.spacingXL
+    // A long name wraps (its width is capped): the pill grows to hold it
+    height: Math.max(Theme.fontSizeSmall + Theme.spacingXL, offerRow.implicitHeight + Theme.spacingM)
     radius: height / 2
     color: scene.night.smoke(0.8)
     border.width: 1

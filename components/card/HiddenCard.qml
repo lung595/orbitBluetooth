@@ -144,7 +144,8 @@ Item {
                     readonly property bool wired: Member.isWired(modelData)
 
                     width: content.width
-                    height: 44
+                    // A long name wraps: the row grows to keep the status line in it
+                    height: Math.max(44, info.implicitHeight + 10)
                     radius: 14
                     color: rowArea.containsMouse ? card.paper.fg(0.06) : card.paper.fg(0.03)
 
@@ -174,6 +175,7 @@ Item {
                         stroke: 1.4
                     }
                     Column {
+                        id: info
                         anchors.left: glyph.right
                         anchors.leftMargin: 12
                         anchors.right: showBtn.left
