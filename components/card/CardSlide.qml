@@ -18,12 +18,14 @@ Item {
     visible: opacity > 0.01
 
     Behavior on y {
+        enabled: slide.scene.motion
         NumberAnimation {
             duration: 480
             easing.type: Easing.OutCubic
         }
     }
     Behavior on opacity {
+        enabled: slide.scene.motion
         NumberAnimation {
             duration: 300
         }
