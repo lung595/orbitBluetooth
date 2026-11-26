@@ -29,9 +29,6 @@ var SECTIONS = [
 // until the user opens it
 var HIDDEN = { "id": "hidden", "title": "Hidden" };
 
-// A wired output is drawn by how it is connected (Wired.kindOf)
-var WIRED_ICONS = { "usb": "usb", "hdmi": "settings_input_hdmi", "analog": "speaker", "other": "cable" };
-
 // A Bluetooth device is drawn by the kind of its glyph (DeviceCatalog); the
 // kinds that play sound have a picture of their own, the rest the generic one
 var BLUETOOTH_ICONS = {
@@ -122,9 +119,10 @@ function _offered(input, members) {
         seen[id] = true;
         out.push({ "section": section, "id": id, "label": Wired.labelOf(label), "icon": icon, "why": why });
     };
+    // A wired output is drawn by how it is connected (Wired.kindOf)
     for (const w of Array.isArray(input.wired) ? input.wired : [])
         if (w && typeof w === "object")
-            offer("wired", _token(w.sink, "wired"), w.label, WIRED_ICONS[Wired.kindOf(w)], true);
+            offer("wired", _token(w.sink, "wired"), w.label, Wired.iconOf(Wired.kindOf(w)), true);
     for (const b of Array.isArray(input.bluetooth) ? input.bluetooth : []) {
         if (!b || typeof b !== "object")
             continue;
@@ -140,7 +138,7 @@ function _offered(input, members) {
 function _hiddenRows(store, members, known) {
     return Hidden.entries(store).filter(e => members.indexOf(e.id) < 0).map(e => {
         const seen = known[e.id];
-        const fallback = Member.isWired(e.id) ? WIRED_ICONS.other : FALLBACK_ICON;
+        const fallback = Member.isWired(e.id) ? Wired.ICONS.other : FALLBACK_ICON;
         return {
             "section": HIDDEN.id, "id": e.id, "label": seen ? seen.label : Wired.labelOf(e.name || e.id), "icon": seen ? seen.icon : fallback,
             "ticked": false, "locked": false, "why": "hidden", "caption": ""

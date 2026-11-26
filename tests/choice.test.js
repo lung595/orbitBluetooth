@@ -55,7 +55,7 @@ eq("an empty section is not drawn", [ids(view({ "wired": [] })).map(s => s[0]), 
 eq("nothing to list, nothing drawn", [view({ "wired": [], "bluetooth": [] }).sections, view({ "wired": [], "bluetooth": [] }).enough], [[], false]);
 
 // --- Rows, pictures and why a row cannot be ticked ----------------------------------------
-eq("a wired output is drawn by how it is connected", [W1, W2, W3, W4].map(id => row(v, id).icon), ["usb", "usb", "settings_input_hdmi", "speaker"]);
+eq("a wired output is drawn by how it is connected", [W1, W2, W3, W4].map(id => row(v, id).icon), ["usb", "usb", "settings_input_hdmi", "cable"]);
 eq("a Bluetooth device by its kind", [XM, AV, SP1, CALL, BUDS].map(id => row(v, id).icon), ["headphones", "speaker_group", "speaker", "headset_mic", "earbuds"]);
 eq("a kind with no picture of its own gets the generic one", [view({ "bluetooth": [body(XM, "A", "tv")] }), view({ "bluetooth": [body(XM, "A", "constructor")] }), view({ "bluetooth": [body(XM, "A", undefined)] })].map(x => row(x, XM).icon), ["bluetooth", "bluetooth", "bluetooth"]);
 eq("a row that can be ticked says nothing", whys(v, [W1, XM, AV, SP1]), ["", "", "", ""]);
@@ -145,7 +145,7 @@ eq("every section says how many rows it holds, the folded one how many it hides"
 const LOST = "AA:BB:CC:DD:EE:99";
 const gone = view({ "hidden": { [W5]: "Old Dock", [LOST]: "Old Buds" }, "showHidden": true });
 eq("a hidden output that is not there is listed from the store, by the name it had", ids(gone).pop(), ["hidden", [LOST, W5]]);
-eq("it has the generic picture of its kind", [row(gone, W5).icon, row(gone, W5).label, row(gone, LOST).icon, row(gone, LOST).label], ["cable", "Old Dock", "bluetooth", "Old Buds"]);
+eq("it has the generic picture of its kind", [row(gone, W5).icon, row(gone, W5).label, row(gone, LOST).icon, row(gone, LOST).label], ["speaker", "Old Dock", "bluetooth", "Old Buds"]);
 eq("nothing hidden, no Hidden section", ids(view({ "hidden": {} })).map(s => s[0]), ["wired", "bluetooth"]);
 eq("hidden outputs do not count for a group to make", [view({ "wired": [wired[0]], "bluetooth": [body(XM, "Solo", "speaker")], "hidden": { [W1]: "x" } }).enough, view({ "wired": [wired[0]], "bluetooth": [body(XM, "Solo", "speaker")], "hidden": {} }).enough], [false, true]);
 eq("what is ticked is dropped once it is hidden", view({ "chosen": [XM, AV], "hidden": { [AV]: "x" } }).chosen, [XM]);
