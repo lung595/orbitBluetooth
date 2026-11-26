@@ -187,7 +187,7 @@ Item {
                 text: screenItem.note ? screenItem.note.action : ""
                 font.pixelSize: Theme.fontSizeSmall
                 font.weight: Font.DemiBold
-                color: noteArea.containsMouse ? (screenItem.light ? Theme.primary : screenItem.night.ink(1)) : (screenItem.light ? Theme.primary : screenItem.night.primary)
+                color: noteArea.containsMouse ? (screenItem.light ? screenItem.paper.ink : screenItem.night.ink(1)) : (screenItem.light ? Theme.primary : screenItem.night.primary)
                 MouseArea {
                     id: noteArea
                     anchors.fill: parent
