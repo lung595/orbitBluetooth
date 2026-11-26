@@ -42,7 +42,7 @@ Column {
                     width: parent.width / row.names.length
                     height: parent.height
 
-                    // Same inset and tint as the noise-control modes above it
+                    // Same tint as the noise-control modes above it; inset 3 px (not 4) to suit the 28 px track
                     Rectangle {
                         anchors.fill: parent
                         anchors.margins: 3
