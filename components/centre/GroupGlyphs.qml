@@ -88,6 +88,7 @@ Item {
                     model: glyphs.shown
                     delegate: StyledText {
                         required property string modelData
+                        anchors.horizontalCenter: parent.horizontalCenter
                         width: Math.min(implicitWidth, glyphs.scene.width * 0.5)
                         horizontalAlignment: Text.AlignHCenter
                         text: glyphs.scene.together.nameOf(modelData)

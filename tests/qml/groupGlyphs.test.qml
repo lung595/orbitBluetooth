@@ -56,6 +56,13 @@ Item {
             n += texts(child);
         return n;
     }
+    // The texts drawn in the subtree
+    function drawn(item) {
+        let list = "text" in item && item.visible ? [item] : [];
+        for (const child of item.children)
+            list = list.concat(drawn(child));
+        return list;
+    }
     // The row's box in the scene
     function box(item) {
         const p = item.mapToItem(scene, 0, 0);
@@ -106,6 +113,9 @@ Item {
                 tally.check("and clear of the host's disc and of the ring", h.around().map(circle => h.clearance(b, circle) > 0), [true, true]);
                 icons.named = true;
                 tally.check("the names are only in the tip, one line per member", h.texts(icons), icons.shown.length);
+                const names = h.drawn(icons);
+                const mid = t => t.mapToItem(scene, t.width / 2, 0).x;
+                tally.check("names of different widths, each centred like the note", [new Set(names.map(t => Math.round(t.width))).size > 1, names.every(t => Math.abs(mid(t) - mid(names[0].parent)) < 1)], [true, true]);
                 icons.named = false;
                 tally.check("and gone again with it", h.texts(icons), 0);
                 scene.centre.recall();
