@@ -128,7 +128,7 @@ PluginComponent {
             DankIcon {
                 name: root.ccWidgetIcon
                 size: root.iconSize
-                color: root.connectedDevices.length ? Theme.primary : Theme.surfaceText
+                color: BluetoothService.enabled ? (root.connectedDevices.length ? Theme.primary : Theme.widgetIconColor ?? Theme.surfaceText) : Theme.surfaceVariantText
                 anchors.horizontalCenter: parent.horizontalCenter
             }
             StyledText {
