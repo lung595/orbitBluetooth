@@ -28,6 +28,8 @@ Rectangle {
     // (in the row's own coordinates)
     signal carried(point at)
     signal dropped(point at)
+    // The carry was taken over (the list scrolled): nothing is let go anywhere
+    signal lost
 
     // What cannot be ticked is faint, a member of the group a little less so
     readonly property real dim: row.why === "" ? 1 : row.locked ? 0.85 : 0.5
@@ -94,6 +96,7 @@ Rectangle {
         property bool moved: false
         anchors.fill: parent
         hoverEnabled: true
+        preventStealing: carrying
         cursorShape: carrying ? Qt.ClosedHandCursor : Qt.PointingHandCursor
         onEntered: item.hovered()
         onPressed: mouse => {
@@ -115,7 +118,11 @@ Rectangle {
                 item.dropped(Qt.point(mouse.x, mouse.y));
             carrying = false;
         }
-        onCanceled: carrying = false
+        onCanceled: {
+            if (carrying)
+                item.lost();
+            carrying = false;
+        }
         onClicked: {
             if (!moved)
                 item.clicked();

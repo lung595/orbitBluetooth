@@ -349,6 +349,10 @@ Rectangle {
                                 onEye: chooser.eyeOf(modelData)
                                 onCarried: at => chooser.carry(line, at)
                                 onDropped: chooser.drop()
+                                onLost: {
+                                    chooser.overHole = false;
+                                    chooser.drop();
+                                }
                                 onCurrentChanged: {
                                     if (current && chooser.byKey)
                                         chooser.reveal(line);

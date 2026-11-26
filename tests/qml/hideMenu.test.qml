@@ -260,6 +260,9 @@ Item {
                     {},
                     0, false]);
                 h.line(h.hdmi).carried(h.atHole(h.hdmi));
+                h.line(h.hdmi).lost();
+                tally.check("a carry taken over by the list: chip gone, hole calm, nothing hidden", [c.carrying, h.chip().visible, c.overHole, scene.holeFeed, scene.holeEye, h.stored()], [null, false, false, 0, false, {}]);
+                h.line(h.hdmi).carried(h.atHole(h.hdmi));
                 h.menu().close();
             }
         },
