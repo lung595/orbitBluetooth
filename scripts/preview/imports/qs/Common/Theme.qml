@@ -20,6 +20,8 @@ QtObject {
     property color outline: "#909284"
     property color surfaceText: "#E4E3DB"
     property color surfaceVariantText: "#C6C8B8"
+    // DMS resolves the user's font; previews use Qt's default, as StyledText does
+    property string fontFamily: Qt.application.font.family
     property real fontSizeSmall: 12
     property real fontSizeMedium: 14
     property real fontSizeLarge: 16

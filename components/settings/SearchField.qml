@@ -52,6 +52,7 @@ Rectangle {
         anchors.rightMargin: Theme.spacingS
         anchors.verticalCenter: parent.verticalCenter
         clip: true
+        font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSizeMedium
         color: Theme.surfaceText
         selectionColor: Theme.primary
