@@ -172,7 +172,7 @@ Item {
                         width: 22
                         height: 22
                         kind: Catalog.resolve(row.device, card.scene.prefs.glyphOverrides)
-                        color: row.connected ? Qt.lighter(Theme.primary, 1.12) : card.paper.fg(0.75)
+                        color: row.connected ? (card.paper.light ? Theme.primary : Qt.lighter(Theme.primary, 1.12)) : card.paper.fg(0.75)
                         stroke: 1.4
                     }
                     Column {
