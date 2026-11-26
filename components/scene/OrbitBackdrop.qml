@@ -31,8 +31,8 @@ Item {
 
     Starfield {
         id: stars
-        x: -12 + backdrop.scene.centre.shift.x + (backdrop.scene.dragBody ? -(backdrop.scene.dragX - backdrop.scene.cx) * 0.025 : 0)
-        y: -12 + backdrop.scene.centre.shift.y + (backdrop.scene.dragBody ? -(backdrop.scene.dragY - backdrop.scene.cy) * 0.025 : 0)
+        x: -12 + backdrop.scene.centre.shift.x + (backdrop.scene.dragBody && backdrop.scene.motion ? -(backdrop.scene.dragX - backdrop.scene.cx) * 0.025 : 0)
+        y: -12 + backdrop.scene.centre.shift.y + (backdrop.scene.dragBody && backdrop.scene.motion ? -(backdrop.scene.dragY - backdrop.scene.cy) * 0.025 : 0)
         width: backdrop.scene.width + 24
         height: backdrop.scene.height + 24
         clock: backdrop.scene.clock
@@ -49,12 +49,14 @@ Item {
         holeR: blackHole.visible ? backdrop.scene.holeHorizon : 0
         onSwallowed: backdrop.scene.holeFlashAt = backdrop.scene.fxTime
         Behavior on x {
+            enabled: backdrop.scene.motion
             NumberAnimation {
                 duration: 500
                 easing.type: Easing.OutCubic
             }
         }
         Behavior on y {
+            enabled: backdrop.scene.motion
             NumberAnimation {
                 duration: 500
                 easing.type: Easing.OutCubic
