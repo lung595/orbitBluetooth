@@ -45,6 +45,7 @@ Rectangle {
     border.color: root.paper.fg(0.06)
 
     Behavior on levelColor {
+        enabled: root.animate
         ColorAnimation {
             duration: 700
         }
@@ -163,6 +164,7 @@ Rectangle {
                         clip: true
 
                         Behavior on width {
+                            enabled: root.animate
                             NumberAnimation {
                                 duration: 700
                                 easing.type: Easing.OutCubic
