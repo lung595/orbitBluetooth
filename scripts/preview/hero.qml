@@ -35,11 +35,14 @@ Window {
     readonly property int ccWidth: 568
     readonly property int ccHeight: 314
 
+    // Newer DMS builds embed the shell: the font is then read from
+    // ~/.local/share/fonts, like the icon font (see imports/qs/Widgets/DankIcon.qml)
+    readonly property bool sansInstalled: Qt.fontFamilies().indexOf("Google Sans Flex") >= 0
     FontLoader {
         id: sans
-        source: "file:///usr/share/quickshell/dms/DCommon/assets/fonts/google-sans-flex/GoogleSansFlex.ttf"
+        source: sansInstalled ? "" : "file:///usr/share/quickshell/dms/DCommon/assets/fonts/google-sans-flex/GoogleSansFlex.ttf"
     }
-    readonly property string family: sans.status === FontLoader.Ready ? sans.name : "Noto Sans"
+    readonly property string family: sansInstalled ? "Google Sans Flex" : sans.status === FontLoader.Ready ? sans.name : "Noto Sans"
 
     Component.onCompleted: {
         // DMS's stock Purple theme (Common/StockThemes.js), the default
