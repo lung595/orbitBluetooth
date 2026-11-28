@@ -55,19 +55,20 @@ Item {
         heading: chargeFlow.rotation
     }
 
-    // Source flare where the beam leaves the host
+    // Source flare where the beam leaves the host; on a short link it shrinks
+    // with it, so it does not swallow the link itself
     Rectangle {
         x: chargeFlow.start - width / 2
         y: -height / 2
-        width: 12
+        width: Math.min(12, Math.max(4, chargeFlow.span * 0.5))
         height: width
         radius: width / 2
         color: Theme.withAlpha(chargeFlow.glow, 0.35)
         Rectangle {
             anchors.centerIn: parent
-            width: 4
-            height: 4
-            radius: 2
+            width: parent.width / 3
+            height: width
+            radius: width / 2
             color: "white"
         }
     }

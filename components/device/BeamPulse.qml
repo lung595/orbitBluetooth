@@ -16,7 +16,8 @@ Item {
     property color startColor: Theme.primary
     property color endColor: Theme.primary
 
-    readonly property real capsuleLength: 16
+    // A quarter of a short link at most, so the capsules still travel on it
+    readonly property real capsuleLength: Math.min(16, width * 0.25)
     readonly property real capsuleHeight: 3
 
     // The rail the capsules ride

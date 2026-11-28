@@ -58,8 +58,11 @@ void main() {
             core = line;
     }
 
-    // Softened at the very ends
-    float fade = smoothstep(0.0, 6.0, x) * (1.0 - smoothstep(len - 4.0, len, x));
+    // Softened at the very ends; on a short link the fades shrink with it, so
+    // the link still reads as a bright line instead of two overlapping fades
+    float fadeIn = min(6.0, len * 0.25);
+    float fadeOut = min(4.0, len * 0.25);
+    float fade = smoothstep(0.0, fadeIn, x) * (1.0 - smoothstep(len - fadeOut, len, x));
     a = clamp(a * fade, 0.0, 1.0);
     vec3 tint = mix(ubuf.color.rgb, ubuf.endColor.rgb, u);
     vec3 hot = mix(tint * 0.55, vec3(1.0), ubuf.whiteCore);

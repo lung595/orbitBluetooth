@@ -153,7 +153,10 @@ Item {
         // (the members of a Listen together group leave the ring for the centre)
         const inner = all.filter(b => b.inSlot && !b.leaving && !centre.holds(b)).sort((a, b) => a.address < b.address ? -1 : 1);
         const outer = all.filter(b => !b.inSlot && !b.leaving && !b.swallowing).concat([physics._hole]).sort((a, b) => a.homeHash - b.homeHash);
-        const innerPhase = s.orbitTime * 0.11 - Math.PI / 2;
+        // Slot 0 starts on the side (depth 0), not straight behind the host: a lone
+        // device parked there at orbitTime 0 (a fresh CC tile, Reduce motion, an
+        // idle desktop) hid behind the core and its charging beam had no length
+        const innerPhase = s.orbitTime * 0.11;
         const outerPhase = s.orbitTime * 0.018 - Math.PI / 2;
         // The group is a planet of the host's ring too (Fedora's view): it keeps
         // its slot, a gap in the ring, while it has the centre, so the ring does

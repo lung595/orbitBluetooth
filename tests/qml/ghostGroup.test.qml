@@ -578,7 +578,7 @@ Item {
                 tally.check("a wired output plays and a Bluetooth device is connected: the ghost is offered", [g.offered, g.shown, g.proposal.members], [true, true, [h.dongle, h.headset]]);
                 tally.check("it is drawn and was put on its slot", [h.view() !== null, h.view().visible, g.placed], [true, true, true]);
                 tally.check("a slot is kept for it on the ring, as for the group (counter-proof: before, the ring was even)", h.reserved(gaps, h.before.n), true);
-                const slot = Physics.ringSlot(scene, 0, h.before.n + 1, scene.orbitTime * 0.11 - Math.PI / 2);
+                const slot = Physics.ringSlot(scene, 0, h.before.n + 1, scene.orbitTime * 0.11);
                 tally.check("it sits on the slot the real group would take", [Math.round(g.px), Math.round(g.py)], [Math.round(slot.x), Math.round(slot.y)]);
                 tally.check("it is as big as the group would be there", Math.round(g.diameter * 100), Math.round(scene.coreSize * 0.7 * (0.75 + 0.25 * slot.depth) * 100));
                 tally.check("Reduce motion: it was there at once, no fade", g.presence, 1);

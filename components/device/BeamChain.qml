@@ -22,6 +22,8 @@ Item {
 
     readonly property real dotSpacing: 9
     readonly property real dotSize: 2.4
+    // The rail's end margins, shrunk on a short link so it keeps some dots
+    readonly property real margin: Math.min(dotSpacing, width * 0.25)
     readonly property var lit: Motion.chainWindow(time, running, offset)
 
     // The unlit dots: a dash as short as the cap is round is a dot
@@ -35,10 +37,10 @@ Item {
             strokeStyle: ShapePath.DashLine
             dashPattern: [0.01, chain.dotSpacing / chain.dotSize - 0.01]
             fillColor: "transparent"
-            startX: chain.dotSpacing
+            startX: chain.margin
             startY: chain.height / 2
             PathLine {
-                x: Math.max(chain.dotSpacing, chain.width - chain.dotSpacing / 2)
+                x: Math.max(chain.margin, chain.width - chain.margin / 2)
                 y: chain.height / 2
             }
         }

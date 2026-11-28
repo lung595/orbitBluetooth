@@ -116,9 +116,6 @@ Window {
                 "power": {}
             }
         };
-        // Beam: start the inner ring rotated so the headset sits beside the host
-        if (sceneName === "beam")
-            scene.orbitTime = Math.PI / 2 / 0.11;
     }
 
     Rectangle {
