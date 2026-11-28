@@ -14,7 +14,7 @@ Item {
 
     property bool running: false
     property real time: 0
-    // Delay (s) of this beam against its neighbours
+    // This beam's delay against its neighbours, as a share (0..1) of a cycle
     property real offset: 0
     property color startColor: Theme.primary
     property color endColor: Theme.primary

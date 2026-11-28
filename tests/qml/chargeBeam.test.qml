@@ -113,7 +113,7 @@ Item {
     function runScene() {
         const link = find(world, c => c.shown !== undefined);
         tally.check("a charging device has a beam, Filament by default", [flow.visible, link?.shown], [true, "filament"]);
-        tally.check("the beam runs while seen, awake and moving", link.running, true);
+        tally.check("the beam runs while seen and moving", link.running, true);
         scene.beamStyle = "pulse";
         tally.check("the scene's style reaches the beam at once", link.shown, "pulse");
         tally.check("the beam's colours are the primary and the charge colour", [link.startColor.toString(), link.endColor.toString()], [body.night.primary.toString(), body.night.charging.toString()]);
@@ -122,7 +122,7 @@ Item {
         tally.check("Reduce motion: the clock is not followed", link.running, false);
         scene.motion = true;
         scene.awake = false;
-        tally.check("asleep scene (locked, covered, screen off): not running", link.running, false);
+        tally.check("asleep scene (pointer away, locked): still running, the frozen clock holds it", link.running, true);
         scene.awake = true;
         scene.beamStyle = "nonsense";
         tally.check("an unknown style is Filament", link.shown, "filament");
@@ -238,7 +238,9 @@ Item {
         link.offset = 0;
         link.time = 0.4;
         const undelayed = capsuleXs();
-        link.offset = 0.4;
+        // The offset is a share of the gap between capsules (a third of the
+        // 1.6 s period): three quarters of it is 0.4 s
+        link.offset = 0.75;
         link.time = 0.8;
         tally.check("a delayed beam is where the undelayed one was", capsuleXs(), undelayed);
         link.offset = 0;

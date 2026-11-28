@@ -1,5 +1,6 @@
 import QtQuick
 import "BeamStyle.js" as Style
+import "BeamMotion.js" as Motion
 
 // The link of a charging beam, in the style the user chose (setting
 // `chargeBeamStyle`, IPC `beamStyle`). The one place that picks a style: a
@@ -12,12 +13,14 @@ Item {
     id: link
 
     property string style: Style.DEFAULT
-    // True while the beam is seen, the scene is awake and motion is allowed;
-    // otherwise every style shows its still frame
+    // True while the beam is seen and motion is allowed; otherwise every style
+    // shows its still frame. A sleeping scene stops `time` instead, so the
+    // moving frame holds rather than jumping to the still one
     property bool running: false
     // The scene's effects clock (s)
     property real time: 0
-    // Delay (s) of this beam against its neighbours
+    // This beam's delay against its neighbours, as a share (0..1) of a cycle;
+    // each style turns it into its own cycle (BeamMotion.js)
     property real offset: 0
     property color startColor: "transparent"
     property color endColor: "transparent"
@@ -90,7 +93,7 @@ Item {
         id: filament
         EnergyBeam {
             running: link.running
-            time: link.time - link.offset
+            time: link.time - link.offset * Motion.FILAMENT_PERIOD
             color: link.startColor
             endColor: link.endColor
             amplitude: link.amplitude

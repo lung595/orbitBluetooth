@@ -11,13 +11,15 @@ Item {
 
     property bool running: false
     property real time: 0
-    // Delay (s) of this beam against its neighbours
+    // This beam's delay against its neighbours, as a share (0..1) of the gap
+    // between two capsules
     property real offset: 0
     property color startColor: Theme.primary
     property color endColor: Theme.primary
 
-    // A quarter of a short link at most, so the capsules still travel on it
-    readonly property real capsuleLength: Math.min(16, width * 0.25)
+    // A sixth of a short link at most: the three capsules are a third of the
+    // link apart, so on a 40-50 px link a quarter would merge them into one blob
+    readonly property real capsuleLength: Math.min(16, width / 6)
     readonly property real capsuleHeight: 3
 
     // The rail the capsules ride

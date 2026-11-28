@@ -43,7 +43,9 @@ function controlAt(len, a, b) {
 
 // Grain k (0 = the lead) when the lead is at `front`: the fall accelerates
 // (u = front squared), the others trail by 2 % of the arc each; they fade in
-// at the host and out at the device and shrink along the trail
+// at the host and out at the device and shrink along the trail. The whole
+// train also fades with its head, so the trailing grains do not vanish all at
+// once when the front wraps back to the host.
 function grain(len, front, k) {
     const u = Math.max(0, front * front - k * 0.02);
     const p = pointAt(len, u);
@@ -51,7 +53,7 @@ function grain(len, front, k) {
         x: p.x,
         y: p.y,
         r: 1.8 - k * 0.2,
-        alpha: (1 - k / GRAINS) * Math.min(1, (1 - u) * 8, u * 20 + 0.2)
+        alpha: (1 - k / GRAINS) * Math.min(1, (1 - u) * 8, u * 20 + 0.2) * Math.min(1, (1 - front * front) * 8)
     };
 }
 
@@ -65,9 +67,10 @@ function ringPoint(radius, angle) {
     return { x: radius * Math.cos(angle), y: radius * RING_TILT * Math.sin(angle) };
 }
 
-// The knot is lit fully on the near side of the ring and half on the far side
+// The knot is lit fully on the near side of the ring and half on the far
+// side, shading smoothly between them: a step blinked at the ring's two ends
 function knotAlpha(angle) {
-    return Math.sin(angle) > 0 ? CAP : CAP / 2;
+    return CAP * (0.75 + 0.25 * Math.sin(angle));
 }
 
 // Dot k of the knot's tail: where it is and how lit (fading to nothing)

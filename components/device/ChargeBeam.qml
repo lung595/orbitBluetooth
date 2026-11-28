@@ -4,8 +4,10 @@ import "BeamMotion.js" as Motion
 
 // Charging: an energy beam from the host to the device, in the style of the
 // setting `chargeBeamStyle` (BeamLink picks it), with a flare where it leaves
-// the host. It follows the scene's effects clock, only while someone is
-// looking; with Reduce motion it is a still frame.
+// the host. It follows the scene's effects clock; with Reduce motion it is a
+// still frame. It does not watch `awake`: on the desktop that follows the
+// pointer, and the beam would jump to its still frame each time the pointer
+// left. Asleep, the scene stops the clock, so the beam holds where it is.
 // Its angle (rotation) and length come from the tether.
 Item {
     id: chargeFlow
@@ -26,7 +28,7 @@ Item {
     readonly property real start: body.scene.coreSize / 2 * host.scale
     readonly property real radius: body.diameter * body.baseScale / 2
     readonly property real span: Math.max(0, chargeFlow.dist - start - radius)
-    readonly property bool running: visible && body.scene.awake && body.scene.motion
+    readonly property bool running: visible && body.scene.motion
     // The beam shifts from the host's colour to the charge arc's
     readonly property color glow: body.night.primary
 

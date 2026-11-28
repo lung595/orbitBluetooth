@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import "../scene"
+import "BeamMotion.js" as Motion
 
 // The Filament charging beam along the item's width (see shaders/beam.frag):
 // three thin strands weaving between both ends, their colour shifting from the
@@ -16,7 +17,7 @@ ShaderEffect {
     property real amplitude: 3
     property real wavelength: 38
     property real time: 0
-    readonly property real phase: running ? (time % 4) / 4 * 6.28318530718 : 0
+    readonly property real phase: running ? (time % Motion.FILAMENT_PERIOD) / Motion.FILAMENT_PERIOD * 6.28318530718 : 0
     // From the host's colour to the charge colour (the battery arc's, the bolt's)
     property color color: beam.night.primary
     property color endColor: beam.night.charging

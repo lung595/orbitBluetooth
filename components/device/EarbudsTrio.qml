@@ -91,13 +91,18 @@ Item {
         property real side: 1             // -1 left, 1 right
         property real spreadNow: 0
         property bool docked: false
-        // The two buds do not pulse in unison
-        readonly property real delay: side < 0 ? 0 : 0.4
+        // The two buds do not pulse in unison: half a cycle apart
+        readonly property real delay: side < 0 ? 0 : 0.5
         readonly property real from: trio.caseSize * 0.4
         readonly property real len: Math.max(0, spreadNow - from - trio.budSize * 0.18)
         x: trio.cx
         y: trio.cy
-        rotation: side < 0 ? 180 : 0
+        // The left beam is the right one mirrored about the case centre (the
+        // item's origin), not turned: turned, Horizon's arc bent down on the
+        // left and up on the right
+        transform: Scale {
+            xScale: beam.side
+        }
         opacity: docked && Math.abs(spreadNow - trio.dockSpread) < 0.5 ? 1 : 0
         visible: opacity > 0.01
         Behavior on opacity {
@@ -124,7 +129,6 @@ Item {
             offset: beam.delay
             deviceRadius: trio.budSize / 2
             reach: trio.budSize * 0.18
-            heading: beam.rotation
         }
     }
 

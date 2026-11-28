@@ -23,7 +23,7 @@ Window {
     property real clock: 0
 
     width: 440
-    height: styles.length * 216 + 20
+    height: styles.length * 288 + 20
     visible: true
     color: Theme.surface
 
@@ -73,8 +73,9 @@ Window {
                 required property string modelData
                 width: 360
                 Repeater {
-                    // Moving, at rest (Reduce motion), and moving with the delay
-                    // of a second charging device
+                    // Moving, at rest (Reduce motion), moving with the delay of a
+                    // second charging device, and a short link like a real one
+                    // in the Control Center tile
                     model: [
                         {
                             "running": true,
@@ -88,13 +89,20 @@ Window {
                         },
                         {
                             "running": true,
-                            "offset": 0.5,
-                            "note": " · second device (+0.5 s)"
+                            "offset": 0.25,
+                            "note": " · second device (+1/4 cycle)"
+                        },
+                        {
+                            "running": true,
+                            "offset": 0,
+                            "length": 40,
+                            "note": " · short link (40 px)"
                         }
                     ]
                     delegate: Item {
                         id: row
                         required property var modelData
+                        readonly property real length: modelData.length ?? win.linkLength
                         width: 360
                         height: 72
                         Disc {
@@ -104,7 +112,7 @@ Window {
                         BeamLink {
                             x: 48
                             y: 14
-                            width: win.linkLength
+                            width: row.length
                             height: 44
                             style: block.modelData
                             running: row.modelData.running
@@ -117,7 +125,7 @@ Window {
                             railColor: tones.skyText
                         }
                         Disc {
-                            x: 48 + win.linkLength + 4
+                            x: 48 + row.length + 4
                             y: 14
                             arc: true
                         }
