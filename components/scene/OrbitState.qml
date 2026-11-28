@@ -32,7 +32,7 @@ Item {
     }
     SoundFx {
         id: soundFx
-        enabled: prefsObj.sounds
+        active: prefsObj.sounds
         volume: prefsObj.soundVolume
     }
 

@@ -6,7 +6,8 @@ import QtMultimedia
 Item {
     id: root
 
-    property bool enabled: false
+    // Not "enabled": that would shadow Item.enabled (Qt warns at load)
+    property bool active: false
     property real volume: 0.6
 
     visible: false
@@ -18,7 +19,7 @@ Item {
 
     Loader {
         id: loader
-        active: root.enabled
+        active: root.active
         sourceComponent: Item {
             function play(name) {
                 const fx = {

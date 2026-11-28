@@ -133,9 +133,11 @@ QtObject {
         }
     }
     readonly property var together: QtObject {
-        // As the daemon's session: it tells when it ended or a member left
+        // As the daemon's session: it tells when it ended, a member left or
+        // a latency could not be read
         signal ended(string why, string address)
         signal memberLeft(string address)
+        signal latencyUnknown(string address)
         readonly property var route: fake
         readonly property var members: fake.sharing
         readonly property bool active: members.length >= 2
