@@ -18,7 +18,8 @@ Item {
             return;
         const d = b.device;
         b.phase = "connecting";
-        pendingTimer.restart();
+        b.connectStartedAt = Date.now();
+        _arm(pendingTimer, "connecting", "connectStartedAt");
         connections.scene.wake();
         if (d.paired || d.bonded) {
             // Second drag of a headset that can also type: the user confirms
@@ -105,8 +106,8 @@ Item {
         if (!b || !b.device || !b.connected)
             return;
         b.phase = "disconnecting";
-        disconnectWatch.body = b;
-        disconnectWatch.restart();
+        b.disconnectStartedAt = Date.now();
+        _arm(disconnectWatch, "disconnecting", "disconnectStartedAt");
         if (connections.scene.ancService && connections.scene.ancCapable(b))
             connections.scene.ancService.disconnectDevice(b.address);
         else
@@ -114,23 +115,54 @@ Item {
         connections.scene.wake();
     }
 
+    // Each pending request has its own deadline, counted from its own start
+    // (stamp): one timer per kind, armed for the earliest deadline still
+    // pending, so a second drag neither extends nor cuts the first one's wait.
+    // Deadlines already passed were dealt with: they never re-arm it.
+    function _arm(timer, phase, stamp) {
+        const now = Date.now();
+        let next = Infinity;
+        for (let i = 0; i < bodies.count; i++) {
+            const b = bodies.itemAt(i);
+            const end = b ? b[stamp] + timer.timeout : 0;
+            if (b && b.phase === phase && end > now)
+                next = Math.min(next, end);
+        }
+        if (next === Infinity) {
+            timer.stop();
+            return;
+        }
+        timer.interval = next - now;
+        timer.restart();
+    }
+    // The bodies of that kind whose deadline has passed
+    function _due(timer, phase, stamp) {
+        const now = Date.now(), due = [];
+        for (let i = 0; i < bodies.count; i++) {
+            const b = bodies.itemAt(i);
+            if (b && b.phase === phase && now - b[stamp] >= timer.timeout)
+                due.push(b);
+        }
+        return due;
+    }
+
     // A disconnect that never lands (device busy, BlueZ refusing) would leave
     // the planet out of its slot while still connected: after 8 s it comes
-    // back and says so. One shot per pull, nothing runs otherwise.
+    // back and says so. Nothing runs while no pull is pending.
     Timer {
         id: disconnectWatch
-        property var body: null
-        interval: 8000
+        property int timeout: 8000
         onTriggered: {
-            const b = body;
-            body = null;
-            if (!b || b.phase !== "disconnecting" || !b.connected)
-                return;
-            b.phase = "idle";
-            b.shake();
-            connections.scene.sounds.play("error");
-            connections.scene.explain(Guide.stuckNote(Catalog.deviceName(b.device)));
-            connections.scene.wake();
+            for (const b of connections._due(disconnectWatch, "disconnecting", "disconnectStartedAt")) {
+                if (!b.connected)
+                    continue;
+                b.phase = "idle";
+                b.shake();
+                connections.scene.sounds.play("error");
+                connections.scene.explain(Guide.stuckNote(Catalog.deviceName(b.device)));
+                connections.scene.wake();
+            }
+            connections._arm(disconnectWatch, "disconnecting", "disconnectStartedAt");
         }
     }
 
@@ -165,15 +197,15 @@ Item {
         connections.scene.wake();
     }
 
+    // A connect that never lands fails 25 s after its own start
     Timer {
         id: pendingTimer
-        interval: 25000
+        property int timeout: 25000
         onTriggered: {
-            for (let i = 0; i < connections.bodies.count; i++) {
-                const b = connections.bodies.itemAt(i);
-                if (b && b.phase === "connecting" && !b.connected)
+            for (const b of connections._due(pendingTimer, "connecting", "connectStartedAt"))
+                if (!b.connected)
                     connections.failConnect(b, b.device && (b.device.paired || b.device.bonded) ? "connect" : "pair");
-            }
+            connections._arm(pendingTimer, "connecting", "connectStartedAt");
         }
     }
 

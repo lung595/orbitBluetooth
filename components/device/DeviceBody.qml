@@ -22,6 +22,9 @@ BodyState {
     // Held by the host's gravity: connected, or on its way to be
     readonly property bool holding: connected || phase === "connecting"
     property double cancelledAt: 0
+    // When the pending connect or disconnect began: each one has its own deadline (OrbitConnections)
+    property double connectStartedAt: 0
+    property double disconnectStartedAt: 0
 
     // Physics state (scene coordinates of the body center)
     property real px: 0

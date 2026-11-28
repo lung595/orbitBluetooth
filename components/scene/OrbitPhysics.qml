@@ -235,14 +235,18 @@ Item {
         let fx = false, comet = false;
         if (s.awake) {
             fx = (s.discovering || s.detailOpen) && s.motion;
-            for (const b of all) {
-                if (b.phase === "connecting")
-                    comet = true;
+            for (const b of all)
                 if (b.charging && s.motion)
                     fx = true;
-            }
-            fx = fx || comet;
         }
+        // The comet is checked whenever the scene can be seen, not only while
+        // awake: on the desktop, awake follows the pointer, and a connect
+        // pending for up to 25 s froze mid-comet once the pointer left
+        if (s.active && s.visible && s.width > 0 && !s.screenAsleep && !s.covered)
+            for (const b of all)
+                if (b.phase === "connecting")
+                    comet = true;
+        fx = fx || comet;
         const fast = comet || s.detailOpen || centre.travelling || ghost.fading;
         _fxFast = fast;
         // Ambient's slow drift on the desktop with nobody around: bodies move

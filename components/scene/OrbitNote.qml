@@ -15,8 +15,13 @@ Rectangle {
     readonly property var info: scene.note
     // The last note shown, so the card keeps its words while it fades out
     property var last: null
-    onInfoChanged: if (info)
-        last = info
+    // A note that replaces a shown one gets its own 5 s, not what was left of
+    // the old one's; a hovered note keeps waiting (its timer is stopped)
+    onInfoChanged: if (info) {
+        last = info;
+        if (dismissTimer.running)
+            dismissTimer.restart();
+    }
     Component.onCompleted: last = info
 
     visible: opacity > 0.01
@@ -42,6 +47,7 @@ Rectangle {
 
     // Waits while it is pointed at, so the link can be reached
     Timer {
+        id: dismissTimer
         running: !!note.info && !hover.hovered
         interval: 5000
         onTriggered: note.scene.note = null

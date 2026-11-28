@@ -42,6 +42,8 @@ Item {
             readonly property bool connected: device ? device.connected : false
             property string phase: "idle"
             property real cancelledAt: 0
+            property real connectStartedAt: 0
+            property real disconnectStartedAt: 0
             property int shakes: 0
             function shake() {
                 shakes++;
