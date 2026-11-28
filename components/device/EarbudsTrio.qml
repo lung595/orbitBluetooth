@@ -106,6 +106,7 @@ Item {
         opacity: docked && Math.abs(spreadNow - trio.dockSpread) < 0.5 ? 1 : 0
         visible: opacity > 0.01
         Behavior on opacity {
+            enabled: trio.animate
             NumberAnimation {
                 duration: 450
             }

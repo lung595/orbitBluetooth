@@ -19,6 +19,7 @@ Rectangle {
     opacity: button.body.scene.prefs.quickDisconnect && button.body.connected && (button.body.hovered || closeArea.containsMouse) && !button.body.dragging ? 1 : 0
     visible: opacity > 0
     Behavior on opacity {
+        enabled: button.body.scene.motion
         NumberAnimation {
             duration: 160
         }

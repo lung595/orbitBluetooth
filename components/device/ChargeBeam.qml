@@ -33,6 +33,7 @@ Item {
     readonly property color glow: body.night.primary
 
     Behavior on opacity {
+        enabled: chargeFlow.body.scene.motion
         NumberAnimation {
             duration: 500
         }

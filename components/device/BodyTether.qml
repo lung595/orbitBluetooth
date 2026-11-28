@@ -37,6 +37,7 @@ Item {
     property real thickness: 1.5
 
     Behavior on opacity {
+        enabled: tether.body.scene.motion
         NumberAnimation {
             duration: 260
         }
