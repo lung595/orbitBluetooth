@@ -85,7 +85,7 @@ Item {
             };
         },
         () => {
-            const panel = menu.children.find(c => c.width === 168);
+            const panel = menu.children.find(c => c.objectName === "menuPanel");
             tally.check("rows added after opening stay inside the scene", panel.y + panel.height <= fakeScene.height - 8 && panel.y >= 8, true);
             menu.close();
             menu.destroy();

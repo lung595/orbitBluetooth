@@ -94,7 +94,7 @@ Item {
         named: view.hovered
         note: "Listen together"
         above: far
-        x: Math.max(8, Math.min(view.scene.width - width - 8, view.ghost.px - width / 2))
+        x: Physics.keepInside(view.ghost.px - width / 2, width, view.scene.width, Theme.spacingS)
         y: far ? view.ghost.py - view.edge - 5 - height : view.ghost.py + view.edge + 5
         opacity: view.ghost.presence * (view.hovered ? 1 : 0.85)
     }

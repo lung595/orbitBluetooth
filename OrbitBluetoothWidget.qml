@@ -33,6 +33,8 @@ PluginComponent {
         return all.filter(d => d && d.connected && !Hidden.isHidden(hiddenDevices, d.address));
     }
     readonly property var overrides: pluginData.glyphOverrides ?? ({})
+    // The bar icon's colour, one rule for the horizontal and vertical pills
+    readonly property color iconColor: BluetoothService.enabled ? (connectedDevices.length ? Theme.primary : Theme.widgetIconColor ?? Theme.surfaceText) : Theme.surfaceVariantText
 
     // --- Control Center -------------------------------------------------------
     ccWidgetIcon: !BluetoothService.enabled ? "bluetooth_disabled" : connectedDevices.length > 0 ? "bluetooth_connected" : "bluetooth"
@@ -111,7 +113,7 @@ PluginComponent {
             DankIcon {
                 name: root.ccWidgetIcon
                 size: root.iconSize
-                color: BluetoothService.enabled ? (root.connectedDevices.length ? Theme.primary : Theme.widgetIconColor ?? Theme.surfaceText) : Theme.surfaceVariantText
+                color: root.iconColor
                 anchors.verticalCenter: parent.verticalCenter
                 visible: root.connectedDevices.length === 0
             }
@@ -128,7 +130,7 @@ PluginComponent {
             DankIcon {
                 name: root.ccWidgetIcon
                 size: root.iconSize
-                color: BluetoothService.enabled ? (root.connectedDevices.length ? Theme.primary : Theme.widgetIconColor ?? Theme.surfaceText) : Theme.surfaceVariantText
+                color: root.iconColor
                 anchors.horizontalCenter: parent.horizontalCenter
             }
             StyledText {

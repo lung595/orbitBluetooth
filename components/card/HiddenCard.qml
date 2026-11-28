@@ -167,7 +167,7 @@ Item {
                     DeviceGlyph {
                         id: glyph
                         visible: !row.wired
-                        x: 12
+                        x: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
                         width: 22
                         height: 22
@@ -178,9 +178,9 @@ Item {
                     Column {
                         id: info
                         anchors.left: glyph.right
-                        anchors.leftMargin: 12
+                        anchors.leftMargin: Theme.spacingM
                         anchors.right: showBtn.left
-                        anchors.rightMargin: 8
+                        anchors.rightMargin: Theme.spacingS
                         anchors.verticalCenter: parent.verticalCenter
                         StyledText {
                             width: parent.width
@@ -198,7 +198,7 @@ Item {
                     Rectangle {
                         id: showBtn
                         anchors.right: parent.right
-                        anchors.rightMargin: 8
+                        anchors.rightMargin: Theme.spacingS
                         anchors.verticalCenter: parent.verticalCenter
                         width: showRow.implicitWidth + 20
                         height: 28

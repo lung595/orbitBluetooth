@@ -6,6 +6,7 @@ import "../card"
 import "../together"
 import "../common/Hidden.js" as Hidden
 import "../together/Choice.js" as Choice
+import "Physics.js" as Physics
 
 // The page of the right-click menu where a Listen together group is made
 // (D298): a checklist of the outputs that can play together, the wired ones
@@ -194,8 +195,8 @@ Rectangle {
 
     width: 252
     height: col.implicitHeight + 10
-    x: Math.max(8, Math.min(origin.x, scene.width - width - 8))
-    y: Math.max(8, Math.min(origin.y, scene.height - height - bottomRoom))
+    x: Physics.keepInside(origin.x, width, scene.width, Theme.spacingS)
+    y: Math.max(Theme.spacingS, Math.min(origin.y, scene.height - height - bottomRoom))
     radius: 14
     color: paper.fill(0.95)
     border.width: 1

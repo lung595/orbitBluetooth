@@ -174,4 +174,9 @@ eq("a window without layout yet does not count", Cover.covered(spaces, [{ worksp
     eq("hit: as wide as the disc when it is drawn wider than the body", [Physics.hitDiameter({ diameter: 51, baseScale: 1.2 }), Physics.hitDiameter({ diameter: 51, baseScale: 1 })], [51 * 1.2, 51]);
 }
 
+// --- keepInside: the menus and chooser stay off the scene's edge -------------------------
+eq("keepInside: a panel that fits stays where it was asked", Physics.keepInside(50, 100, 400, 8), 50);
+eq("keepInside: pushed in from either edge by the inset", [Physics.keepInside(2, 100, 400, 8), Physics.keepInside(350, 100, 400, 8)], [8, 292]);
+eq("keepInside: a panel wider than the room left sits at the inset", Physics.keepInside(30, 500, 400, 8), 8);
+
 done();

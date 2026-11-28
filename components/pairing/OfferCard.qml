@@ -9,12 +9,13 @@ Rectangle {
     id: offer
     required property var scene
     readonly property var device: scene.offerAddress ? scene.deviceMap[scene.offerAddress] ?? null : null
+    readonly property string offerText: device ? Catalog.deviceName(device) + " can be paired" : ""
     // The last text shown, so the pill keeps its width while it fades out
     property string lastText: ""
-    onDeviceChanged: if (device)
-        lastText = Catalog.deviceName(device) + " can be paired"
-    Component.onCompleted: if (device)
-        lastText = Catalog.deviceName(device) + " can be paired"
+    onOfferTextChanged: if (offerText)
+        lastText = offerText
+    Component.onCompleted: if (offerText)
+        lastText = offerText
     readonly property bool shown: !!device && !device.connected && !(device.paired || device.bonded) && !scene.cardOpen && !scene.dragBody
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
@@ -41,7 +42,7 @@ Rectangle {
         spacing: Theme.spacingS
         StyledText {
             anchors.verticalCenter: parent.verticalCenter
-            text: offer.device ? Catalog.deviceName(offer.device) + " can be paired" : offer.lastText
+            text: offer.offerText || offer.lastText
             color: offer.scene.night.ink(0.85)
             width: Math.min(implicitWidth, offer.scene.width * 0.5)
             font.pixelSize: Theme.fontSizeSmall - 1

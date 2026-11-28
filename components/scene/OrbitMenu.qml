@@ -5,6 +5,7 @@ import qs.Widgets
 import "../card"
 import "../together/Choice.js" as Choice
 import "MenuEntries.js" as Entries
+import "Physics.js" as Physics
 
 // Right-click menu of an orbiting device: connect/disconnect, the headset's
 // noise-control modes when it has them, "Create a group…" (or "Add to the
@@ -157,10 +158,11 @@ Item {
 
     Rectangle {
         id: panel
+        objectName: "menuPanel" // found by the tests
         visible: !menu.choosing
         // Keep the menu inside the scene
-        x: Math.max(8, Math.min(menu._at.x, menu.scene.width - width - 8))
-        y: Math.max(8, Math.min(menu._at.y, menu.scene.height - height - 8))
+        x: Physics.keepInside(menu._at.x, width, menu.scene.width, Theme.spacingS)
+        y: Physics.keepInside(menu._at.y, height, menu.scene.height, Theme.spacingS)
         width: 168
         height: menu.entries.length * 32 + 10   // known before layout, for placement
         radius: 14

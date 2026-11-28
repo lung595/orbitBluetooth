@@ -199,3 +199,11 @@ function separate(g, b, t, all, focusOpen, core) {
 function moving(b, tx, ty) {
     return Math.abs(b.vx) + Math.abs(b.vy) > 0.6 || Math.abs(tx - b.px) + Math.abs(ty - b.py) > 0.6;
 }
+
+// Where a panel `size` wide starts so that it stays `inset` inside a scene
+// `span` wide, as close to `at` as it can: the menus, the group chooser and
+// the group's name tags all keep this margin from the clipped scene's edge.
+// A panel wider than the room left sits at the inset.
+function keepInside(at, size, span, inset) {
+    return Math.max(inset, Math.min(at, span - size - inset));
+}

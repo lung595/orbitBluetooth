@@ -1,9 +1,11 @@
 import QtQuick
+import qs.Common
 import qs.Widgets
 import "../device"
 import "../together/Together.js" as Together
 import "Centre.js" as Centre
 import "MemberGlyph.js" as MemberGlyph
+import "../scene/Physics.js" as Physics
 
 // A group said in icons, never in words: one round disc per member, the first
 // member first, each overlapping the next like the bar pill's stack, with the
@@ -77,7 +79,7 @@ Item {
             glyphs.x;
             glyphs.parent.x;
             const left = glyphs.mapToItem(glyphs.scene, 0, 0).x;
-            return Math.max(8 - left, Math.min(glyphs.scene.width - 8 - left - width, (row.width - width) / 2));
+            return Physics.keepInside(left + (row.width - width) / 2, width, glyphs.scene.width, Theme.spacingS) - left;
         }
         y: glyphs.above ? -height - 4 : row.height + 4
         sourceComponent: Rectangle {
