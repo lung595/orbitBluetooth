@@ -671,7 +671,7 @@ Icons are matched by name patterns (`WH-1000XMx`, `AirPods Max`, `MX Master`, `G
 
 ## Light theme
 
-Orbit keeps its night sky in every theme. With a light DMS theme, devices turn into white discs, cards into a soft off-white, and accents are lifted so they stay readable.
+Orbit keeps its night sky in every theme. With a light DMS theme, devices turn into white discs and cards into a soft off-white. Accents drawn on the sky are lifted so they stay readable on the dark; the cards and the volume radar, on their off-white paper, use the theme's own accents.
 
 | Orbit, light theme | Detail card, light theme |
 | --- | --- |
