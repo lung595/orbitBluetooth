@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+## 2.2.0 - 2026-11-28
+
 ### Added
 
 - **The device menu works from the keyboard.** It took only Escape before, unlike the group chooser. Now it takes the keys when it opens: Up and Down move one highlight along the entries and stop at the first and the last, Return or Space choose the highlighted one, and Escape still closes. The pointer moves the same highlight, so two rows are never lit at once (`OrbitMenu.qml`; test: `tests/qml/menuKeys.test.qml`).
