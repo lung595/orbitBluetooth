@@ -67,6 +67,7 @@ Item {
     property real popScale: 1
     property real hoverScale: hovered ? 1.07 : 1
     Behavior on hoverScale {
+        enabled: body.scene.motion
         NumberAnimation {
             duration: 180
             easing.type: Easing.OutCubic
@@ -74,6 +75,8 @@ Item {
     }
 
     function pop() {
+        if (!body.scene.motion)
+            return;
         popAnim.restart();
     }
     function _arrive() {

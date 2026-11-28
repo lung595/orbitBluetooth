@@ -288,6 +288,12 @@ Window {
             return 700;
         if (mode === "feed" || mode === "menu" || mode === "btblocked")
             return 900;
+        // Past the release (600 ms for a hold, 100 for a tap): the ring has opened
+        // the menu, or the card has flown in
+        if (mode === "hold")
+            return 900;
+        if (mode === "tap")
+            return 1900;
         return 50;
     }
 

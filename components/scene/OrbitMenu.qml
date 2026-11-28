@@ -16,6 +16,8 @@ import "MenuEntries.js" as Entries
 // It lives inside the scene (no extra window) and closes on any choice,
 // a click elsewhere or Escape. "Create a group…" does not close it: the
 // group chooser takes the place of the entries until a group is made.
+// The keys work as in the group chooser: Up and Down move a highlight along
+// the entries, Return or Space choose the highlighted one.
 Item {
     id: menu
     readonly property PaperColors paper: PaperColors {}
@@ -27,6 +29,8 @@ Item {
     property bool confirmForget: false
     // The group chooser is open in place of the entries
     property bool choosing: false
+    // The entry under the pointer or the arrow keys (-1: none yet)
+    property int current: -1
     property point _at
 
     readonly property var entries: {
@@ -52,13 +56,33 @@ Item {
     function popup(b, point) {
         confirmForget = false;
         choosing = false;
+        current = -1;
         _at = point;
         body = b;
         if (b.ancCapable)
             scene.ancWatch(b.address, true);   // fetch the current mode
         _watching = b.ancCapable ? b.address : "";
         _service = scene.ancService;
-        scene.forceActiveFocus();
+        panel.forceActiveFocus();   // takes the keys from the host, for the arrows
+    }
+
+    // Arrows move, never past the first or the last entry (from none, Down
+    // starts at the first and Up at the last); Return or Space choose. True
+    // when the key was for the menu.
+    function press(key) {
+        const n = entries.length;
+        if (!n)
+            return false;
+        if (key === Qt.Key_Up || key === Qt.Key_Down) {
+            const by = key === Qt.Key_Down ? 1 : -1;
+            current = current < 0 || current >= n ? (by > 0 ? 0 : n - 1) : Math.max(0, Math.min(n - 1, current + by));
+        } else if (key === Qt.Key_Return || key === Qt.Key_Enter || key === Qt.Key_Space) {
+            if (current >= 0 && current < n)
+                choose(entries[current].id);
+        } else {
+            return false;
+        }
+        return true;
     }
 
     // The group chooser on its own, for the group's radar ("Add a device…"): the
@@ -83,9 +107,9 @@ Item {
         if (_watching)
             scene.ancWatch(_watching, false);
         _watching = "";
-        if (choosing) {
+        if (choosing || panel.activeFocus) {
             choosing = false;
-            scene.forceActiveFocus();   // the chooser had the keyboard
+            scene.forceActiveFocus();   // the chooser or the entries had the keyboard
         }
         body = null;
     }
@@ -153,6 +177,7 @@ Item {
                 easing.type: Easing.OutCubic
             }
         }
+        Keys.onPressed: event => event.accepted = menu.press(event.key)
 
         Column {
             id: col
@@ -164,16 +189,18 @@ Item {
                 model: menu.entries
 
                 Rectangle {
+                    id: entry
                     required property var modelData
-                    readonly property bool danger: modelData.danger ?? false
+                    required property int index
+                    readonly property bool danger: entry.modelData.danger ?? false
                     width: col.width
                     height: 32
                     radius: 10
-                    color: danger && menu.confirmForget ? Theme.withAlpha(Theme.error, 0.16) : itemArea.containsMouse ? menu.paper.fg(0.08) : "transparent"
+                    color: entry.danger && menu.confirmForget ? Theme.withAlpha(Theme.error, 0.16) : menu.current === entry.index ? menu.paper.fg(0.08) : "transparent"
 
                     // A hairline before the entries that start a section (MenuEntries.ruled)
                     Rectangle {
-                        visible: modelData.rule
+                        visible: entry.modelData.rule
                         x: 8
                         width: parent.width - 16
                         height: 1
@@ -183,34 +210,37 @@ Item {
                         id: icon
                         x: 9
                         anchors.verticalCenter: parent.verticalCenter
-                        name: modelData.icon
+                        name: entry.modelData.icon
                         size: 16
-                        color: modelData.checked ? Theme.primary : danger ? Theme.error : menu.paper.fg(0.75)
+                        color: entry.modelData.checked ? Theme.primary : entry.danger ? Theme.error : menu.paper.fg(0.75)
                     }
                     StyledText {
                         anchors.left: icon.right
                         anchors.leftMargin: 9
                         anchors.verticalCenter: parent.verticalCenter
-                        text: modelData.label
-                        color: modelData.checked ? Theme.primary : danger ? Theme.error : menu.paper.ink
+                        text: entry.modelData.label
+                        color: entry.modelData.checked ? Theme.primary : entry.danger ? Theme.error : menu.paper.ink
                         font.pixelSize: Theme.fontSizeSmall
-                        font.weight: modelData.checked ? Font.DemiBold : Font.Normal
+                        font.weight: entry.modelData.checked ? Font.DemiBold : Font.Normal
                     }
                     DankIcon {
                         anchors.right: parent.right
                         anchors.rightMargin: 8
                         anchors.verticalCenter: parent.verticalCenter
-                        visible: modelData.checked ?? false
+                        visible: entry.modelData.checked ?? false
                         name: "check"
                         size: 14
                         color: Theme.primary
                     }
                     MouseArea {
-                        id: itemArea
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: menu.choose(modelData.id)
+                        // The pointer and the keys share one highlight, so they never show two rows
+                        onEntered: menu.current = entry.index
+                        onExited: if (menu.current === entry.index)
+                            menu.current = -1
+                        onClicked: menu.choose(entry.modelData.id)
                     }
                 }
             }

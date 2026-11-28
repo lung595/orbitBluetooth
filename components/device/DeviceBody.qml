@@ -152,6 +152,8 @@ BodyState {
     onConnectedChanged: scene.onBodyConnectionChanged(body, connected)
 
     function pop() {
+        if (!body.scene.motion)
+            return;
         motion.pop();
     }
     function celebrate() {
