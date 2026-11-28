@@ -200,6 +200,8 @@ dms ipc call orbitBluetooth separate         # end listening together
 dms ipc call orbitBluetooth diagnostics      # the anonymous report: the first call starts it, run it again 2 s later (or sh scripts/diagnose.sh)
 ```
 
+In a device's menu: <kbd>↑</kbd> / <kbd>↓</kbd> move the highlight, <kbd>Enter</kbd> or <kbd>Space</kbd> choose, <kbd>Esc</kbd> closes.
+
 In the group chooser (*Create a group…*): <kbd>↑</kbd> / <kbd>↓</kbd>, <kbd>Space</kbd>, <kbd>Enter</kbd> and <kbd>Esc</kbd>, and <kbd>H</kbd> hides or brings back the output under the cursor (<kbd>→</kbd> and <kbd>←</kbd> open and fold its *Hidden* section).
 
 Bind the commands in your compositor, for example in niri: `Mod+N { spawn "dms" "ipc" "call" "orbitBluetooth" "ancCycle"; }`, or in Hyprland: `bind = SUPER, N, exec, dms ipc call orbitBluetooth ancCycle`.

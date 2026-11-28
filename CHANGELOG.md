@@ -5,6 +5,45 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+### Added
+
+- **The device menu works from the keyboard.** It took only Escape before, unlike the group chooser. Now it takes the keys when it opens: Up and Down move one highlight along the entries and stop at the first and the last, Return or Space choose the highlighted one, and Escape still closes. The pointer moves the same highlight, so two rows are never lit at once (`OrbitMenu.qml`; test: `tests/qml/menuKeys.test.qml`).
+
+### Fixed
+
+- **The charging beam of a lone device was invisible at rest.** The ring started with its first place straight behind this computer's core. A single connected device sat on the core there, and its beam was 0 px long, so it only showed while you dragged the device away. This was most visible with Filament, in the Control Center tile (which starts the ring again each time it opens), with *Reduce motion* and on an idle desktop widget. The ring now starts with that place on the side, so the device rests beside the core. The suggested group's ghost moves with it: with *Reduce motion* it now rests on the right of the ring, beside the core (`OrbitPhysics.qml`; test: `tests/qml/loneBeam.test.qml`).
+- **A short beam still reads as a link.** When a device passes close in front of this computer, the beam's source flare, Filament's end fades and Chain's and Pulse's end margins now shrink with the beam instead of covering it (`beam.frag`, `ChargeBeam.qml`, `BeamChain.qml`, `BeamPulse.qml`). Pulse's three capsules are a sixth of the link at most, so they no longer merge into one blob on a short link.
+- **Two charging devices no longer pulse in unison.** Each device's beam delay was a fixed number of seconds, which came to almost nothing with Pulse and to exactly nothing with Chain. It is now a share of each style's own cycle, in steps of a quarter, so it shows the same in every style. The two buds of an earbuds case are half a cycle apart (`BeamMotion.js`; tests: `tests/beamStyle.test.js`).
+- **The desktop widget's beam no longer jumps when the pointer leaves.** It switched to its still frame when the scene went to sleep, then jumped back when the pointer came back. It now holds where it was and goes on from there (`ChargeBeam.qml`).
+- **Horizon no longer blinks.** The knot on its ring dimmed from 70 % to 35 % at the ring's ends; it now shades smoothly round the ring. The train of grains fades out with its head instead of vanishing when it starts again. The left earbud's beam is now a mirror image of the right one, not the right one turned round, so Horizon's arc bends the same way on both sides (`HorizonShape.js`, `EarbudsTrio.qml`).
+- **Chain and Horizon in the earbuds card had no rail.** Their unlit dots and their ring were drawn in a transparent colour there; they now take the rail colour, as in the orbit (`EarbudsTrio.qml`).
+- **A pending connection no longer freezes on the desktop widget.** The connecting comet stopped when the pointer left the widget, for as long as the connection took (up to 25 s). It keeps moving while the widget can be seen (`OrbitPhysics.qml`; test: `tests/qml/idleComet.test.qml`).
+- **Each connection waits its own 25 s.** The connection timeout was one timer for all devices, started again at each drag, so dragging a second device in pushed back the first one's failure. Pulling a second device out also dropped the 8 s check on the first. Each device now has its own deadline (`OrbitConnections.qml`; test: `tests/qml/connectDeadlines.test.qml`).
+- **A note that replaces another one stays its full time.** It only got what was left of the old note's few seconds. A note under the pointer still waits for the pointer to leave (`OrbitNote.qml`; test: `tests/qml/noteTimer.test.qml`).
+- **The offer, the note and the hint fade out with their words.** They emptied their text first, so the offer pill and the note card shrank before they faded and the hint had nothing left to fade.
+- **Reduce motion stops the animations that still ran with it on.** The values still change: they just snap into place. A test now fails when a new animation of a device lacks the setting's check (`tests/structure.test.js`). What still moved:
+  - a device's hide, place, hover, connect and fade transitions, its halo, glow, fill and glyph colour fades, the grow when it is focused, and the pop when it appears (a wired output's pop and hover too);
+  - the sonar rings of a connection (now hidden), and the ring wave, core pulse, lock ring, tether pulse and shake of a connect or a disconnect;
+  - the fades of the charging beam, the tether, the quick-disconnect button and the earbuds case;
+  - the cards' shared rise and the battery card's colour and fill animations;
+  - the starfield's drag parallax and its slide.
+- **The device menu stays inside the scene** when the noise-control modes arrive after it opened (they grew it past the bottom edge, out of reach). The group's names tip near an edge also stays inside the scene, instead of being cut. The menu, the group chooser and the tip now share one rule and the theme's margin (`Physics.keepInside`).
+- **Long names wrap inside their space.** A long device name grew out of its hidden-list row and of the *Connect* offer pill. Long refusal notes and drag hints ran past the sky. Long names in the group's tip were not centred like the note under it. A long name under a volume scope's side number now stays on one line and is cut short, so the number above it does not move (test: `tests/qml/sideLabel.test.qml`).
+- **The DMS fonts are used everywhere.** Device labels and stat tiles used a fixed `monospace` instead of your DMS monospace font. The settings search field typed in Qt's default font. The volume scope's grid letters were not in the DMS font.
+- **Light theme colours.** The volume radar now uses the theme's colours on light paper, like the scope and the strip. The connected glyph in the hidden list is no longer paler than its own status line. On the volume screen, the note's action word turns dark under the pointer instead of keeping its colour. The guide now says that only the accents drawn on the sky are lifted.
+- **Smaller fixes on screen**:
+  - the armed **Forget** button of the detail card is red, as in the menu (it took the primary colour, like a selected toggle);
+  - the noise-control halo keeps its dashes or its second ring while it fades out;
+  - the ambient level slider no longer jumps under the pointer when the value goes from 9 to 10;
+  - the vertical bar pill's icon has the same colours as the horizontal one (grey with Bluetooth off, the primary colour with a device connected, DMS's widget icon colour otherwise);
+  - wired outputs in the group chooser and the hidden list use the same icons as the volume wheel (the chooser had the analog and the other icons swapped);
+  - dragging a row of the group chooser that the list scrolls away from no longer leaves the carry chip and the black hole's glow behind;
+  - the starfield repaints when the theme's second colour changes.
+
+### Changed
+
+- For contributors: the previews use the DMS fonts installed under `~/.local/share/fonts` when DMS has no `/usr/share` copy. The preview's hold and tap shots wait past the release, so they show the menu or the card. The test log has no QML warning left. The sky colours of the starfield and the black hole's backdrop are read from `NightColors`. The screenshots that moved are regenerated.
+
 ## 2.1.1 - 2026-11-26
 
 ### Fixed

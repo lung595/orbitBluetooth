@@ -43,6 +43,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 | Hover a connected device, click × | Disconnect (when *Quick disconnect button* is on) |
 | Click a device | It flies onto a detail card |
 | Right-click a device | Menu: connect or disconnect, noise-control modes, hide |
+| In a device's menu: <kbd>↑</kbd> / <kbd>↓</kbd>, then <kbd>Enter</kbd> or <kbd>Space</kbd> | Move the highlight along the entries, then choose the highlighted one |
 | Drag a device into the black hole | It is swallowed and hidden (it stays connected) |
 | Click the black hole | List of hidden devices, with **Show** to bring one back |
 | Click the center, or the **Scan** chip | Start discovery |
@@ -66,10 +67,10 @@ Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays 
 When a device you dragged in does not connect, it springs back out and a short note under the center says what happened, with the GitHub mark linking here:
 
 - **Could not pair…** — the device did not answer or declined. Put it back in pairing mode (often a long press on its button, until a light blinks), keep it close, and drag it in again. If it was paired with another computer or phone, turn that one's Bluetooth off first.
-- **…did not connect** — it is paired, but did not answer in 25 s. Check that it is on, charged and nearby; some earbuds only connect once out of their case.
+- **…did not connect** — it is paired, but did not answer in 25 s (each device has its own 25 s, so dragging in a second one does not push back the first one's). Check that it is on, charged and nearby; some earbuds only connect once out of their case.
 - **…was not paired** — Orbit could not read what the device does, so it did not trust it. See [Pairing safety](#pairing-safety).
 
-The note goes away by itself after a few seconds, or stays while the pointer is on it. From the command line, `dms ipc call orbitBluetooth …` replies that something cannot be done with the same link.
+The note goes away by itself after a few seconds, or stays while the pointer is on it. A new note that takes its place gets its own few seconds. From the command line, `dms ipc call orbitBluetooth …` replies that something cannot be done with the same link.
 
 ### If it does not disconnect
 
@@ -633,7 +634,9 @@ Each clip shows the style moving, as its still frame under Reduce motion, and wi
 - **Colors** come from your theme: the beam starts in the theme's primary at the host and ends in the charging color of the battery arc (see [Battery arc colours](#battery-arc-colours)).
 - **Reduce motion** shows one still frame per style (Pulse: three capsules at rest; Filament: the three strands frozen; Chain: the lit window halfway along the link, it is not a gauge; Horizon: a grain and the knot at rest).
 - **Nothing runs** while the beam is not seen: not charging, the detail card open on that device, a Listen together member, the screen locked or off, the orbit covered on the desktop. The style you do not use is never built.
-- **Several devices** do not pulse in unison: each has a small, steady delay of its own. The two buds of an [earbuds trio](#earbuds-the-trio) use the same style, 0.4 s apart.
+- **Several devices** do not pulse in unison: each has a steady delay of its own, in steps of a quarter of its style's cycle, so it shows the same in every style. The two buds of an [earbuds trio](#earbuds-the-trio) use the same style, half a cycle apart.
+- **A short link** (a device passing close in front of your machine) still reads as a bright link: the flare at the host, the strands' end fades and the capsules shrink with the beam instead of covering it.
+- **On the desktop widget** the beam holds where it is when the scene goes to sleep (the pointer left), and goes on from there when it wakes.
 - **A value Orbit does not know** (a typo, a style from a newer version) is Filament.
 - **From the command line**: `dms ipc call orbitBluetooth beamStyle pulse` (or `filament`, `chain`, `horizon`) tries a style until the shell restarts, in memory only, nothing is saved; `beamStyle reset` gives the setting back.
 
