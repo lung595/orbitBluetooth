@@ -8,8 +8,9 @@ import "mock/Devices.js" as Devices
 // Test of a device's arrival (3.0): one found while the view scans flies in
 // from beyond the edge with a tail and wears a "new" dot, which goes after
 // its time (10 s, shortened here) or once it is paired; the devices around
-// when the view opened, one shown again from the black hole and, with
-// Reduce motion, the flight itself are left out (the dot still shows then).
+// when the view opened, one shown again from the black hole, one found
+// again after BlueZ forgot it and, with Reduce motion, the flight itself are
+// left out (the dot still shows then).
 // The real scene, made-up devices; settings writes reload the preferences
 // at once, as DMS does. Run with tests/qml/run.sh.
 Item {
@@ -165,11 +166,30 @@ Item {
             }
         },
         {
-            "then": 0,
+            "then": 1200,
             "run": () => {
                 const b = h.body(h.speaker);
                 tally.check("Reduce motion: it starts where the others do", h.spawnedAt[h.speaker] < 1.4, true);
                 tally.check("with no tail, but the dot", [h.part(b, "arrivalTail").visible, h.part(b, "arrivalDot").visible], [false, true]);
+                // BlueZ forgets an unpaired device a while after it was found
+                SettingsData.reduceMotion = false;
+                scene.previewDevices = scene.previewDevices.filter(d => d.address !== h.buds);
+                scene.refresh();
+            }
+        },
+        {
+            "then": 100,
+            "run": () => {
+                tally.check("forgotten by BlueZ: its body goes", h.body(h.buds) === undefined, true);
+                h.add(Devices.make(h.buds, "Pulse Buds", "audio-headset", false, false, 0));
+            }
+        },
+        {
+            "then": 0,
+            "run": () => {
+                const b = h.body(h.buds);
+                tally.check("found again: not news, it starts where the others do", h.spawnedAt[h.buds] < 1.4, true);
+                tally.check("with no tail and no dot", [h.part(b, "arrivalTail").visible, h.part(b, "arrivalDot").visible], [false, false]);
             }
         }
     ]

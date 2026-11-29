@@ -44,6 +44,10 @@ Item {
             "homeHash": 0.62
         })
 
+    // Addresses that already had a body in this view: BlueZ forgets an
+    // unpaired device 30 s after a scan stops, and one found again is not news
+    property var _shown: ({})
+
     function kick() {
         _lively = true;
         _calmFor = 0;
@@ -70,13 +74,14 @@ Item {
             scene.spawnFrom = next;
             b.pop();
         } else {
-            // Found while scanning (not around when the view opened): it flies
-            // in from beyond the clipped edge like a comet; with Reduce motion
-            // it starts where the others do and only wears the "new" dot.
+            // Found while scanning (not around when the view opened, never
+            // shown in it before): it flies in from beyond the clipped edge
+            // like a comet; with Reduce motion it starts where the others do
+            // and only wears the "new" dot.
             // shortcut: any body first shown during a scan counts, so turning on
             // "Show unnamed" or "More devices" while scanning sends comets too;
             // tell them apart by the device's first sighting if anyone minds
-            const news = scene.offerPrimed && scene.discovering && !b.connected && !b.paired;
+            const news = scene.offerPrimed && scene.discovering && !b.connected && !b.paired && !_shown[b.address];
             const far = news && scene.motion ? 2.2 : 1.25;
             const a = b.homeHash * Math.PI * 2;
             b.px = geo.cx + Math.cos(a) * geo.rx * far;
@@ -84,6 +89,7 @@ Item {
             if (news)
                 b.arrive();
         }
+        _shown[b.address] = true;
         b.spawned = true;
     }
 
