@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Window
 import QtQuick.Controls.Material
-import Qt.labs.folderlistmodel
 import Quickshell.Services.Pipewire
 import qs.Common
 import qs.Services
@@ -16,9 +15,8 @@ import "mock/State.js" as State
 // battery, reopening the view...), to see them move 1:1 before a release.
 // Window: scripts/preview/live.sh
 // Check mode, for agents (renders once, then quits):
-//   qml-qt6 -I imports live.qml -- shot <out.png> [reduce] [after=<ms>]
-// A pill.qml next to this file shows at the bottom of the panel (it can read
-// `scene` and `win`); without one the panel ends with the events.
+//   qml-qt6 -I imports live.qml -- shot <out.png> [reduce] [pill] [after=<ms>]
+// pill.qml shows the bar pill at the bottom of the panel (it reads `scene` and `win`).
 Window {
     id: win
     readonly property var args: {
@@ -244,15 +242,8 @@ Window {
                 }
             }
 
-            FolderListModel {
-                id: pillFile
-                folder: Qt.resolvedUrl(".")
-                nameFilters: ["pill.qml"]
-                showDirs: false
-            }
             Loader {
                 width: column.width
-                active: pillFile.count > 0
                 source: "pill.qml"
             }
         }
