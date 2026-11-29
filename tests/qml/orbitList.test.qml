@@ -100,12 +100,26 @@ Item {
             tally.check("Disconnect runs the orbit's disconnect", cans.disconnects, 1);
         },
         () => {
+            row("Cans").body.phase = "connecting";
+            scene.wake();
+            // Long enough for the bodies to settle behind the list
+            return 3000;
+        },
+        () => {
+            h.fx0 = scene.fxTime;
+        },
+        () => {
+            tally.check("a pending connect offers Cancel and draws no comet behind the list", [word("Cans"), scene.settled, scene.fxTime], ["Cancel", true, h.fx0]);
+            row("Cans").body.phase = "idle";
+        },
+        () => {
             h.width = 320;
         },
         () => {
             tally.check("wide enough: the orbit is back", [scene.listMode, !!list(), scene.world.visible, scene.awake], [false, false, true, true]);
         }
     ]
+    property real fx0: 0
     property int at: 0
     Timer {
         id: clock
@@ -117,7 +131,8 @@ Item {
             tally.finish();
             return;
         }
-        steps[at++]();
+        // A step may return how long to wait before the next one
+        clock.interval = steps[at++]() || 400;
         clock.start();
     }
     Component.onCompleted: clock.start()

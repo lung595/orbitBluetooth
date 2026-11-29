@@ -285,8 +285,9 @@ Item {
         }
         // The comet is checked whenever the scene can be seen, not only while
         // awake: on the desktop, awake follows the pointer, and a connect
-        // pending for up to 25 s froze mid-comet once the pointer left
-        if (s.active && s.visible && s.width > 0 && !s.screenAsleep && !s.covered) {
+        // pending for up to 25 s froze mid-comet once the pointer left. The
+        // list hides the orbit: its row says "Cancel", no frame is drawn for it
+        if (s.active && s.visible && s.width > 0 && !s.screenAsleep && !s.covered && !s.listMode) {
             for (const b of all)
                 if (b.phase === "connecting")
                     comet = true;
