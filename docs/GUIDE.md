@@ -5,7 +5,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 ## Contents
 
 - [Widgets](#widgets)
-- [The orbit](#the-orbit) · [Keys and zoom](#keys-and-zoom) · [If it does not connect](#if-it-does-not-connect) · [If it does not disconnect](#if-it-does-not-disconnect) · [Bluetooth is off](#bluetooth-is-off)
+- [The orbit](#the-orbit) · [Keys and zoom](#keys-and-zoom) · [First steps](#first-steps) · [If it does not connect](#if-it-does-not-connect) · [If it does not disconnect](#if-it-does-not-disconnect) · [Bluetooth is off](#bluetooth-is-off)
 - [The detail card](#the-detail-card)
 - [Long press](#long-press)
 - [The two volumes](#the-two-volumes) · [Separate PC volume](#separate-pc-volume) · [Visualizer](#visualizer) · [Smart volume steps](#smart-volume-steps) · [Volume keys](#volume-keys) · [Volume keys with a group](#volume-keys-with-a-group) · [What really plays](#what-really-plays)
@@ -89,6 +89,14 @@ The keys work whenever the orbit is open, except while you type a new name, whil
 **The keys' line.** A faint line at the bottom left names them (*S scan · B Bluetooth · H hidden · ? help*; in a narrow view only *? keys*). <kbd>?</kbd> or a click on it unfolds a card with every key and gesture; <kbd>?</kbd>, <kbd>Esc</kbd> or a click folds it. The line steps aside for the hint, a note, a card or a carried device, and on the desktop widget's glass it shows only while the pointer is over it.
 
 **Zoom.** Scroll over the sky to make the devices and this computer bigger or smaller (from 0.8 to 1.5 times); the orbits make room so nothing leaves the view. The zoom is not saved: the orbit opens at its normal size. Over a member of a Listen together group, over the gauge around the center, or with a card or a menu open, the wheel moves a volume as before. A scroll keeps doing what it started with until you pause for 0.3 s, so a zoom that passes over a planet never changes its volume.
+
+### First steps
+
+The first time the orbit opens, three bubbles show one after the other: drag a device to the center to connect it, turn the ring to OFF to switch Bluetooth off, drop a device in the black hole to hide it. A click on a bubble shows the next one; a bubble clicked never comes back, in any view. None shows while you carry a device, while a card, a menu or the keys' card is open, while Bluetooth is off, or on the desktop widget's glass while the pointer is away.
+
+**The arrow.** After the bubbles, the first time the pointer is on a device, an arrow draws itself out once: toward the center for a device to connect, outward for a connected one (pull it away to disconnect). Each arrow plays once. Later, a pale one shows only once the pointer has stayed 2 s on a device. With *Reduce motion* the arrow shows whole at once.
+
+What was seen is one number in DMS's state file for Orbit, not in the settings; uninstalling Orbit erases it.
 
 ### If it does not connect
 
@@ -848,6 +856,7 @@ The CPU figure is the whole shell (DMS and every plugin), not Orbit's share.
 - **Learned groups**: with **Learn my groups** on (default), Orbit keeps in its own settings, for at most 8 groups, only short hashes of the outputs you listened to together (no name, no address), how many times and the day of the last time. It never leaves your computer, **Forget what Orbit learned** or switching the option off erases it at once, and uninstalling Orbit erases it with the rest. [More](#learn-my-groups)
 - **New devices**: with **Offer new devices** on (default), Orbit keeps in its own settings, for at most 64 headphones, earbuds or speakers it offered, only a short hash of each (no name, no address), the days it was seen, how many times you closed its card and until when it stays quiet; a device unseen for 90 days is forgotten. It never leaves your computer and uninstalling Orbit erases it. [More](#new-devices)
 - **Favourites**: the addresses of the starred devices (at most 64, nothing else) are kept in Orbit's own settings; the star also sets the device's *Trusted* flag, which BlueZ stores. Forget or the star removes Orbit's part; uninstalling Orbit erases it with the rest.
+- **First steps**: which first-use bubbles and arrows you have seen (one number) is kept in DMS's state file for Orbit; uninstalling Orbit erases it. [More](#first-steps)
 - **Hidden devices**: the list of what you hid in the black hole, Bluetooth devices and wired outputs (an address or a node name and the name it had, at most 64), is kept in Orbit's own settings; **Show** or the buttons of the settings empty it. [More](#hiding-devices-the-black-hole)
 - **The two volumes** talk to the local sound server (PipeWire) only, and the picture of the sound is read locally with `cava`.
 - **Codec and ring**: a headset's codec changes only when you click one on its card (`pactl set-card-profile`); WirePlumber remembers that choice for the headset, and *Auto* gives it back to the headset and PipeWire. The bell plays a sound shipped with Orbit through `pw-play`, to the headset only.

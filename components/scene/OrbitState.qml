@@ -75,6 +75,8 @@ Item {
     property bool renaming: false
     // The legend of keys and gestures, unfolded by ? (OrbitFocus); never saved
     property bool helpOpen: false
+    // The device body under the pointer (DeviceBody.hovered), for the first-use arrow
+    property var pointedBody: null
     property real clock: 0
     property real fxTime: 0
     // When the black hole last swallowed a shooting star (effects clock)

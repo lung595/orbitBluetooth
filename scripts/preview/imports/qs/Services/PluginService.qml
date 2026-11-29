@@ -13,6 +13,23 @@ QtObject {
     property bool remember: false
     function setGlobalVar(id, k, v) {
     }
+    // DMS's plugin state file: the previews start with every first-use tip
+    // seen (Coach.js bits), so no bubble covers a screenshot
+    signal pluginStateChanged(string pluginId)
+    property var state: ({
+            "tipsSeen": 31
+        })
+    function loadPluginState(id, k, def) {
+        return state[k] ?? def;
+    }
+    function savePluginState(id, k, v) {
+        if (!remember)
+            return;
+        state = Object.assign({}, state, {
+            [k]: v
+        });
+        service.pluginStateChanged(id);
+    }
     function savePluginData(id, k, v) {
         if (!remember)
             return;

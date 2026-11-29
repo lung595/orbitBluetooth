@@ -35,7 +35,10 @@ QtObject {
                 root[key] = next;
         }
     }
-    Component.onCompleted: _load()
+    Component.onCompleted: {
+        _load();
+        _loadTips();
+    }
 
     readonly property bool showUnnamed: _get("showUnnamed", false)
     readonly property bool showLabels: _get("showLabels", true)
@@ -146,6 +149,26 @@ QtObject {
 
     readonly property bool reduceMotion: SettingsData.reduceMotion
 
+    // The first-use tips already seen (Coach.js bits), in DMS's plugin state
+    // file (<state>/plugins/orbitBluetooth_state.json), not the settings: a
+    // tip is no setting, and savePluginData would reload every surface.
+    // shortcut: a DMS without savePluginState keeps them in the settings, drop that once requires_dms has it
+    readonly property bool _stateApi: typeof PluginService.savePluginState === "function"
+    property int tipsSeen: 0
+    function _loadTips() {
+        tipsSeen = Number(_stateApi ? PluginService.loadPluginState(pluginId, "tipsSeen", 0) : _get("tipsSeen", 0)) || 0;
+    }
+    function seeTips(bits) {
+        const next = tipsSeen | bits;
+        if (next === tipsSeen)
+            return;
+        tipsSeen = next;
+        if (_stateApi)
+            PluginService.savePluginState(pluginId, "tipsSeen", next);
+        else
+            set("tipsSeen", next);
+    }
+
     function set(key, value) {
         PluginService.savePluginData(pluginId, key, value);
     }
@@ -200,8 +223,20 @@ QtObject {
     property Connections _watch: Connections {
         target: PluginService
         function onPluginDataChanged(changedId) {
-            if (changedId === root.pluginId)
+            if (changedId === root.pluginId) {
                 root._load();
+                if (!root._stateApi)
+                    root._loadTips();
+            }
+        }
+    }
+    // Another surface saw a tip: this one does not show it again
+    property Connections _watchState: Connections {
+        target: PluginService
+        ignoreUnknownSignals: true
+        function onPluginStateChanged(changedId) {
+            if (changedId === root.pluginId)
+                root._loadTips();
         }
     }
 }

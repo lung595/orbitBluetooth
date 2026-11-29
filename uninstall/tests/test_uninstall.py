@@ -198,6 +198,19 @@ class SweepTest(unittest.TestCase):
         with open(self.shell.settings) as f:
             self.assertEqual(f.read(), "{ not json")
 
+    def test_uninstall_removes_the_state_file_only(self):
+        # The first-use tips seen, in DMS's plugin state file beside session.json
+        folder = os.path.join(os.path.dirname(self.shell.session), "plugins")
+        os.makedirs(folder, exist_ok=True)
+        mine, other = os.path.join(folder, ID + "_state.json"), os.path.join(folder, "abyss_state.json")
+        write(mine, {"tipsSeen": 31})
+        write(other, {"x": 1})
+        self.assertFalse(self.shell.run())
+        self.assertTrue(os.path.exists(mine))
+        os.remove(self.shell.manifest)
+        self.assertTrue(self.shell.run())
+        self.assertEqual([os.path.exists(mine), read(other)], [False, {"x": 1}])
+
     def test_uninstall_removes_the_loopback_link(self):
         os.remove(self.shell.manifest)
         self.assertTrue(self.shell.run())

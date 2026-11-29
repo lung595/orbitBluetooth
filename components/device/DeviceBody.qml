@@ -124,6 +124,14 @@ BodyState {
     readonly property real ringScale: (slotMix * depthScale + (1 - slotMix) * (0.66 + 0.34 * signal) * Perspective.lean(depth, profile)) * connectedMix * (scene.glass ? 0.75 : 1) * scene.centre.system.k
     readonly property real baseScale: focused ? 1 : ringScale + (roleDiameter / diameter - ringScale) * roleMix
     readonly property bool hovered: mouse.containsMouse && !scene.cardOpen
+    // Told to the scene for the first-use arrow (GestureHint): no overlay
+    // over the sky may take the bodies' hover
+    onHoveredChanged: {
+        if (hovered)
+            scene.pointedBody = body;
+        else if (scene.pointedBody === body)
+            scene.pointedBody = null;
+    }
     // How whole it is drawn: a copy behind the source of a group is drawn over it, so
     // it keeps only a dashed outline there (whole again when it is picked: the
     // focus card shows it big)
