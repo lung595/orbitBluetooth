@@ -174,8 +174,10 @@ eq("a window without layout yet does not count", Cover.covered(spaces, [{ worksp
     eq("drop: a smaller body (far in the ring) has a smaller zone", [Physics.dropOnto(mover, [big], 240, 50) === big, Physics.dropOnto(mover, [Object.assign({}, big, { baseScale: 0.5 })], 240, 50)], [true, null]);
     eq("drop: a tiny planet keeps the 60 px floor", [Physics.dropRadius(Object.assign({}, mate, { diameter: 10 })), Physics.dropRadius(Object.assign({}, mate, { diameter: 10, baseScale: 0.2 }))], [60, 60]);
     // The zone a click lands in (D297)
-    eq("hit: at least 28 px, however small the disc is drawn", [Physics.HIT_MIN, Physics.hitDiameter({ diameter: 51, baseScale: 0.2 }), Physics.hitDiameter({ diameter: 20, baseScale: 0.3 })], [28, 51, 28]);
-    eq("hit: as wide as the disc when it is drawn wider than the body", [Physics.hitDiameter({ diameter: 51, baseScale: 1.2 }), Physics.hitDiameter({ diameter: 51, baseScale: 1 })], [51 * 1.2, 51]);
+    eq("hit: at least 44 px, however small the disc is drawn", [Physics.HIT_MIN, Physics.hitDiameter({ diameter: 51, baseScale: 0.2 }), Physics.hitDiameter({ diameter: 20, baseScale: 0.3 })], [44, 51 * 1.05, 44]);
+    eq("hit: as wide as the disc when it is drawn wider than its slot, else 5 % wider", [Physics.hitDiameter({ diameter: 51, baseScale: 1.2 }), Physics.hitDiameter({ diameter: 51, baseScale: 1 })], [51 * 1.2, 51 * 1.05]);
+    // Two neighbours at the spacing separate() keeps (1.05 slots apart) touch, no more
+    eq("hit: neighbours' zones do not overlap at their spacing", Physics.hitDiameter({ diameter: 51, baseScale: 1 }) <= 51 * 1.05, true);
 }
 
 // --- keepInside: the menus and chooser stay off the scene's edge -------------------------

@@ -107,11 +107,14 @@ function dragArm(g, holding, x, y) {
 
 // A body is caught within a disc of at least HIT_MIN px however small it is
 // drawn, so a planet far away in the profile view is as easy to click as a near
-// one (D297); wider when it is drawn wider (the source of a group)
-var HIT_MIN = 28;
+// one (D297); a little wider than its slot, up to the spacing separate() keeps
+// between neighbours (HIT_GROW) so their zones barely overlap, and wider still
+// when it is drawn wider (the source of a group)
+var HIT_MIN = 44;
+var HIT_GROW = 1.05;
 
 function hitDiameter(o) {
-    return Math.max(HIT_MIN, o.diameter * Math.max(1, o.baseScale));
+    return Math.max(HIT_MIN, o.diameter * Math.max(HIT_GROW, o.baseScale));
 }
 
 // A drop lands within twice a disc's radius of its centre, and never closer

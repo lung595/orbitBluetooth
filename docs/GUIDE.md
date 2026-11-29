@@ -361,7 +361,7 @@ While a group listens, the **source** (the output you hear, the first one of the
 - **Names around the sun** fade while a group has the center, so they do not crowd it; point at a device or drag it and its name shows.
 - **Dragging** a device stops the sun in a moment, so you aim at something that holds still; it sets off again when you let go.
 - **Bring this computer back**: click it. It returns to the middle and the group steps back, smaller, to its place on the ring. Click any device of the group to bring the group back to the center. A click on a device of the group at the center opens its card, as before.
-- **Far devices are still easy to hit**: every device has an invisible click zone of at least 28 px, even when its disc is drawn smaller.
+- **Far devices are still easy to hit**: every device has an invisible click zone of at least 44 px, a little wider than its disc, even when the disc is drawn smaller.
 - **A new source** (the output you hear changes) grows into its size and the old one shrinks, instead of jumping.
 - **Add one more**: drop a connected audio device on the center planet (or on any other device of the group); the drop zone is twice the size of the disc you see, at least 60 px, and the invitation lights up as soon as you enter it. A device that is not connected gets a short note, with a link to [Listen together](#listen-together), telling you to connect it first; the other refusals are in [Limits](#limits).
 - **Reduce motion**: no trip. The group is put in place at once, this computer stays at its resting place (up on the left, behind the group), nothing orbits and nothing pulses; a recall is a short fade.

@@ -62,6 +62,7 @@ The sky, the halo, the breathing and the dust ride the scene's one clock and sto
 - **The anonymous report lists the two new choices** (*Low battery warning*, *Connection popups*). The chart has no value, so the report leaves it out (`diagnostics/Codes.js`).
 - **The Control Center tile says more.** Its line now reads, most important first, the main audio device, its battery, its noise-control mode and how many others are connected (*WH-1000XM6 · 72% · ANC · +1*). The 12-character cut is gone, since DMS shortens what does not fit. Its icon shows the kind of that device (headphones, earbuds, mouse, gamepad…) (`TileText.js`; test: `tests/tile.test.js`).
 - **The desktop "Backdrop" setting is now called "Veil opacity"**, which says what it changes. Searching for "backdrop" still finds it.
+- **Devices are easier to click.** Every device takes a click within 44 px at least (was 28 px), a little wider than its disc, short of overlapping its neighbours (`Physics.hitDiameter`; test: `tests/scene.test.js`).
 
 ### Removed
 
