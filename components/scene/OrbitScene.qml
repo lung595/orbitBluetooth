@@ -228,6 +228,9 @@ OrbitState {
     function forget(b) {
         connections.forget(b);
     }
+    function setFavourite(b, on) {
+        connections.setFavourite(b, on);
+    }
     function onBodyConnectionChanged(b, isConnected) {
         connections.onBodyConnectionChanged(b, isConnected);
     }

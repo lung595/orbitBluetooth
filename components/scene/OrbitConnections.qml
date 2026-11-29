@@ -167,13 +167,25 @@ Item {
     }
 
     // Unpairs the device, and drops what Orbit kept about it (its icon
-    // choice), so it comes back as new
+    // choice, its star), so it comes back as new
     function forget(b) {
         if (!b || !b.device)
             return;
         connections.scene.clearFocus();
         connections.scene.prefs.setGlyphOverride(b.address, "auto");
+        connections.scene.prefs.setFavourite(b.address, false);
         b.device.forget();
+    }
+
+    // The card's star. On: BlueZ trusts it (it may connect to this PC) and
+    // Orbit connects it when Bluetooth turns on. Off: only Orbit's part;
+    // Trusted stays, or the device would have to ask before each connection
+    function setFavourite(b, on) {
+        if (!b || !b.device)
+            return;
+        if (on)
+            b.device.trusted = true;
+        connections.scene.prefs.setFavourite(b.address, on);
     }
 
     // Any connection edge, including ones made elsewhere (auto-reconnect)

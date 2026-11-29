@@ -94,6 +94,11 @@ Item {
 
     readonly property alias codecs: codecSwitcher
 
+    // The card's star: Orbit connects the favourites when Bluetooth turns on
+    FavouriteConnect {
+        favourites: prefs.favouriteDevices
+    }
+
     // What the user listens to together, kept for the ghost group (D299)
     HabitLog {
         session: audioRoute.together

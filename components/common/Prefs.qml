@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import "../device/BeamStyle.js" as BeamStyle
 import "../together/Delay.js" as Delay
+import "Favourites.js" as Favourites
 import "Hidden.js" as Hidden
 import "../volume/Audiophile.js" as Audiophile
 import "../volume/Polar.js" as Polar
@@ -24,7 +25,7 @@ QtObject {
     // The settings that hold a map change only when their content does: a
     // fresh object on every save (a volume level, a hidden device) would
     // wake every view bound to any of them (P137)
-    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits", "offerMemory"]
+    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits", "offerMemory", "favouriteDevices"]
     function _load() {
         _data = SettingsData.getPluginSettingsForPlugin(pluginId) || ({});
         for (const key of _maps) {
@@ -155,6 +156,18 @@ QtObject {
 
     function setHidden(address, name, hidden) {
         set("hiddenDevices", Hidden.set(hiddenDevices, address, name, hidden));
+    }
+
+    // The card's star: address -> true, connected by Orbit when Bluetooth
+    // turns on (Favourites.js, FavouriteConnect.qml)
+    property var favouriteDevices: ({})
+    function isFavourite(address) {
+        return Favourites.isFavourite(favouriteDevices, address);
+    }
+    // Writes only on a change: a save rewrites the whole settings file
+    function setFavourite(address, on) {
+        if (isFavourite(address) !== !!on)
+            set("favouriteDevices", Favourites.set(favouriteDevices, address, on));
     }
 
     function imageFor(device) {

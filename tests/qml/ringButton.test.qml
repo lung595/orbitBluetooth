@@ -2,7 +2,9 @@ import QtQuick
 import Quickshell.Io
 import "components/card"
 
-// Test of the card's "make it ring" button (CardActions, RingTone): hidden
+// Test of the card's star (CardActions: shown for a paired device, lit when it
+// is a favourite, a click asks the scene to flip it) and of its "make it ring"
+// button (CardActions, RingTone): hidden
 // without the headset's output, dimmed with its reason while the level the
 // beep goes through is muted or too low (a click then plays nothing), and the
 // exact pw-play command otherwise: the headset's own output, no fallback, the
@@ -65,6 +67,19 @@ Item {
             }
             function hideBody(b) {
             }
+            property var favs: ({})
+            readonly property QtObject prefs: QtObject {
+                function isFavourite(address) {
+                    return !!card.scene.favs[address];
+                }
+            }
+            property var starred: []
+            function setFavourite(b, on) {
+                starred = starred.concat([[b.address, on]]);
+                favs = on ? {
+                    [b.address]: true
+                } : {};
+            }
         }
         width: 360
         height: 400
@@ -89,6 +104,7 @@ Item {
         return null;
     }
     readonly property var button: find(actions, "ringButton")
+    readonly property var star: find(actions, "starButton")
     function click() {
         // The button's own MouseArea, so its reason gate is what is tested
         h.button.children.find(c => "pressAndHoldInterval" in c).clicked(null);
@@ -103,6 +119,18 @@ Item {
     }
 
     property var steps: [() => {
+            tally.check("paired: the star, not lit", [h.star.visible, h.star.active], [true, false]);
+            h.star.children.find(c => "pressAndHoldInterval" in c).clicked(null);
+            tally.check("a click stars it, lit", [card.scene.starred, h.star.active], [[["AA:BB:CC:DD:EE:01", true]], true]);
+            h.star.children.find(c => "pressAndHoldInterval" in c).clicked(null);
+            tally.check("again: unstarred", [card.scene.starred.slice(-1), h.star.active], [[["AA:BB:CC:DD:EE:01", false]], false]);
+            card.body = Object.assign({}, card.body, {
+                "paired": false
+            });
+            tally.check("not paired: no star", h.star.visible, false);
+            card.body = Object.assign({}, card.body, {
+                "paired": true
+            });
             tally.check("no output: no button", h.button.visible, false);
             tally.check("nothing runs", plays().length, 0);
             // The device follows this PC: its output holds the PC's level

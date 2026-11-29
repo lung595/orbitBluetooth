@@ -2,8 +2,8 @@ import QtQuick
 import qs.Common
 
 // The two rows of corner buttons on the detail card. Left: the card itself
-// (back, look); right: the device (connect, ring, hide, forget). Two sides keep
-// the header balanced around the glyph.
+// (back, look) and the star; right: the device (connect, ring, hide, forget).
+// Two sides keep the header balanced around the glyph.
 Item {
     id: actions
     required property var card
@@ -35,6 +35,16 @@ Item {
             icon: "palette"
             active: actions.card.picking
             onClicked: actions.card.picking = !actions.card.picking
+        }
+        // Favourite: Orbit connects it when Bluetooth turns on
+        CardButton {
+            objectName: "starButton" // found by the tests
+            readonly property bool on: actions.card.scene.prefs.isFavourite(actions.card.body?.address ?? "")
+            paper: actions.paper
+            visible: !!actions.card.device && (actions.card.body?.paired ?? false)
+            icon: "star"
+            active: on
+            onClicked: actions.card.scene.setFavourite(actions.card.body, !on)
         }
     }
 
