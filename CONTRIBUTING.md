@@ -268,6 +268,8 @@ Orbit must cost nothing while nobody looks at it. Keep these rules when changing
 - **Listen together holds nothing at rest**: the copies are passive, never fall back to another output and no stream, silence or keep-alive is ever opened toward a member (a multipoint headset must be free to hand over to a phone). Check in an isolated PipeWire server (a scratch `PIPEWIRE_RUNTIME_DIR`, never the live one): with nothing playing every member output, copy and filter must be `idle`; a non-passive copy keeps the outputs `running`. Kill the shell stand-in with `kill -9` and every copy and node must be gone within two seconds.
 - **Honor DMS Reduce motion.**
 
+`tests/structure.test.js` guards the first rules: no `FrameAnimation` outside `scene/OrbitPhysics.qml` (the one frame clock behind `scene.fxTime`), no `Animation.Infinite`, and every repeating `Timer` binds its `running:` or stops itself.
+
 Measure before and after a change: CPU of the whole shell, % of one core, each state for 10 s, same machine (240 Hz screen). DMS alone: 0.7 %.
 
 | State | 1.4.1 | 1.4.0 | 1.3.2 |
