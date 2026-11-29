@@ -174,6 +174,18 @@ OrbitState {
         discovery.stop();
     }
 
+    // The scan waves' stamps (OrbitState). Only waves that really flew finish
+    // after a stop: not awake (a desktop widget nobody points at, a covered or
+    // sleeping screen) they stood frozen by the core, and with Reduce motion
+    // none flies, so none is left in flight when the scene wakes.
+    onDiscoveringChanged: {
+        if (discovering)
+            scanFrom = fxTime;
+        else
+            scanTo = motion && awake ? fxTime : scanFrom;
+        wake();
+    }
+
     onAutoScanChanged: discovery.update()
     readonly property bool _autoScanPref: prefs.autoScan
     on_AutoScanPrefChanged: discovery.update()

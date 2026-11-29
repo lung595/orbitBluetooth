@@ -246,7 +246,8 @@ Item {
             for (const b of all)
                 if (b.phase === "connecting")
                     comet = true;
-            // After a stop, the scan waves in flight finish their trip, awake or not
+            // After a stop, the scan waves in flight finish their trip, awake
+            // or not (a stop while not awake leaves none, OrbitScene)
             fx = fx || (s.scanBusy && !s.discovering && s.motion);
         }
         fx = fx || comet;

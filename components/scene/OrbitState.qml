@@ -71,7 +71,8 @@ Item {
     // When the black hole last swallowed a shooting star (effects clock)
     property real holeFlashAt: -10
     // The scan waves (ScanWave.js), on the effects clock: when discovery last
-    // started (waves are born at scanFrom + k * EVERY) and stopped.
+    // started (waves are born at scanFrom + k * EVERY) and stopped. OrbitScene
+    // stamps them: a stop reads whether the scene is awake.
     // shortcut: a restart within LIFE (2.6 s) of a stop restarts the cadence
     // and cuts the waves still in flight, upgrade if BlueZ toggles discovering mid-scan
     property real scanFrom: -10
@@ -87,14 +88,6 @@ Item {
             scanPingAt = born;
             sounds.play("ping");
         }
-    }
-    onDiscoveringChanged: {
-        if (discovering)
-            scanFrom = fxTime;
-        else
-            // With Reduce motion no wave flies: none is left to finish if motion comes back
-            scanTo = motion ? fxTime : scanFrom;
-        wake();
     }
     Component.onCompleted: if (discovering)
         scanFrom = fxTime

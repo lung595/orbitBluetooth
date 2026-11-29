@@ -10,7 +10,9 @@ import "mock/State.js" as State
 // Test of the scan waves' clock on the real scene (OrbitState, OrbitPhysics):
 // discovery stamps when it started and stopped on the effects clock; after a
 // stop the waves in flight finish their trip even on the desktop widget once
-// the pointer has left (not awake), then the clock rests; with Reduce motion
+// the pointer has left (not awake), then the clock rests; a stop once the
+// pointer has left mid-scan (the waves stood frozen) leaves none in flight
+// and nothing rings, the clock stays asleep; with Reduce motion
 // nothing is left in flight, only the still sphere while scanning, and no
 // wave shows up when motion comes back.
 // Run with tests/qml/run.sh.
@@ -40,6 +42,7 @@ Item {
     Component.onCompleted: PluginService.globalVars = State.globals("orbit", Date.now())
 
     property real fx0: 0
+    property real pingAt: 0
     property var steps: [() => {}, () => {
             tally.check("never scanned: no wave", [scene.scanBusy, scene.scanFrom], [false, -10]);
             h.fx0 = scene.fxTime;
@@ -61,6 +64,18 @@ Item {
             h.fx0 = scene.fxTime;
         }, () => {
             tally.check("then the effects clock rests", scene.fxTime, h.fx0);
+            BluetoothService.discovering = true;
+        }, () => {
+            // The pointer leaves mid-scan: the waves stand frozen by the core
+            scene.interacting = false;
+        }, () => {
+            tally.check("pointer away mid-scan: not awake", scene.awake, false);
+            h.fx0 = scene.fxTime;
+            h.pingAt = scene.scanPingAt;
+            BluetoothService.discovering = false;
+            tally.check("stopped while not awake: no wave left in flight", [scene.scanTo, scene.scanBusy], [scene.scanFrom, false]);
+        }, () => {
+            tally.check("stopped while not awake: the clock stays asleep, nothing rings", [scene.fxTime - h.fx0 < 0.1, scene.scanPingAt], [true, h.pingAt]);
             SettingsData.reduceMotion = true;
             scene.interacting = true;
             BluetoothService.discovering = true;
