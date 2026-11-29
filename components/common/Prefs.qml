@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Services
+import "../battery/BatterySessions.js" as Sessions
 import "../device/BeamStyle.js" as BeamStyle
 import "../together/Delay.js" as Delay
 import "Favourites.js" as Favourites
@@ -56,6 +57,10 @@ QtObject {
     readonly property bool quickDisconnect: _get("quickDisconnect", false)
     readonly property bool sounds: _get("sounds", false)
     readonly property real soundVolume: _get("soundVolume", 60) / 100
+    // System notifications (Notifier): the low-battery percent (0 when off)
+    // and the connected / disconnected popups
+    readonly property int lowBattery: Sessions.thresholdOf(_get("lowBattery", "15"))
+    readonly property bool notifyConnections: _get("notifyConnections", true)
     readonly property bool shootingStars: _get("shootingStars", true)
     readonly property string starDensity: _get("starDensity", "normal")
     readonly property bool desktopAmbient: _get("desktopAmbient", false)

@@ -180,7 +180,10 @@ Item {
     // Connection times, battery history and UPower facts of every device
     DeviceLog {
         publish: (name, value) => root._publish(name, value)
-        onLinked: (device, connected, initial) => batteryWatch.linked(device, connected)
+        onLinked: (device, connected, initial) => {
+            batteryWatch.linked(device, connected);
+            notifier.linked(device, connected, initial);
+        }
         onReading: (device, percent, charging) => batteryWatch.reading(device, percent, charging)
     }
 
@@ -193,7 +196,18 @@ Item {
     BatteryWatch {
         id: batteryWatch
         store: batteryHistory
+        threshold: prefs.lowBattery
         dnd: SessionData.doNotDisturb
         publish: (name, value) => root._publish(name, value)
+        onLow: (device, percent) => notifier.lowBattery(device, percent)
+    }
+
+    // Connected / disconnected and low-battery popups, told once here
+    // whatever surfaces are open
+    Notifier {
+        id: notifier
+        prefs: prefs
+        dnd: SessionData.doNotDisturb
+        adapterOn: BluetoothService.enabled
     }
 }
