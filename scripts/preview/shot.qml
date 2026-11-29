@@ -145,12 +145,17 @@ Window {
             autoScan: false
             previewDevices: win.devices
             audioRoute: fakeRoute
+            codecs: fakeCodecs
             foldVolume: win.fold
             volumeUnfolded: win.unfold
             cornerRadius: win.glass ? 0 : 16
         }
     }
 
+    FakeCodecs {
+        id: fakeCodecs
+        route: fakeRoute
+    }
     FakeRoute {
         id: fakeRoute
         focusDevice: scene.focusBody ? scene.focusBody.device : null

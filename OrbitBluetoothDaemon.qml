@@ -85,6 +85,15 @@ Item {
 
     readonly property alias route: audioRoute
 
+    // The card's codec switch: here, so a card closed mid-switch still
+    // resumes what was playing
+    CodecSwitcher {
+        id: codecSwitcher
+        route: audioRoute
+    }
+
+    readonly property alias codecs: codecSwitcher
+
     // What the user listens to together, kept for the ghost group (D299)
     HabitLog {
         session: audioRoute.together

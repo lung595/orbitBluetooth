@@ -115,6 +115,17 @@ Item {
                 muted: card.muted
             }
 
+            // The headset's codecs (A2DP, two or more): the switch runs in the daemon
+            CodecSwitch {
+                id: codecSwitch
+                visible: offered
+                width: parent.width
+                topPadding: Theme.spacingXS
+                switcher: card.scene.codecs
+                address: card.body && card.body.connected ? card.body.address : ""
+                shown: card.visible && card.scene.awake && !card.picking
+            }
+
             // One gap between the title block, the battery and the controls
             Item {
                 width: 1

@@ -123,6 +123,8 @@ Item {
     // The two volumes (the daemon's AudioRoute, D249). Not read-only: the
     // offscreen previews give a made-up one
     property var audioRoute: PluginService.pluginDaemonInstances[prefs.pluginId]?.route ?? null
+    // The card's codec switch, in the daemon (CodecSwitcher)
+    property var codecs: PluginService.pluginDaemonInstances[prefs.pluginId]?.codecs ?? null
 
     // What did not work, said under the core (OrbitNote), null when nothing
     property var note: null
