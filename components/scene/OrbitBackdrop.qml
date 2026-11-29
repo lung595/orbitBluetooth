@@ -20,6 +20,8 @@ Item {
     property real depth: scene.centre.away
     // The black hole's event horizon radius, which the drag gestures measure from
     readonly property real holeHorizon: blackHole.horizon
+    // Its "Hidden · N", which the devices' names keep off
+    readonly property Item holeLabel: blackHole.visible ? blackHole.label : null
 
     // Desktop glass: a theme-tinted smoky veil that dissolves into the wallpaper
     // (stronger with the depth: blurring a smooth gradient would show nothing)

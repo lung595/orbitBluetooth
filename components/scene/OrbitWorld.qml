@@ -539,6 +539,8 @@ Item {
         visible: hostName.text !== "" && world.scene.glass
     }
 
+    // The label spread keeps the devices' names off it (OrbitPhysics)
+    readonly property alias hostLabel: hostName
     StyledText {
         id: hostName
         anchors.horizontalCenter: core.horizontalCenter

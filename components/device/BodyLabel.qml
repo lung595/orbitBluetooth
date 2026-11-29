@@ -24,14 +24,22 @@ Item {
         visible: label.visible && label.opacity > 0 && caption.body.scene.glass
     }
 
+    // The name and what is under it, for the label spread (OrbitPhysics)
+    readonly property alias column: label
+
     // Name + connection timer. Orbiting bodies in the upper half (above the
-    // host) put their label above so it never collides with the host core.
+    // host) put their label above so it never collides with the host core,
+    // unless the label spread sent it to the other side or a little away
+    // (labelFlip, labelDx, labelDy: another name was in the way).
     Column {
         id: label
-        readonly property bool above: caption.body.inSlot && caption.body.py < caption.body.scene.centre.host.y
+        readonly property bool natural: caption.body.inSlot && caption.body.py < caption.body.scene.centre.host.y
+        readonly property bool above: natural !== caption.body.labelFlip
         readonly property real gap: caption.body.diameter * caption.body.baseScale / 2 + 5
-        y: above ? caption.body.height / 2 - gap - height : caption.body.height / 2 + gap
+        readonly property bool shown: visible && opacity > 0.05
+        y: (above ? caption.body.height / 2 - gap - height : caption.body.height / 2 + gap) + caption.body.labelDy
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: caption.body.labelDx
         spacing: 1
         // A member of a Listen together group is named under the center instead
         visible: (caption.body.scene.prefs.showLabels && caption.body.role === "") || caption.body.hovered || caption.body.dragging

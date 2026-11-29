@@ -79,6 +79,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 | ![Chain: a lit window runs along a string of dots to the device](screenshots/charging-beam-chain.gif) | ![Horizon: light bends into a thin ring round the device](screenshots/charging-beam-horizon.gif) |
 
 - **Drag to connect** with a magnet snap, elastic tether to disconnect.
+- **Names that never overlap**: when two device names would meet, one steps to the other side or a little away, and none leaves the view.
 - **Two volumes**: open a connected audio device and its card shows the device's own level and this PC's as two half circles, with the sound itself moving inside. Drag or scroll each, and click the planet to mute.
 - **Smart steps**: 1 % per slow notch, faster when you scroll or press fast; your volume keys can use them too (off by default, niri). DMS's own OSD shows the level.
 - **Listen together**: drag one connected audio device onto another (halos and a thread of light show where it can go) and both play the same sound; drag a third (up to four) onto any of them. The volumes' half circle splits into one arc per output, and **the source takes the center of the view** while the others circle it, with a gauge around it for the group's volume and its members' icons under it, and this computer circles the group like a sun. It comes apart by itself when one disconnects, and ends with the shell.

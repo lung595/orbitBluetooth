@@ -111,6 +111,8 @@ Item {
         visible: holeName.visible && hole.scene.glass
     }
 
+    // The label spread keeps the devices' names off it (OrbitPhysics)
+    readonly property alias label: holeName
     StyledText {
         id: holeName
         anchors.horizontalCenter: parent.horizontalCenter

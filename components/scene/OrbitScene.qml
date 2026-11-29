@@ -52,6 +52,7 @@ OrbitState {
     readonly property alias world: worldItem
     readonly property alias tetherLayer: worldItem.tetherLayer
     readonly property real holeHorizon: backdrop.holeHorizon
+    readonly property Item holeLabel: backdrop.holeLabel
 
     // Someone may be looking: the device list's slow poll runs then
     readonly property bool looking: active && visible && width > 0 && !screenAsleep && (!freezeWhenIdle || interacting || (prefs.desktopAmbient && !covered) || !!dragBody || cardOpen)

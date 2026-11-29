@@ -2,6 +2,7 @@ import QtQuick
 import "Physics.js" as Physics
 import "../centre/Perspective.js" as Perspective
 import "OnOff.js" as OnOff
+import "../device/LabelSpread.js" as LabelSpread
 
 // Drives the orbit scene: one step() moves every body and the black hole,
 // advances the clocks, then decides how often the next step comes.
@@ -165,6 +166,76 @@ Item {
         return t;
     }
 
+    // The place each name took on the last step (LabelSpread.spread's `last`)
+    property var _labelPlaces: ({})
+    // Whose name wins a crowded spot: the one in hand, then the one looked at
+    function _labelRank(b) {
+        return b.focused ? 0 : b.dragging ? 1 : b.hovered ? 2 : b.connected ? 3 : 4;
+    }
+    // Spreads the shown names so that none covers another (LabelSpread.js), and
+    // glides each to its new place; true while one is still on its way
+    function _spreadLabels(all, dt) {
+        const s = scene;
+        const shown = [];
+        for (const b of all) {
+            if (b.caption.shown)
+                shown.push(b);
+            else if (b.labelDx || b.labelDy || b.labelFlip) {
+                b.labelDx = 0;
+                b.labelDy = 0;
+                b.labelFlip = false;
+            }
+        }
+        if (!shown.length)
+            return false;
+        shown.sort((a, b) => _labelRank(a) - _labelRank(b) || (a.address < b.address ? -1 : 1));
+        const boxes = shown.map(b => {
+            const c = b.caption;
+            const below = b.py + c.gap, over = b.py - c.gap - c.height;
+            return {
+                "key": b.address,
+                "x": b.px - c.width / 2,
+                "y": c.natural ? over : below,
+                "w": c.width,
+                "h": c.height,
+                "alt": c.natural ? below : over
+            };
+        });
+        const others = [];
+        const host = s.world.hostLabel;
+        if (host.text !== "" && host.opacity > 0.05)
+            others.push({ "x": host.x, "y": host.y, "w": host.width, "h": host.height });
+        const hole = s.holeLabel;
+        if (hole) {
+            const p = hole.mapToItem(s.world, 0, 0);
+            others.push({ "x": p.x, "y": p.y, "w": hole.width, "h": hole.height });
+        }
+        const out = LabelSpread.spread(boxes, others, { "x": 0, "y": 0, "w": s.width, "h": s.height }, _labelPlaces);
+        const places = {};
+        const k = s.motion ? Math.min(1, dt * 12) : 1;
+        let gliding = false;
+        out.forEach((o, i) => {
+            const b = shown[i];
+            places[o.key] = o.place;
+            // A change of side is a jump: the glide is for a move on the same side
+            if (b.labelFlip !== o.flip) {
+                b.labelFlip = o.flip;
+                b.labelDx = o.dx;
+                b.labelDy = o.dy;
+                return;
+            }
+            const dx = Math.abs(o.dx - b.labelDx) < 0.5 ? o.dx : b.labelDx + (o.dx - b.labelDx) * k;
+            const dy = Math.abs(o.dy - b.labelDy) < 0.5 ? o.dy : b.labelDy + (o.dy - b.labelDy) * k;
+            if (dx !== b.labelDx)
+                b.labelDx = dx;
+            if (dy !== b.labelDy)
+                b.labelDy = dy;
+            gliding = gliding || dx !== o.dx || dy !== o.dy;
+        });
+        _labelPlaces = places;
+        return gliding;
+    }
+
     function step(dt) {
         const s = scene;
         dt = Math.min(dt, 1 / 30);
@@ -257,6 +328,7 @@ Item {
         s.holeX = h.px;
         s.holeY = h.py;
         moving = moving || Physics.moving(h, slot.x, slot.y);
+        moving = _spreadLabels(all, dt) || moving;
 
         // A body far from its place (released, snapping, flying to a card)
         // switches to display-synced frames; back to the timer after 0.25 s

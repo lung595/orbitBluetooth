@@ -71,6 +71,12 @@ BodyState {
     property real roleDiameter: 0
     property real popScale: 1
     property real shakeX: 0
+    // Where the label spread (OrbitPhysics, LabelSpread.js) put its name: on
+    // the other side, moved by dx, dy from there, so that no name covers another
+    property real labelDx: 0
+    property real labelDy: 0
+    property bool labelFlip: false
+    readonly property Item caption: bodyLabel.column
 
     // Focus mode: the glyph flies to the card and grows (BodyMotion)
     readonly property bool focused: scene.focusBody === body
@@ -285,6 +291,7 @@ BodyState {
     }
 
     BodyLabel {
+        id: bodyLabel
         anchors.fill: parent
         body: body
         // Falling into the core, its name goes first: it must not trail the
