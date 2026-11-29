@@ -54,6 +54,14 @@ for (let i = 0; i < Offers.MAX + 10; i++)
 const kept = Offers.clean(many, DAY);
 eq("at most 64 devices", Object.keys(kept).length, Offers.MAX);
 eq("the most recently seen are the ones kept", Math.min(...Object.values(kept).map(e => e.t)) >= DAY - 49, true);
+// Seen the same day, in another order: the same memory, key for key (OrbitOffer
+// writes it only when its text changed)
+const sameDay = {}, reversed = {};
+for (let i = 0; i < 12; i++)
+    sameDay["abcdef" + ("0" + i.toString(16)).slice(-2)] = { t: DAY, s: 1, i: 0, u: 0 };
+for (const k of Object.keys(sameDay).reverse())
+    reversed[k] = sameDay[k];
+eq("the order a memory was read in does not change it", JSON.stringify(Offers.clean(reversed, DAY)), JSON.stringify(Offers.clean(sameDay, DAY)));
 
 // --- What is read back: only what this module could have written ------------------------------------------------
 const hostile = {

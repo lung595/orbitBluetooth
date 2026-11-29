@@ -49,7 +49,9 @@ function clean(memory, today) {
         const e = source[k];
         return TAG.test(k) && e && ok(e.t) && ok(e.s) && ok(e.i) && ok(e.u) && today - e.t <= FORGET_AFTER;
     });
-    kept.sort((a, b) => source[b].t - source[a].t);
+    // Ties by hash: the same devices always come out in the same order, so a
+    // memory that did not change compares equal (QML's sort is not stable)
+    kept.sort((a, b) => source[b].t - source[a].t || (a < b ? -1 : 1));
     const out = {};
     for (const k of kept.slice(0, MAX))
         out[k] = { "t": source[k].t, "s": source[k].s, "i": source[k].i, "u": Math.min(source[k].u, today + QUIET_AGAIN) };
