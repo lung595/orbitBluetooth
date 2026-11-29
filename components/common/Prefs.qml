@@ -24,7 +24,7 @@ QtObject {
     // The settings that hold a map change only when their content does: a
     // fresh object on every save (a volume level, a hidden device) would
     // wake every view bound to any of them (P137)
-    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits"]
+    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits", "offerMemory"]
     function _load() {
         _data = SettingsData.getPluginSettingsForPlugin(pluginId) || ({});
         for (const key of _maps) {
@@ -40,6 +40,9 @@ QtObject {
     readonly property int maxDevices: parseInt(_get("maxDevices", "8"))
     // Offer to connect a new unpaired device found while scanning
     readonly property bool offerNew: _get("offerNew", true)
+    // What the offer remembers (Offers.js): hashed address -> days seen,
+    // closes, quiet until. Not "ignoredDevices", a retired key of 1.x
+    property var offerMemory: ({})
     // Settings of features removed after 1.15: the pairing sheet under the
     // bar (and the addresses refused with "Don't offer again"), Orbit OSD,
     // the old way the volume keys were taken, the launcher's words, and the

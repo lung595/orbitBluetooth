@@ -160,6 +160,10 @@ OrbitState {
     function dismissOffer() {
         offer.dismiss();
     }
+    // A device the offer leaves alone for now (closed lately, or a neighbour's)
+    function offerQuiet(address) {
+        return offer.quiet(address);
+    }
 
     Component.onCompleted: {
         refresh();

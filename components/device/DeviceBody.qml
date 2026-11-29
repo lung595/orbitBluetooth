@@ -140,7 +140,7 @@ BodyState {
     // over and until the body is removed (or at once, when it snapped)
     readonly property bool fallen: leaving && !scene.btOn
     readonly property real implode: fallen ? OnOff.shrink(scene.onOff.t, homeHash) : 1
-    opacity: leaving && !imploding ? 0 : (spawned ? 1 : 0) * ((scene.cardOpen && !focused) ? 0.1 : 1) * (inSlot ? 1 : dormant ? 0.75 : 0.8 + 0.2 * signal)
+    opacity: leaving && !imploding ? 0 : (spawned ? 1 : 0) * ((scene.cardOpen && !focused) ? 0.1 : 1) * (inSlot ? 1 : dormant ? 0.75 : 0.8 + 0.2 * signal) * (quiet ? 0.55 : 1)
 
     Behavior on opacity {
         enabled: body.scene.motion

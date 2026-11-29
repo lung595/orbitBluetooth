@@ -10,6 +10,8 @@ import orbit_uninstall as U
 ID = "orbitBluetooth"
 # What the ghost group learned (D299): hashed members, a use count and a day
 HABIT_TAGS = "1a2b3c4d,9f8e7d6c"
+# A device the new-device offer remembers (Offers.js)
+OFFER_TAG = "5e6f7a8b"
 
 
 def write(path, data):
@@ -42,7 +44,8 @@ class Shell:
         self.session = os.path.join(root, "session.json")
         write(self.plugin_settings, {
             ID: {"enabled": True, "pcLevels": {}, "learnHabits": True,
-                 "togetherHabits": {HABIT_TAGS: {"n": 3, "d": 20000}}},
+                 "togetherHabits": {HABIT_TAGS: {"n": 3, "d": 20000}},
+                 "offerMemory": {OFFER_TAG: {"t": 20000, "s": 3, "i": 1, "u": 20007}}},
             "abyss": {"enabled": True},
         })
         write(self.settings, {
@@ -118,6 +121,8 @@ class SweepTest(unittest.TestCase):
                 text = f.read()
             self.assertNotIn(HABIT_TAGS, text)
             self.assertNotIn("togetherHabits", text)
+            self.assertNotIn(OFFER_TAG, text)
+            self.assertNotIn("offerMemory", text)
 
     def test_untouched_files_are_not_rewritten(self):
         os.remove(self.shell.manifest)
