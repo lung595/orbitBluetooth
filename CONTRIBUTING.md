@@ -225,6 +225,7 @@ Run them all before every commit. A new headphone brand needs a module in `anc/p
 scripts/preview/render.sh          # PNG screenshots (mock devices, no real data)
 scripts/preview/record.sh          # all GIFs (needs ffmpeg)
 scripts/preview/record.sh beam     # one of: beam, beamstyles (Chain and Horizon), gauge, focus, connect
+scripts/preview/live.sh            # the bar popout's scene and pill 1:1 in a window, with buttons that play the events (connect, low battery...)
 shaders/build.sh                   # recompile after editing shaders/*.frag (needs qsb)
 python3 scripts/gen_sounds.py      # regenerate sounds/*.wav
 ```
@@ -238,6 +239,7 @@ Orbit must cost nothing while nobody looks at it. Keep these rules when changing
 - **Never loop a QML animation** (`NumberAnimation` with `loops`, `Animator`, a running `FrameAnimation`). In Qt, any running animation makes *every* shell window (bars, wallpaper) redraw at the display rate. Use a plain `Timer` (30 Hz, 60 Hz while a comet turns or a card is open) and compute effects from one effects clock.
 - **Display-synced frames only for gestures**, and only until the motion has calmed down.
 - **Paint backgrounds once** (stars, nebulae, veil); effects only move fixed geometry.
+- **Never drive a property that carries a `Behavior` from the clock** (a device's or the tether's opacity): the Behavior would restart at every step. Bind the clock to a child item without one.
 - **Hidden means frozen**: the desktop orbit is asleep while windows fill its screen, even with *Ambient motion* on (`Cover.js`, pure, tested, reads niri's layout from DMS's `NiriService`).
 - **Run nothing while hidden**: discovery, polling and the noise-control helper only run while a view is open (the exception is the one idle control connection that *Pause when you take the headset off* keeps for a Sony headset with a wearing sensor: no timer, the headset reports by itself); everything pauses while the session is locked or the monitors are off.
 - **Load on demand**: the multimedia backend only when sounds are enabled.

@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+### Added
+
+- **A living sky.** The biggest stars twinkle, the nebulae breathe and drift over a minute or more, a nearer plane of stars drifts slowly and leans twice as far when you drag a device, and with *Shooting stars* on a satellite crosses now and then (`Sky.js`, `Starfield.qml`; test: `tests/sky.test.js`).
+- **The scene shows what happens.** A soft halo breathes around this computer, a notch brighter per connected device (up to four), and the inner ring is brighter on its near half. When the view opens, the battery arcs fill from empty one after the other; a level in the red beats twice, then stays red. A paired device out of range breathes slowly. On a connection the tether draws out from the center before the lock ring closes; on a disconnection it pulls back in. Dust falls into the black hole while it holds hidden devices.
+- **A mini-orbit in the bar.** In a horizontal bar the pill shows the Bluetooth icon with the connected devices' glyphs on a small ring around it (three at most, red at a critical battery). A device that connects glides in, one that leaves sinks into the icon; then nothing runs (`PillOrbit.qml`, `MiniOrbit.js`; test: `tests/miniOrbit.test.js`).
+
+All of it rides the scene's one clock, so it stops when nobody sees the orbit, and with *Reduce motion* none of it moves. There is no new setting.
+
+### Changed
+
+- **The pill's mini-orbit replaces the stack of glyphs in discs**, and the Bluetooth icon now stays in the pill while devices are connected.
+- **No glow under the names on the opaque sky.** The soft pool of light behind the device names, this computer's name and the black hole's label now shows only on the desktop widget's glass, where it lifts them off the wallpaper. The core's two flat discs are now the one soft halo.
+
 ## 2.2.0 - 2026-11-28
 
 ### Added

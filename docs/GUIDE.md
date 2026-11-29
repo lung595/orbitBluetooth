@@ -26,7 +26,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 
 **Control Center.** Click the tile icon to turn Bluetooth on or off, the arrow to expand the orbit inline. The view stays compact and grows while a detail card is open, so the whole card fits.
 
-**Bar.** Left click opens the orbit in a popout, right click turns Bluetooth on or off. Connected devices appear as tiny glyphs in the pill.
+**Bar.** Left click opens the orbit in a popout, right click turns Bluetooth on or off. In a horizontal bar the pill is a mini-orbit: the connected devices' glyphs (three at most) sit on a small ring around the Bluetooth icon, red when a battery is critical. A device that connects glides in as the ring turns, one that leaves sinks into the icon; the move lasts two seconds, then nothing runs, and with *Reduce motion* it is instant. A vertical bar shows the icon and how many devices are connected.
 
 **Desktop.** A frameless orbit (default 440 × 380): a smoky veil tinted with your theme accent fades into the wallpaper. It stays frozen until the pointer is over it, and the detail card closes by itself when the pointer leaves. With *Ambient motion* on, the orbit keeps drifting, except behind windows: when they fill the screen (fullscreen, maximized or side by side), it freezes and costs nothing until the desktop shows again (niri).
 
@@ -53,12 +53,14 @@ On the desktop widget the keyboard is on demand: <kbd>Esc</kbd> works while the 
 
 Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays airy; the others float in the outer field. While a connection is being made, a small comet circles the device and sonar rings leave it. Named devices are ranked before devices that only expose a MAC address.
 
+**The living sky.** While you look at the orbit, the biggest stars twinkle, the nebulae breathe and drift over a minute or more, and a nearer plane of stars drifts slowly; when you drag a device it leans twice as far as the rest. With *Shooting stars* on, a satellite crosses now and then. A soft halo breathes around this computer, a notch brighter for each connected device (up to four), and the inner ring is brighter on its near half. A paired device out of range breathes slowly, and dust falls into the black hole while it holds hidden devices. When the view opens, the battery arcs fill from empty one after the other; a level in the red beats twice, then stays red. All of it rides the scene's one clock, so it stops when nobody sees the orbit, and with *Reduce motion* none of it moves. On the opaque sky the names have no glow behind them; on the desktop widget's glass a soft one lifts them off the wallpaper.
+
 **Example: connecting new headphones.**
 
 1. Put the headphones in pairing mode.
 2. Open the orbit. Discovery starts on its own (click **Scan** if *Scan automatically* is off).
 3. The headphones appear in the outer field. Drag them toward the center: the ring lights up and pulls them in.
-4. Release. They pair, connect and settle on the inner ring with their battery arc.
+4. Release. They pair and connect: the tether draws out from the center, the lock ring closes as it lands, and they settle on the inner ring with their battery arc. A disconnection pulls the tether back in.
 
 ![Dragging earbuds toward the center: magnet snap, connecting, connected](../screenshots/connect.gif)
 
@@ -736,7 +738,7 @@ Nothing runs while the page is still: no timer, no animation after the short fad
 | | Ambient motion | Off | Keep orbits moving when the pointer is away ⚡ (paused while windows hide the desktop) |
 | Look | Black hole | Black hole | Realistic, or the tesseract |
 | | Charging beam | Filament | Pulse, Filament, Chain or Horizon: how power flows to charging devices |
-| | Shooting stars | On | A rare meteor (every 12–32 s), bent or swallowed by the black hole |
+| | Shooting stars | On | A rare meteor (every 12–32 s), bent or swallowed by the black hole; a satellite now and then |
 | | Stars | Normal | Low, Normal or High |
 | | Custom images folder | — | PNG files that replace built-in icons |
 
@@ -814,5 +816,7 @@ Orbit costs nothing while you are not looking at it: no frames at rest, nothing 
 Since 1.11.2, *Ambient motion* pauses on a screen whose desktop is hidden by windows. Measured on two screens, both covered: 1.43 % with Orbit against 1.38 % without (1.11.1: 3.33 %). On a screen where the orbit is visible, its drift runs at 20 Hz and costs about one point.
 
 The card's picture of the sound runs only while the card is on screen; closed, `cava` is stopped and nothing redraws.
+
+The [living sky](#the-orbit) and the scene's other small motions ride the scene's own 30 Hz loop, which only runs while the orbit is seen. On the offscreen preview they add about half a point with the view open at rest, and 0.1 % with *Reduce motion*; inside the shell they have **not been measured yet**. The bar's mini-orbit runs for two seconds after a change, then nothing.
 
 How this is achieved, and earlier measurements, are in [CONTRIBUTING.md](../CONTRIBUTING.md#performance-rules).
