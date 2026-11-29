@@ -837,7 +837,7 @@ The CPU figure is the whole shell (DMS and every plugin), not Orbit's share.
 - **Battery history**: the only file Orbit writes, `~/.cache/orbitBluetooth/battery/history.json` (yours only: mode 0600). Per device it holds a salted short hash (no name, no address) and, for each discharge, when it started and ended and the levels at both ends: at most 200 per device and 64 devices, none older than a year. It never leaves your computer, and uninstalling Orbit erases it. To erase it by hand, delete that file while the shell is stopped. [More](#battery-history)
 - **Notifications** go to DMS's notification center on your computer, through `dms notify`; Orbit keeps nothing of them. [More](#notifications)
 - **Nothing else written to disk by Orbit**: connection times live in memory for the session.
-- **Files read**: only the sysfs `uevent` of kernel batteries, once each.
+- **Files read**: only the sysfs `uevent` of kernel batteries, once each, and Orbit's own battery history file.
 - **Settings** (choices, custom icons, favourites, hidden devices, learned groups) are stored by DMS with your other plugin settings.
 - **Device names** you set are stored by BlueZ, like any Bluetooth alias.
 
