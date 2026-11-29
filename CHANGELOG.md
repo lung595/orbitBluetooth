@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **The scene shows what happens.** A soft halo breathes around this computer, a notch brighter per connected device (up to four), and the inner ring is brighter on its near half. When the view opens, the battery arcs fill from empty one after the other; a level in the red beats twice, then stays red. A paired device out of range breathes slowly. On a connection the tether draws out from the center before the lock ring closes; on a disconnection it pulls back in. Dust falls into the black hole while it holds hidden devices.
 - **A mini-orbit in the bar.** In a horizontal bar the pill shows the Bluetooth icon with the connected devices' glyphs on a small ring around it (three at most, red at a critical battery). A device that connects glides in, one that leaves sinks into the icon; then nothing runs (`PillOrbit.qml`, `MiniOrbit.js`; test: `tests/miniOrbit.test.js`).
 
-All of it rides the scene's one clock, so it stops when nobody sees the orbit, and with *Reduce motion* none of it moves. There is no new setting.
+The sky, the halo, the breathing and the dust ride the scene's one clock and stop when nobody sees the orbit; the arc fill, the tether and the bar's glyphs play once per change, then nothing runs. With *Reduce motion* none of it moves. There is no new setting.
 
 ### Changed
 

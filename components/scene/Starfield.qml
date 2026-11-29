@@ -56,7 +56,7 @@ Item {
             ctx.fill();
         }
     }
-    // Keep stars and nebulae inside the rounded frame
+    // Keep the painted stars inside the rounded frame (the nebulae are clipped by their own PathRectangle)
     function _clip(ctx, w, h) {
         if (root._framed) {
             const i = root.inset;
