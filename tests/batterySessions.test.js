@@ -42,8 +42,13 @@ eq("and a new one starts at the new level", p.tracker.open.from, 90);
 // Missing readings
 p = play([[0, 100], [1, null], [1.5, undefined], [2, 90]]);
 eq("missing readings are skipped, session goes on", [p.ended.length, p.tracker.open.lastLevel], [0, 90]);
-p = play([[0, 100], [1, 95], [5, 60]]);
-eq("a long silence cuts the session", p.ended, [{ start: T0, end: T0 + H, from: 100, to: 95 }]);
+p = play([[0, 100], [1, 95], [50, 60]]);
+eq("a silence of two days cuts the session", p.ended, [{ start: T0, end: T0 + H, from: 100, to: 95 }]);
+// Levels come only when they change: slow devices must still record a session
+p = play(Array.from({ length: 11 }, (_, i) => [i * 2.4, 100 - i * 10]));
+eq("a headset in 10 % steps lasting 24 h records one session", [p.ended.length, S.disconnect(p.tracker).ended], [0, { start: T0, end: T0 + 24 * H, from: 100, to: 0 }]);
+p = play(Array.from({ length: 101 }, (_, i) => [i * 2.5, 100 - i]));
+eq("a mouse in 1 % steps lasting 250 h records one session", [p.ended.length, S.disconnect(p.tracker).ended.end - T0], [0, 250 * H]);
 eq("out-of-range levels ignored", play([[0, 120], [1, -3]]).tracker.open, null);
 
 // Clock going backwards
@@ -61,6 +66,12 @@ eq("unusable sessions do not count", S.estimate(sess(2, 30, 10).concat(sess(5, 1
 eq("no sessions: unknown", S.estimate([], 80), { known: false });
 eq("three sessions at 10%/h: 80% lasts 8 h", S.estimate(sess(3, 50, 5), 80), { known: true, minutes: 480, sessions: 3 });
 eq("level 0: unknown", S.estimate(sess(3, 50, 5), 0), { known: false });
+// What the views get: the hours of a full charge and the last 7 days
+const last = T0 + 60 * H;
+eq("summary with 3 sessions at 10 %/h: a full charge lasts 10 h", S.summary(sess(3, 50, 5), last), { hours: 10, usable: 3, week: sess(3, 50, 5) });
+eq("summary while learning: hours unknown, usable counted", [S.summary(sess(2, 50, 5), last).hours, S.summary(sess(2, 50, 5), last).usable], [0, 2]);
+eq("the week keeps only the last 7 days", S.summary(sess(3, 50, 5), T0 + 7 * 24 * H + 24 * H).week.map(s => s.start), [T0 + 20 * H, T0 + 40 * H]);
+eq("summary of nothing", S.summary(undefined, last), { hours: 0, usable: 0, week: [] });
 
 // Low battery: once per discharge, threshold crossed twice, charge re-arms
 let a = S.newAlert(), fired = 0;
@@ -76,7 +87,9 @@ step(22); step(18); eq("jitter within the margin: no second alert", fired, 2);
 a = S.newAlert(); fired = 0;
 step(10, false, true); eq("DND: no alert", fired, 0);
 step(10, false, false); eq("DND off while still low: alert comes", fired, 1);
-eq("threshold list", [S.thresholdOf(15), S.thresholdOf(17), S.thresholdOf(undefined)], [15, 20, 20]);
+eq("threshold list", [S.thresholdOf(15), S.thresholdOf(17), S.thresholdOf(undefined), S.thresholdOf("10"), S.thresholdOf("off"), S.thresholdOf("")], [15, 15, 15, 10, 0, 15]);
+eq("15 % by default", S.lowBattery(S.newAlert(), 15, false, undefined, false).fire, true);
+eq("off never fires", [S.lowBattery(S.newAlert(), 1, false, "off", false).fire, S.lowBattery(S.newAlert(), 0, false, 0, false).fire], [false, false]);
 eq("threshold 30", S.lowBattery(S.newAlert(), 30, false, 30, false).fire, true);
 eq("unknown level never fires", S.lowBattery(S.newAlert(), null, false, 20, false).fire, false);
 
