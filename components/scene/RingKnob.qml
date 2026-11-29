@@ -64,24 +64,27 @@ Item {
         knob._value = Knob.twist(knob._value, delta);
         knob._tick();
     }
-    // Let go: on the far end it switches Bluetooth, anywhere else it springs back
+    // Let go: on the far end it switches Bluetooth, anywhere else it springs
+    // back. What follows starts before `held` drops, so `turning` never blinks
+    // false in between (the dial would be torn down and rebuilt).
     function release() {
         if (!knob.held)
             return;
-        knob.held = false;
         if (Knob.armed(knob._value, knob.scene.btOn)) {
             // The knob stays at the far end until the adapter follows
             answer.restart();
+            knob.held = false;
             knob.scene.onOff.turn(!knob.scene.btOn);
         } else {
             knob._back();
+            knob.held = false;
         }
     }
     function cancel() {
         if (!knob.held)
             return;
-        knob.held = false;
         knob._back();
+        knob.held = false;
     }
     // A detent crossed: its tick
     function _tick() {

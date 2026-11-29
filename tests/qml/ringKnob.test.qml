@@ -71,6 +71,14 @@ Item {
     Tally {
         id: tally
     }
+    // How often `turning` changed: a release must not blink it off and on
+    property int flips: 0
+    Connections {
+        target: knob
+        function onTurningChanged() {
+            h.flips++;
+        }
+    }
     function took() {
         const l = scene.log;
         scene.log = [];
@@ -101,9 +109,10 @@ Item {
         tally.check("the ring is pale there, as when off", Math.round(Knob.warmth(knob.value) * 10) / 10, 0.3);
         mouse.wait(1500);
         tally.check("staying on OFF does nothing", took(), []);
+        h.flips = 0;
         mouse.mouseRelease(scene, at(180).x, at(180).y);
         tally.check("the release turns Bluetooth off", took(), ["turn false"]);
-        tally.check("the knob waits on OFF for the adapter", [knob.turning, knob.value], [true, 180]);
+        tally.check("the knob waits on OFF for the adapter, turning all along", [knob.turning, knob.value, h.flips], [true, 180, 0]);
         scene.btOn = false;
         tally.check("the adapter follows: the knob rests on OFF", [knob.turning, knob.value], [false, 180]);
 
@@ -121,8 +130,9 @@ Item {
         tally.check("armed on OFF", knob.armed, true);
         turn(270, 240);
         took();
+        h.flips = 0;
         mouse.mouseRelease(scene, at(240).x, at(240).y);
-        tally.check("turned back off OFF: let go, nothing", [took(), knob.turning], [[], true]);
+        tally.check("turned back off OFF: let go, nothing, and it springs back at once", [took(), knob.turning, h.flips], [[], true, 0]);
         mouse.wait(400);
         tally.check("...and the knob is back on ON", [knob.turning, knob.value], [false, 0]);
 
