@@ -89,7 +89,7 @@ The keys work whenever the orbit is open, except while you type a new name, whil
 
 ### If it does not connect
 
-When a device you dragged in does not connect, it springs back out and a short note under the center says what happened, with the GitHub mark linking here:
+When a device you dragged in does not connect, it springs back out and a short note under the center says what happened, with **Retry** to start the same connection again and **Why?** linking here:
 
 - **Could not pair…** — the device did not answer or declined. Put it back in pairing mode (often a long press on its button, until a light blinks), keep it close, and drag it in again. If it was paired with another computer or phone, turn that one's Bluetooth off first.
 - **…did not connect** — it is paired, but did not answer in 25 s (each device has its own 25 s, so dragging in a second one does not push back the first one's). Check that it is on, charged and nearby; some earbuds only connect once out of their case.
@@ -493,7 +493,7 @@ A headset connected to this PC **and** to your phone gives the sound to whicheve
 
 Your computer's Bluetooth adapter has **one radio**. When two outputs play at the same time (a Listen together, or two devices fed by different apps), each stream takes its share of the airtime. A heavy codec such as **LDAC** (up to 990 kbps) is the first to suffer: on *Auto* it lowers its own quality, and when the link cannot keep up the sound **cuts or turns harsh**, as if the signal were lost.
 
-- **What Orbit does**: the first time two outputs of your adapter play together in a session, a short note says *Two outputs share one Bluetooth radio*, with the GitHub mark that opens this section. It appears once per pair, only while the orbit is open, and goes away by itself. Nothing is stored.
+- **What Orbit does**: the first time two outputs of your adapter play together in a session, a short note says *Two outputs share one Bluetooth radio*, with **Why?** that opens this section. It appears once per pair, only while the orbit is open, and goes away by itself. Nothing is stored.
 - **What Orbit does not do**: it never lowers a device's quality, codec or bit rate on its own to make two fit; it changes a codec only when you pick one on the card ([Codec switch](#what-really-plays)). Both keep the best the device offers.
 - **What helps**: a **second Bluetooth adapter** (a small USB one) gives each device its own radio. Orbit reads the adapter chosen in Dank Material Shell, so for now it only shows that adapter's devices.
 - **Also worth trying**: keep the adapter away from USB 3 ports and busy cables, and turn off an output you are not listening to.

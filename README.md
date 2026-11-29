@@ -229,7 +229,7 @@ Bind the commands in your compositor, for example in niri: `Mod+N { spawn "dms" 
 | Something else does not work | *Settings → Reset & help → Copy report*, then paste it in a [bug report](https://github.com/lung595/orbitBluetooth/issues/new?template=bug.yml); see [Report a problem](docs/GUIDE.md#report-a-problem) |
 | Nothing changed after installing | Add one of its widgets, see [Add a widget](#3-add-a-widget) |
 | Earbuds disconnect after a few seconds | Accept the pairing code dialog once |
-| Something did not work | A short note says why, and the GitHub mark next to it opens the matching section of the guide |
+| Something did not work | A short note says why; **Why?** opens the matching section of the guide, and a connection that failed has **Retry** |
 | Bluetooth is off and **Turn on** does nothing | Airplane mode or a hardware switch blocks it: `rfkill unblock bluetooth`, see [Bluetooth is off](docs/GUIDE.md#bluetooth-is-off) |
 | No devices appear while scanning | Put the device in pairing mode; turn on **Show unnamed devices** |
 | A device charges but shows no lightning | Wait for its first level increase: the estimate starts then |
@@ -244,7 +244,7 @@ Bind the commands in your compositor, for example in niri: `Mod+N { spawn "dms" 
 | Volume keys still use smart steps after removing Orbit while DMS was not running | They still work (they fall back to DMS); give them back: `dms keybinds set niri XF86AudioRaiseVolume "spawn dms ipc call audio increment 3" --allow-when-locked`, same with `XF86AudioLowerVolume` and `decrement`, see [Volume keys](docs/GUIDE.md#volume-keys) |
 | DMS's volume OSD stays off | An older Orbit held that switch off while DMS saved its settings: turn **Volume** back on in DMS's *Settings → On-screen Displays* |
 | DMS's volume sound stays off | An older Orbit (1.x, *Orbit's tick only*) held that switch off while DMS saved its settings: turn **Volume Changed** back on in DMS's *Settings → Sounds* |
-| Listen together refuses a device | A short note says why (not connected or not plugged in, no sound output yet, on a call profile, four already) and the GitHub mark opens [Listen together](docs/GUIDE.md#listen-together) |
+| Listen together refuses a device | A short note says why (not connected or not plugged in, no sound output yet, on a call profile, four already) and **Why?** opens [Listen together](docs/GUIDE.md#listen-together) |
 | An output orbiting the center ignores the wheel | It has no volume of its own (it follows this PC's level): a note says so, turn the gauge around the center, see [The volume at the center](docs/GUIDE.md#the-volume-at-the-center) |
 | The outputs of Listen together are not in sync | Orbit lines them up by itself from the delay PipeWire reports; if an output reports none, a note says so: hold the early one back with `togetherDelay`, see [Limits](docs/GUIDE.md#limits) |
 | *Create a group…* is not in the menu | The device must be connected and play sound; a headset gets it a moment after it connects, see [Create a group from the menu](docs/GUIDE.md#create-a-group-from-the-menu) |
@@ -268,7 +268,7 @@ Some Sony headsets do not report charging, or drop Bluetooth while charging: thi
 - **Favourites**: the starred devices' addresses (at most 64) are kept with Orbit's own settings; the star also sets BlueZ's *Trusted* flag.
 - **Volume keys**: only when you choose *Use smart steps* does Orbit ask DMS (`dms keybinds`) to bind them to itself (never your own shortcut); *Give back to DMS* and uninstalling Orbit put DMS's exact line back. [More](docs/GUIDE.md#volume-keys)
 - **The anonymous report** (*Settings → Reset & help → Copy report*, `dms ipc call orbitBluetooth diagnostics`, `scripts/diagnose.sh`) holds versions, states and codes only; the last 200 events live in memory and vanish with the shell. It is built only when you ask, goes to your clipboard (marked sensitive with `wl-copy`, so DMS's history does not keep it) or your terminal, and is never sent anywhere: you read it, then paste it yourself. [More](docs/GUIDE.md#report-a-problem)
-- **Guide links**: the GitHub mark opens the guide in your browser only when you click it; Orbit itself makes no request.
+- **Guide links**: the GitHub mark, or **Why?** on a note, opens the guide in your browser only when you click it; Orbit itself makes no request.
 - **No network access at all.** Orbit talks to BlueZ, PipeWire and your headset over local sockets only.
 
 - **Uninstalling leaves nothing.** When you remove Orbit from DMS, it erases what DMS keeps for it (its settings, its bar, Control Center and desktop widgets), its cache folder and the link its sound processes read their settings through (`$XDG_RUNTIME_DIR/orbit-loopback.conf`, which holds no data and goes at logout anyway), and your sound goes back exactly as before. [More](docs/GUIDE.md#uninstalling)

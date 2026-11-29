@@ -4,7 +4,8 @@ import "components/common"
 
 // Test that a note replacing a shown one stays its own 5 s. The dismiss timer
 // kept running across the swap, so note B, set 4 s into note A, went away
-// after 1 s, before it could be read. A pointed-at note still waits.
+// after 1 s, before it could be read. A pointed-at note still waits. A
+// note's Retry runs its action and takes the note away.
 // Run with tests/qml/run.sh.
 Item {
     id: h
@@ -45,6 +46,19 @@ Item {
             }], [8.5, () => tally.check("note B still shown at 8.5 s", fake.note?.title, "B")], [9.6, () => {
                 tally.check("note B gone at about 9 s", fake.note, null);
                 tally.check("its words stay for the fade", note.last.title, "B");
+                // A note with a button: a click runs it and the note goes
+                let ran = 0;
+                fake.note = {
+                    "title": "C",
+                    "hint": "third",
+                    "anchor": "",
+                    "action": {
+                        "label": "Retry",
+                        "run": () => ran++
+                    }
+                };
+                note.act();
+                tally.check("Retry runs once and the note goes", [ran, fake.note], [1, null]);
                 tally.finish();
             }]]
     property int i: 0

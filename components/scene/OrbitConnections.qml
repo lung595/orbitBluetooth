@@ -76,8 +76,14 @@ Item {
     function failConnect(b, why) {
         if (!b || b.phase !== "connecting")
             return;
+        // Retry starts the same connection again, from where the device is
         if (why)
-            connections.scene.explain(Guide.connectNote(why, Catalog.deviceName(b.device)));
+            connections.scene.explain(Object.assign(Guide.connectNote(why, Catalog.deviceName(b.device)), {
+                "action": {
+                    "label": "Retry",
+                    "run": () => connections.startConnect(b)
+                }
+            }));
         b.phase = "idle";
         b.shake();
         connections.scene.sounds.play("error");
