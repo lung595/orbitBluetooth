@@ -4,10 +4,13 @@ import qs.Widgets
 import "../centre/Perspective.js" as Perspective
 import "../centre/Sun.js" as Sun
 import "../device"
+import "../device/DeviceCatalog.js" as Catalog
+import "../common/Hidden.js" as Hidden
 
 // The "Hidden" planet: a small black hole parked in a corner of the scene.
 // Devices dragged into it disappear from the orbit (they stay connected);
-// clicking it lists them so they can be brought back.
+// clicking it lists them so they can be brought back. Its "Hidden · N" always
+// shows, and on hover the icons of what it holds orbit in its disk.
 //
 // The look is one fragment shader that lenses the starfield behind it, in
 // one of two styles picked in the settings: shaders/gargantua.frag
@@ -108,7 +111,7 @@ Item {
         color: hole.night.primary
         strength: 0.14
         // Only on the glass desktop, like the devices' names
-        visible: holeName.visible && hole.scene.glass
+        visible: hole.scene.glass
     }
 
     // The label spread keeps the devices' names off it (OrbitPhysics)
@@ -121,10 +124,47 @@ Item {
         color: Qt.rgba(1, 1, 1, hole.hovered || hole.feed > 0.3 ? 0.88 : 0.7)
         font.pixelSize: Math.max(9, Math.round(hole.scene.bodySize * 0.2 * hole.lean))
         font.letterSpacing: 0.4
-        visible: hole.scene.prefs.showLabels || hole.hovered || hole.feed > 0
         Behavior on color {
             ColorAnimation {
                 duration: 160
+            }
+        }
+    }
+
+    // On hover, what it holds: up to six icons orbiting in the disk, placed from
+    // spin alone like the dust (it only turns while awake, and the hover wakes
+    // the scene), dimmer and smaller on the far side. Not behind the shader:
+    // the lensed sky it draws is opaque and would hide that half
+    Item {
+        id: preview
+        anchors.fill: parent
+        opacity: hole.hovered ? 1 : 0
+        visible: opacity > 0.01
+        Behavior on opacity {
+            enabled: hole.scene.motion
+            NumberAnimation {
+                duration: 180
+            }
+        }
+
+        Repeater {
+            id: held
+            model: preview.visible && hole.count > 0 ? Hidden.preview(hole.scene.prefs.hiddenDevices, hole.scene.deviceMap, 6) : []
+            DeviceGlyph {
+                required property var modelData
+                required property int index
+                readonly property real angle: hole.spin * 0.9 + index * 2 * Math.PI / held.count
+                // -1 far (up) .. 1 near (down)
+                readonly property real near: Math.sin(angle)
+                x: hole.width / 2 + Math.cos(angle) * hole.horizon * 2.3 - width / 2
+                y: hole.height / 2 + near * hole.horizon * 0.7 - height / 2
+                width: hole.scene.bodySize * 0.32 * hole.lean * (0.85 + 0.15 * near)
+                height: width
+                z: near
+                kind: Catalog.resolve(modelData.device ?? { "name": modelData.name }, hole.scene.prefs.glyphOverrides)
+                color: Qt.rgba(1, 1, 1, 0.9)
+                stroke: 1.4
+                opacity: 0.7 + 0.3 * near
             }
         }
     }
@@ -149,7 +189,7 @@ Item {
         id: area
         anchors.centerIn: parent
         // Comfortable target even though the hole itself is tiny
-        width: Math.max(hole.horizon * 2.6, hole.scene.bodySize * 0.8)
+        width: Math.max(hole.horizon * 3.2, hole.scene.bodySize)
         height: width
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor

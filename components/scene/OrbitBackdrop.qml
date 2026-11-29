@@ -131,7 +131,7 @@ Item {
         depth: backdrop.depth
         motion: backdrop.scene.motion
         hold: blackHole.hovered || backdrop.scene.holeFeed > 0 || backdrop.scene.hiddenOpen
-        token: [blackHole.count, backdrop.scene.glass, backdrop.scene.prefs.holeStyle, backdrop.scene.prefs.showLabels]
+        token: [blackHole.count, backdrop.scene.glass, backdrop.scene.prefs.holeStyle]
     }
 
     // Dims the backdrop in focus mode (elliptical on glass: no hard edge)
