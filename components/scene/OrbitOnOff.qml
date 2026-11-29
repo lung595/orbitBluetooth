@@ -28,6 +28,8 @@ Item {
     readonly property bool busy: _phase !== "" && t < 1
     readonly property bool imploding: busy && phase === "implode"
     readonly property bool banging: busy && phase === "bang"
+    // When the one-shot ends, on the effects clock (s): the scan waves wait for it
+    readonly property real endsAt: at + OnOff.durationOf(_phase) / 1000
     // Each part's curve (OnOff.js), read in one place; at rest the on or off look
     readonly property real stars: OnOff.stars(phase, t, scene.btOn)
     readonly property real coreScale: OnOff.coreScale(phase, t)

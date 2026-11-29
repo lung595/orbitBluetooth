@@ -136,6 +136,9 @@ OrbitState {
     }
     onBtOnChanged: {
         onOffCtl.follow(btOn);
+        // Off: no wave is left in flight to cross the implosion
+        if (!btOn)
+            scanTo = scanFrom;
         refresh();
         discovery.update();
     }
@@ -191,12 +194,14 @@ OrbitState {
     // The scan waves' stamps (OrbitState). Only waves that really flew finish
     // after a stop: not awake (a desktop widget nobody points at, a covered or
     // sleeping screen) they stood frozen by the core, and with Reduce motion
-    // none flies, so none is left in flight when the scene wakes.
+    // none flies, so none is left in flight when the scene wakes. Bluetooth
+    // off leaves none either, and a scan started during the big bang sends
+    // its first wave once the bang is over (none pings a device flying out).
     onDiscoveringChanged: {
         if (discovering)
-            scanFrom = fxTime;
+            scanFrom = onOff.banging ? onOff.endsAt : fxTime;
         else
-            scanTo = motion && awake ? fxTime : scanFrom;
+            scanTo = motion && awake && btOn ? fxTime : scanFrom;
         wake();
     }
 

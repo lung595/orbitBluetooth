@@ -120,6 +120,12 @@ Item {
             if (offer.scene.discovering)
                 offer.update(offer._last);
         }
+        // Off, the device falls into the core with the others: the card goes
+        // with it and its timeout does not count as waved away
+        function onBtOnChanged() {
+            if (!offer.scene.btOn && offer.address)
+                offer._end();
+        }
     }
     Timer {
         interval: 3000
