@@ -8,6 +8,7 @@ import "../centre"
 import "../device"
 import "../radar"
 import "Depth.js" as Depth
+import "Knob.js" as Knob
 import "Physics.js" as Physics
 import "ScanWave.js" as ScanWave
 
@@ -35,6 +36,7 @@ Item {
     readonly property alias invitation: inviteLoader
     readonly property alias ring: ringLoader
     readonly property alias ghostView: ghostLoader
+    readonly property alias knob: ringKnob
 
     readonly property real dim: world.scene.cardOpen ? 0.12 : 1
     readonly property var centre: world.scene.centre
@@ -124,7 +126,8 @@ Item {
             id: innerRing
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
-            opacity: world.dim * (world.scene.btOn ? 1 : 0.3)
+            // Pale while Bluetooth is off, and in between while the knob turns
+            opacity: world.dim * Knob.warmth(ringKnob.value)
 
             readonly property bool guiding: !!world.scene.dragBody && !world.scene.dragBody.holding
             readonly property bool armedIn: guiding && world.scene.dragBody.armed
@@ -132,7 +135,9 @@ Item {
             // guide stays one even line
             readonly property bool deep: !guiding
 
+            // The knob in hand moves it at once
             Behavior on opacity {
+                enabled: !ringKnob.turning
                 NumberAnimation {
                     duration: 400
                 }
@@ -262,6 +267,13 @@ Item {
                     alpha: 0.11
                 }
             }
+        }
+
+        // The connected ring turned like a radio knob switches Bluetooth
+        RingKnob {
+            id: ringKnob
+            anchors.fill: parent
+            scene: world.scene
         }
 
         // A piece of the connected ring, for the ring in depth (an inline
