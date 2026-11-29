@@ -67,13 +67,13 @@ Item {
     }
 
     // Escape steps back one level (a drag, rename, menu, radar, hidden list,
-    // detail card) before it may close the host. A Shortcut runs before the
-    // host's own key handler (the bar popout and Control Center keep keyboard
-    // focus for themselves), and it is only enabled while there is something
-    // to step back from.
+    // detail card, the keys' legend) before it may close the host. A Shortcut
+    // runs before the host's own key handler (the bar popout and Control
+    // Center keep keyboard focus for themselves), and it is only enabled while
+    // there is something to step back from.
     Shortcut {
         sequence: "Escape"
-        enabled: focusCtl.scene.active && (focusCtl.scene.menuOpen || focusCtl.scene.cardOpen || !!focusCtl.scene.dragBody)
+        enabled: focusCtl.scene.active && (focusCtl.scene.menuOpen || focusCtl.scene.cardOpen || !!focusCtl.scene.dragBody || focusCtl.scene.helpOpen)
         onActivated: focusCtl.escapeKey()
     }
 
@@ -90,8 +90,54 @@ Item {
             s.radar.close();
         else if (s.hiddenOpen)
             s.closeHidden();
-        else
+        else if (s.focusBody)
             clear();
+        else
+            s.helpOpen = false;
     }
 
+    // The orbit's own keys, whenever it is open: S scans, B switches
+    // Bluetooth, H opens the hidden list, ? the legend of keys and gestures.
+    // Not while a name is typed, while the menu has the keyboard (its own
+    // keys, OrbitMenu), in the narrow list, which is no orbit, or while a
+    // device is carried: B would take the bodies away from under the drag.
+    readonly property bool keysOn: scene.active && !scene.renaming && !scene.menuOpen && !scene.listMode && !scene.dragBody
+
+    function key(k) {
+        const s = scene;
+        if (!keysOn)
+            return false;
+        if (k === "S")
+            s.discovering ? s.stopScan() : s.startScan();
+        else if (k === "B")
+            s.onOff.turn(!s.btOn);
+        else if (k === "H")
+            s.hiddenOpen ? s.closeHidden() : s.openHidden();
+        else if (k === "?")
+            s.helpOpen = !s.helpOpen;
+        return true;
+    }
+
+    Shortcut {
+        sequence: "S"
+        enabled: focusCtl.keysOn
+        onActivated: focusCtl.key("S")
+    }
+    Shortcut {
+        sequence: "B"
+        enabled: focusCtl.keysOn
+        onActivated: focusCtl.key("B")
+    }
+    Shortcut {
+        sequence: "H"
+        enabled: focusCtl.keysOn
+        onActivated: focusCtl.key("H")
+    }
+    // "?" is Shift and another key on most layouts, and platforms report it
+    // with or without the Shift, or as the US key (Shift+/)
+    Shortcut {
+        sequences: ["?", "Shift+?", "Shift+/"]
+        enabled: focusCtl.keysOn
+        onActivated: focusCtl.key("?")
+    }
 }

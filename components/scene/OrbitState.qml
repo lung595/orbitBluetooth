@@ -73,6 +73,8 @@ Item {
     // The device the dragged one is over, when dropping would be about listening together
     property var togetherDrop: null
     property bool renaming: false
+    // The legend of keys and gestures, unfolded by ? (OrbitFocus); never saved
+    property bool helpOpen: false
     property real clock: 0
     property real fxTime: 0
     // When the black hole last swallowed a shooting star (effects clock)

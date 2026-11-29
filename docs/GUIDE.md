@@ -76,6 +76,15 @@ Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays 
 
 ### Keys and zoom
 
+| Key | Result |
+| --- | --- |
+| <kbd>S</kbd> | Scan, or stop the scan |
+| <kbd>B</kbd> | Turn Bluetooth off, or on |
+| <kbd>H</kbd> | Open or close the list of hidden devices |
+| <kbd>Esc</kbd> during a drag | Put the device back: no connection, no disconnection, nothing hidden |
+
+The keys work whenever the orbit is open, except while you type a new name, while a device's menu is open (it has its own keys), while you carry a device and in the narrow list. On the desktop widget they work while the pointer is over it.
+
 **Zoom.** Scroll over the sky to make the devices and this computer bigger or smaller (from 0.8 to 1.5 times); the orbits make room so nothing leaves the view. The zoom is not saved: the orbit opens at its normal size. Over a member of a Listen together group, over the gauge around the center, or with a card or a menu open, the wheel moves a volume as before. A scroll keeps doing what it started with until you pause for 0.3 s, so a zoom that passes over a planet never changes its volume.
 
 ### If it does not connect

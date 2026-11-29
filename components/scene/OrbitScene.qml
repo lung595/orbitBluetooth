@@ -126,6 +126,7 @@ OrbitState {
         if (!active) {
             dismiss();
             zoom = 1;
+            helpOpen = false;
         }
     }
     // A card or a menu has no room in the list

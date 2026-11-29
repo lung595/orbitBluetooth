@@ -97,7 +97,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 - **Noise control** for 13 headphone brands (Sony, Apple, Samsung, Bose, Huawei…).
 - **Pause when you take the headset off** (Sony headsets with a wearing sensor): what plays on the headset pauses when you take it off and resumes when you put it back, only what Orbit paused, and it never starts music; in a Listen together group it pauses nothing, the others keep playing. It keeps one control connection open ([more](docs/GUIDE.md#pause-when-you-take-the-headset-off)).
 - **How long a conversation lasts** (Sony): *Short*, *Standard*, *Long* or *Never*, right in the headset's card ([more](docs/GUIDE.md#how-long-a-conversation-lasts)).
-- **Zoom the sky**: scroll over it to make the devices and this computer bigger or smaller; over a volume the wheel still moves the volume ([more](docs/GUIDE.md#keys-and-zoom)).
+- **Zoom and keys**: scroll over the sky to make the devices and this computer bigger or smaller (over a volume the wheel still moves the volume); <kbd>S</kbd> scans, <kbd>B</kbd> switches Bluetooth, <kbd>H</kbd> opens the hidden list, and <kbd>Esc</kbd> puts a dragged device back ([more](docs/GUIDE.md#keys-and-zoom)).
 - **Switch Bluetooth from the sky**: hold this computer's core for a second, or turn the connected ring like a radio knob from ON to OFF. Going off, the devices spiral into the core and the paired ones wait as dashed grey ghosts; coming back, they burst out to their places ([more](docs/GUIDE.md#bluetooth-is-off)).
 - **Hide what you never use**: drop a device into the black hole, or hide outputs from the group menu with an eye (or <kbd>H</kbd>) or by dragging a row onto the black hole ([more](docs/GUIDE.md#hiding-devices-the-black-hole)).
 - **Scan while you look**: a view scans for as long as it is open, sending out a sphere of waves that lights up each device it reaches (with a soft ping when *Sounds* are on); the **Scan** chip counts the new devices found and stops the scan on a click, and a device found flies in like a comet with a "new" dot for 10 s ([more](docs/GUIDE.md#the-orbit)).
@@ -135,6 +135,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 | Click the black hole | List hidden devices, **Show** brings one back |
 | Click the **Scan** chip | Stop the scan (a view scans for as long as it is open), or scan again; a click on the center scans again too |
 | Scroll over the sky | Zoom the devices and the center in or out (not saved) ([more](docs/GUIDE.md#keys-and-zoom)) |
+| <kbd>S</kbd>, <kbd>B</kbd>, <kbd>H</kbd> | Scan, Bluetooth on or off, hidden list ([more](docs/GUIDE.md#keys-and-zoom)) |
 | <kbd>Esc</kbd> | Step back: menu, hidden list, detail card; during a drag, put the device back |
 
 In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow expands the orbit. In the **bar**, left click opens the orbit, right click turns Bluetooth on or off, middle click moves the headset to its next noise-control mode.
