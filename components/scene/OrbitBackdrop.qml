@@ -29,10 +29,16 @@ Item {
         strength: Depth.veilStrength(backdrop.scene.prefs.desktopBackdrop, skyDepth.shown)
     }
 
+    // px of lean per px the dragged device is from the middle
+    readonly property real leanRate: 0.025
+
     Starfield {
         id: stars
-        x: -12 + backdrop.scene.centre.shift.x + (backdrop.scene.dragBody && backdrop.scene.motion ? -(backdrop.scene.dragX - backdrop.scene.cx) * 0.025 : 0)
-        y: -12 + backdrop.scene.centre.shift.y + (backdrop.scene.dragBody && backdrop.scene.motion ? -(backdrop.scene.dragY - backdrop.scene.cy) * 0.025 : 0)
+        lean: backdrop.scene.dragBody && backdrop.scene.motion ? Qt.point(-(backdrop.scene.dragX - backdrop.scene.cx) * backdrop.leanRate, -(backdrop.scene.dragY - backdrop.scene.cy) * backdrop.leanRate) : Qt.point(0, 0)
+        // A device dragged to a corner of the scene
+        reach: backdrop.leanRate * Math.hypot(backdrop.scene.width, backdrop.scene.height) / 2
+        x: -12 + backdrop.scene.centre.shift.x + lean.x
+        y: -12 + backdrop.scene.centre.shift.y + lean.y
         width: backdrop.scene.width + 24
         height: backdrop.scene.height + 24
         clock: backdrop.scene.clock

@@ -1,8 +1,9 @@
 import QtQuick
 import "components/scene"
 
-// Test of the starfield's Canvas: painted once, then again when a color it
-// draws with changes (tint or tint2), and not for nothing. Run with tests/qml/run.sh.
+// Test of the starfield's Canvas: painted once, then again when the color it
+// draws with changes (tint), and not for nothing; tint2 only tints the
+// nebulae, which are gradient fills and need no paint. Run with tests/qml/run.sh.
 Item {
     id: h
     width: 400
@@ -22,6 +23,13 @@ Item {
     readonly property var canvas: {
         for (const child of stars.children)
             if ("requestPaint" in child)
+                return child;
+        return null;
+    }
+    // A nebula in the second tint (Sky.nebulae)
+    readonly property var nebula: {
+        for (const child of stars.children)
+            if ("tone" in child && child.modelData[3] === 2)
                 return child;
         return null;
     }
@@ -48,7 +56,8 @@ Item {
             stars.tint2 = "#00ff00";
         },
         () => {
-            tally.check("a new tint2 repaints it once", h.paints, 1);
+            tally.check("a new tint2 needs no paint", h.paints, 0);
+            tally.check("a new tint2 tints the nebula", h.nebula ? Qt.colorEqual(h.nebula.tone, "#00ff00") : "no nebula", true);
         }
     ]
     property int step: 0

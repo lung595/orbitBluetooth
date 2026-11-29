@@ -1,9 +1,13 @@
 import QtQuick
+import QtQuick.Shapes
 import qs.Common
+import "Sky.js" as Sky
 
-// Deep-space backdrop. The nebula and static stars are painted once into a
-// Canvas (re-painted only on resize/theme change); twinkles and shooting
-// stars are a few cheap items driven by the scene clock and a timer.
+// Deep-space backdrop. The stars are painted once into two Canvases, a far
+// and a near plane (re-painted only on resize/theme change); everything that
+// moves is a few cheap items driven by the scene clock and a timer: the
+// biggest stars twinkle, the nebulae breathe, the near plane drifts, a
+// satellite passes now and then, and the shooting stars.
 Item {
     id: root
     readonly property NightColors night: NightColors {}
@@ -19,8 +23,48 @@ Item {
     // Rounded frame: the visible area sits `inset` px inside (parallax margin)
     property real radius: 0
     property real inset: 0
+    // How far the sky leans away from a dragged device (OrbitBackdrop moves it
+    // by that much); the near plane leans as far again
+    property point lean: Qt.point(0, 0)
+    // How far `lean` can reach (px): the near plane keeps that far, and its drift, inside the frame
+    // shortcut: the canvases do not repaint when reach changes alone (today it only changes with
+    // the scene's size, which repaints them), repaint on reachChanged once it can change by itself
+    property real reach: 0
 
     readonly property real _densityFactor: density === "low" ? 0.55 : density === "high" ? 1.6 : 1
+    readonly property bool _framed: radius > 0 && !vignette
+    // Every star, in paint order; the live ones (the twinkling stars) are items, not paint
+    readonly property var _stars: Sky.stars(width, height, _densityFactor, vignette)
+    // The near plane moves against the frame, which only clips a canvas: its
+    // stars and the live ones on it are taken from that far inside the frame
+    readonly property real _nearInset: !_framed ? 0 : inset + Math.hypot(Sky.DRIFT_X, Sky.DRIFT_Y) + reach
+    readonly property var _live: Sky.live(_stars, width, height, _nearInset, _framed ? radius : 0)
+
+    function _near(s) {
+        return s.big && Sky.inFrame(s.x, s.y, width, height, _nearInset, _framed ? radius : 0);
+    }
+
+    // Paints the stars that `keep` keeps and that are not live, clipped like the sky
+    function _paintStars(ctx, keep) {
+        const skip = new Set(root._live.map(s => s.i));
+        for (const s of root._stars) {
+            if (skip.has(s.i) || !keep(s))
+                continue;
+            ctx.fillStyle = s.tinted ? Qt.rgba(root.tint.r, root.tint.g, root.tint.b, s.a) : Qt.rgba(1, 1, 1, s.a);
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    // Keep stars and nebulae inside the rounded frame
+    function _clip(ctx, w, h) {
+        if (root._framed) {
+            const i = root.inset;
+            ctx.beginPath();
+            ctx.roundedRect(i, i, w - 2 * i, h - 2 * i, root.radius, root.radius);
+            ctx.clip();
+        }
+    }
 
     clip: true
 
@@ -41,6 +85,75 @@ Item {
         }
     }
 
+    // The nebulae as gradient fills under the stars, over the whole frame (so
+    // they keep its rounded corners): the opacity breathes and the middle
+    // drifts, which changes the fill's material but neither its geometry nor a paint
+    Repeater {
+        model: Sky.nebulae(root.vignette)
+        Shape {
+            id: blob
+            required property var modelData
+            required property int index
+            readonly property color tone: modelData[3] === 2 ? root.tint2 : root.tint
+            readonly property var breath: root.animate ? Sky.breath(index, root.clock) : ({
+                    "opacity": Sky.REST,
+                    "dx": 0
+                })
+            readonly property real edge: root._framed ? root.inset : 0
+            function stop(k) {
+                return Qt.rgba(tone.r, tone.g, tone.b, modelData[4] * Sky.PEAK * k);
+            }
+            anchors.fill: parent
+            opacity: breath.opacity
+            preferredRendererType: Shape.GeometryRenderer
+
+            ShapePath {
+                strokeColor: "transparent"
+                strokeWidth: 0
+                // A smooth falloff (1 - smoothstep): no rim where it ends
+                fillGradient: RadialGradient {
+                    centerX: blob.modelData[0] * blob.width + blob.breath.dx
+                    centerY: blob.modelData[1] * blob.height
+                    centerRadius: blob.modelData[2] * Math.max(blob.width, blob.height)
+                    focalX: centerX
+                    focalY: centerY
+                    GradientStop {
+                        position: 0
+                        color: blob.stop(1)
+                    }
+                    GradientStop {
+                        position: 0.2
+                        color: blob.stop(0.896)
+                    }
+                    GradientStop {
+                        position: 0.4
+                        color: blob.stop(0.648)
+                    }
+                    GradientStop {
+                        position: 0.6
+                        color: blob.stop(0.352)
+                    }
+                    GradientStop {
+                        position: 0.8
+                        color: blob.stop(0.104)
+                    }
+                    GradientStop {
+                        position: 1
+                        color: blob.stop(0)
+                    }
+                }
+                PathRectangle {
+                    x: blob.edge
+                    y: blob.edge
+                    width: blob.width - 2 * blob.edge
+                    height: blob.height - 2 * blob.edge
+                    radius: root._framed ? root.radius : 0
+                }
+            }
+        }
+    }
+
+    // The far plane: the small stars
     Canvas {
         id: canvas
         anchors.fill: parent
@@ -51,9 +164,6 @@ Item {
         Connections {
             target: root
             function onTintChanged() {
-                canvas.requestPaint();
-            }
-            function onTint2Changed() {
                 canvas.requestPaint();
             }
             function onDensityChanged() {
@@ -73,73 +183,112 @@ Item {
             const w = width, h = height;
             if (w <= 0 || h <= 0)
                 return;
-            // Keep stars and nebulae inside the rounded frame
-            if (root.radius > 0 && !root.vignette) {
-                const i = root.inset;
-                ctx.beginPath();
-                ctx.roundedRect(i, i, w - 2 * i, h - 2 * i, root.radius, root.radius);
-                ctx.clip();
+            root._clip(ctx, w, h);
+            root._paintStars(ctx, s => !root._near(s));
+        }
+    }
+
+    // The near plane, the big stars and the live ones, painted once and only
+    // carried: it leans away from a dragged device as far again as the whole sky
+    // (eased like it), and drifts slowly on the clock (no Behavior on the clock)
+    Item {
+        width: root.width
+        height: root.height
+        x: root.lean.x
+        y: root.lean.y
+        Behavior on x {
+            enabled: root.animate
+            NumberAnimation {
+                duration: 500
+                easing.type: Easing.OutCubic
+            }
+        }
+        Behavior on y {
+            enabled: root.animate
+            NumberAnimation {
+                duration: 500
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        Item {
+            readonly property var drift: root.animate ? Sky.drift(root.clock) : Qt.point(0, 0)
+            width: root.width
+            height: root.height
+            x: drift.x
+            y: drift.y
+
+            Canvas {
+                id: nearCanvas
+                anchors.fill: parent
+                renderStrategy: Canvas.Cooperative
+                onWidthChanged: requestPaint()
+                onHeightChanged: requestPaint()
+
+                Connections {
+                    target: root
+                    function onTintChanged() {
+                        nearCanvas.requestPaint();
+                    }
+                    function onDensityChanged() {
+                        nearCanvas.requestPaint();
+                    }
+                    function onVignetteChanged() {
+                        nearCanvas.requestPaint();
+                    }
+                    function onRadiusChanged() {
+                        nearCanvas.requestPaint();
+                    }
+                }
+
+                onPaint: {
+                    const ctx = getContext("2d");
+                    ctx.reset();
+                    const w = width, h = height;
+                    if (w <= 0 || h <= 0)
+                        return;
+                    root._clip(ctx, w, h);
+                    root._paintStars(ctx, s => root._near(s));
+                }
             }
 
-            // 1 in the middle, easing to 0 at the edges (vignette mode only)
-            const fade = (x, y) => {
-                if (!root.vignette)
-                    return 1;
-                const n = Math.hypot((x - w / 2) / (w / 2), (y - h / 2) / (h / 2));
-                const t = Math.min(1, Math.max(0, (0.95 - n) / 0.45));
-                return t * t * (3 - 2 * t);
-            };
-
-            // Soft nebulae (pulled inward on the desktop so they never hit an edge)
-            const blobs = root.vignette ? [[0.32, 0.36, 0.34, root.tint, 0.09], [0.68, 0.64, 0.36, root.tint2, 0.07]] : [[0.18, 0.25, 0.55, root.tint, 0.10], [0.85, 0.78, 0.6, root.tint2, 0.08], [0.6, 0.1, 0.35, root.tint, 0.05]];
-            for (const b of blobs) {
-                const g = ctx.createRadialGradient(b[0] * w, b[1] * h, 0, b[0] * w, b[1] * h, b[2] * Math.max(w, h));
-                g.addColorStop(0, Qt.rgba(b[3].r, b[3].g, b[3].b, b[4]));
-                g.addColorStop(1, Qt.rgba(b[3].r, b[3].g, b[3].b, 0));
-                ctx.fillStyle = g;
-                ctx.fillRect(0, 0, w, h);
-            }
-
-            // Deterministic star field
-            let seed = 1337;
-            const rnd = () => {
-                seed = (seed * 16807) % 2147483647;
-                return seed / 2147483647;
-            };
-            const count = Math.round(w * h / 1400 * root._densityFactor);
-            for (let i = 0; i < count; i++) {
-                const x = rnd() * w, y = rnd() * h;
-                const big = rnd() > 0.93;
-                const r = big ? 0.9 + rnd() * 0.6 : 0.35 + rnd() * 0.5;
-                const a = (big ? 0.55 + rnd() * 0.35 : 0.15 + rnd() * 0.4) * fade(x, y);
-                const tinted = rnd() > 0.8;
-                if (a < 0.03)
-                    continue;
-                ctx.fillStyle = tinted ? Qt.rgba(root.tint.r, root.tint.g, root.tint.b, a) : Qt.rgba(1, 1, 1, a);
-                ctx.beginPath();
-                ctx.arc(x, y, r, 0, Math.PI * 2);
-                ctx.fill();
+            // The biggest stars twinkle, at their painted place, size and tint;
+            // still, each is at its painted alpha (the painted sky)
+            // A fixed count, so a resize moves them instead of making them again
+            Repeater {
+                model: Sky.LIVE
+                Rectangle {
+                    required property int index
+                    readonly property var star: root._live[index] ?? null
+                    visible: star !== null
+                    x: star ? star.x - star.r : 0
+                    y: star ? star.y - star.r : 0
+                    width: star ? star.r * 2 : 0
+                    height: width
+                    radius: width / 2
+                    antialiasing: true
+                    color: star?.tinted ? root.tint : "white"
+                    opacity: star ? star.a * (root.animate ? Sky.twinkle(star, root.clock) : 1) : 0
+                }
             }
         }
     }
 
-    // Twinkling stars (positions are stable per size)
-    Repeater {
-        model: 7
-        Rectangle {
-            // Kept to the middle of the frame in vignette mode
-            readonly property real inset: root.vignette ? 0.24 : 0
-            readonly property real fx: inset + ((index * 0.6180339) % 1) * (1 - 2 * inset)
-            readonly property real fy: inset + ((index * 0.3819660 + 0.17) % 1) * (1 - 2 * inset)
-            readonly property real speed: 0.6 + (index % 3) * 0.35
-            x: fx * root.width
-            y: fy * root.height
-            width: 2
-            height: 2
-            radius: 1
-            color: "white"
-            opacity: root.animate ? 0.15 + 0.75 * Math.pow(Math.abs(Math.sin(root.clock * speed + index * 1.7)), 3) : 0.4
-        }
+    // A satellite now and then, a pure function of the clock (no timer), only
+    // with the shooting stars; never with Reduce motion
+    Rectangle {
+        readonly property var pass: root.shootingStars && root.animate ? Sky.satellite(root.clock, root.width, root.height) : null
+        // Seen only inside the frame, and faded with the glass's vignette
+        readonly property real seen: !pass ? 0 : root.vignette ? Sky.fade(pass.x, pass.y, root.width, root.height, true) : root._framed && !Sky.inFrame(pass.x, pass.y, root.width, root.height, root.inset, root.radius) ? 0 : 1
+        visible: seen > 0
+        x: pass ? pass.x - 0.75 : 0
+        y: pass ? pass.y - 0.75 : 0
+        width: 1.5
+        height: 1.5
+        radius: 0.75
+        antialiasing: true
+        color: "white"
+        opacity: pass ? pass.a * seen : 0
     }
 
     // Shooting star: a head and a tail of short segments laid along its last
