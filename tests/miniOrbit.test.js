@@ -1,5 +1,5 @@
-// The bar pill's mini-orbit (MiniOrbit.js): where the glyphs sit at rest and
-// how they move on a connect, a disconnect and Bluetooth off.
+// The bar pill's mini-orbit (MiniOrbit.js), also the desktop watch face's: where
+// the glyphs sit at rest and how they move on a connect, a disconnect and Bluetooth off.
 // Run from the plugin root: gjs tests/miniOrbit.test.js (or every file: sh tests/run.sh)
 imports.searchPath.unshift(imports.system.programPath ? imports.system.programPath.replace(/\/[^\/]*$/, "") : "tests");
 const { load, eq, done } = imports.lib;
@@ -62,5 +62,8 @@ eq("place: the near glyph is bigger and keeps its colour, the far one smaller an
 eq("place: on the side a glyph is about 9 px for a 20 px icon", near(side.size), 9);
 eq("place: sinking shrinks it to nothing at the centre", [M.place(24, 10, 20, 0, 0).size, M.place(24, 10, 20, 0, 0).x], [0, 24]);
 eq("place: at the edge it reaches the pill's border (2.4 icons wide)", near(M.place(24, 10, 20, 0, M.EDGE).x), near(24 + 19 * M.EDGE));
+// The desktop watch face (WatchOrbit) draws the same ring with a bigger icon
+const watch = M.place(100, 100, 60, 0, 1), watchFront = M.place(100, 100, 60, Math.PI / 2, 1);
+eq("place: a watch face's 60 px icon gives the pill's ring three times bigger", [near(watch.x - 100), near(watch.size), near(watchFront.y - 100), watchFront.haze], [57, near(side.size * 3), near(57 * P.FLAT), 1]);
 
 done();
