@@ -92,10 +92,11 @@ Item {
         }
 
         // The plain rune: the glyphs already say what is connected, and the
-        // connected icon's two dots would sit under the glyphs beside it
+        // connected icon's two dots would sit under the glyphs beside it. Off
+        // too, like the Control Center tile: its grey (iconColor) says off
         DankIcon {
             anchors.centerIn: parent
-            name: orbit.bluetoothOn ? "bluetooth" : "bluetooth_disabled"
+            name: "bluetooth"
             size: orbit.iconSize
             color: orbit.iconColor
         }

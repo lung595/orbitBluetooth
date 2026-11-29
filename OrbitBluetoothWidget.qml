@@ -37,7 +37,9 @@ PluginComponent {
     readonly property color iconColor: BluetoothService.enabled ? (connectedDevices.length ? Theme.primary : Theme.widgetIconColor ?? Theme.surfaceText) : Theme.surfaceVariantText
 
     // --- Control Center -------------------------------------------------------
-    ccWidgetIcon: !BluetoothService.enabled ? "bluetooth_disabled" : connectedDevices.length > 0 ? "bluetooth_connected" : "bluetooth"
+    // Off keeps the plain rune, as DMS's own Bluetooth tile does: the struck-out
+    // one read as broken, and the tile's unfilled look already says off
+    ccWidgetIcon: BluetoothService.enabled && connectedDevices.length > 0 ? "bluetooth_connected" : "bluetooth"
     ccWidgetPrimaryText: "OrbitBluetooth"
     // The tile is narrow and cannot elide: long device names would spill out
     function short(name) {
