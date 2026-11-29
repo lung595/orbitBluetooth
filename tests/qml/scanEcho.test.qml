@@ -53,7 +53,7 @@ Item {
         return scene.world.bodyList().filter(b => b.address && !b.leaving);
     }
 
-    // The pings heard, and each body's brightest echo and reach
+    // The pings heard, and each body's brightest echo and farthest unclamped reach
     property var pings: []
     property var peak: ({})
     property var reach: ({})
@@ -73,7 +73,7 @@ Item {
                 const e = h.named(b, "scanEcho");
                 p[b.address] = Math.max(p[b.address] ?? 0, e ? e.flash : 0);
                 if (e)
-                    r[b.address] = e.reach;
+                    r[b.address] = Math.max(r[b.address] ?? 0, e.seen);
             }
             h.peak = p;
             h.reach = r;
@@ -96,6 +96,7 @@ Item {
             for (const b of h.bodies())
                 print("     " + b.name + ": reach " + (h.reach[b.address] ?? -1).toFixed(2) + ", brightest echo " + (h.peak[b.address] ?? 0).toFixed(2));
             tally.check("every device flashed, on the ring and on the belt", h.bodies().every(b => h.peak[b.address] > 0.5), true);
+            // Unclamped: REACH must clear the farthest belt slot of the default layout
             tally.check("every device sits within the sphere's reach", h.bodies().every(b => h.reach[b.address] <= ScanWave.REACH), true);
             const from = scene.scanFrom;
             tally.check("one ping per wave born before the stop, in order", h.pings.map(p => Math.round((p - from) / ScanWave.EVERY * 100) / 100), [0, 1, 2]);
