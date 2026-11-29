@@ -98,12 +98,12 @@ It plays whoever switched Bluetooth (Orbit, the bar, a key, `bluetoothctl`), onc
 
 ## The detail card
 
-Click any device to open it: its glyph flies onto the card.
+Click any device to open it: its glyph flies onto the card. To close it, click the sky, press <kbd>Esc</kbd>, or pull the card down by its top (around the glyph) or by the name: past 72 px, or with a quick flick, it closes; short of that it springs back. The scrolling part and the hidden-devices card do not pull.
 
 ![A device flying onto its detail card](../screenshots/focus.gif)
 
 - **Name, type and state** (connected, paired, available).
-- **Rename**: click the name of a paired device. <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels, an empty name restores the device's own name. The new name is the Bluetooth alias, so every app shows it; icon, noise control and battery estimates still follow the device's own name.
+- **Rename**: click the name of a paired device (a pencil shows next to it when you point at it). <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels, an empty name restores the device's own name. The new name is the Bluetooth alias, so every app shows it; icon, noise control and battery estimates still follow the device's own name.
 - **Connection time and battery level.**
 - **Volume** of connected audio devices: the device's own level and this PC's, see [The two volumes](#the-two-volumes).
 - **Actions**: on the left, back, change icon (the card) and the star; on the right, connect or disconnect, ring, hide, forget (asks twice) (the device).

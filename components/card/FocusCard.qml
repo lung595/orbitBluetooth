@@ -16,6 +16,8 @@ Item {
     readonly property PaperColors paper: PaperColors {}
 
     required property var scene
+    // The CardSlide it sits in, pulled down to close it (PullHandler)
+    property var slide: null
     readonly property var body: scene.focusBody
     readonly property var device: body ? body.device : null
     property bool picking: false
@@ -82,6 +84,16 @@ Item {
         color: card.paper.fill(0.86)
         border.width: 1
         border.color: card.paper.fg(0.07)
+    }
+
+    // The top strip, around the glyph and the corner buttons: pulled down, it
+    // closes the card (the name does too, NameBox)
+    Item {
+        width: parent.width
+        height: card.scene.focusOverlap
+        PullHandler {
+            slide: card.slide
+        }
     }
 
     CardActions {

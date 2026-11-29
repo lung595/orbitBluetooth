@@ -581,6 +581,7 @@ Item {
         id: focusSlide
         scene: world.scene
         shown: world.scene.detailOpen
+        pullable: true
         z: 15000
         width: world.scene.focusCardWidth
         height: Math.min(focusCardItem.implicitHeight, world.scene.height - world.scene.focusHeadroom - Theme.spacingM)
@@ -589,6 +590,7 @@ Item {
             id: focusCardItem
             anchors.fill: parent
             scene: world.scene
+            slide: focusSlide
         }
     }
 
