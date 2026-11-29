@@ -24,7 +24,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 
 ## Widgets
 
-**Control Center.** Click the tile icon to turn Bluetooth on or off, the arrow to expand the orbit inline. The view stays compact and grows while a detail card is open, so the whole card fits.
+**Control Center.** Click the tile icon to turn Bluetooth on or off, the arrow to expand the orbit inline. The view stays compact and grows while a detail card is open, so the whole card fits. Off, the tile keeps the plain Bluetooth icon, unfilled, as DMS's own Bluetooth tile does; the bar pill keeps it too, in grey.
 
 **Bar.** Left click opens the orbit in a popout, right click turns Bluetooth on or off. In a horizontal bar the pill is a mini-orbit: the connected devices' glyphs (three at most) sit on a small ring around the Bluetooth icon, red when a battery is critical. A device that connects glides in as the ring turns, one that leaves sinks into the icon; the move lasts two seconds, then nothing runs, and with *Reduce motion* it is instant. A vertical bar shows the icon and how many devices are connected.
 
@@ -47,6 +47,8 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 | Drag a device into the black hole | It is swallowed and hidden (it stays connected) |
 | Click the black hole | List of hidden devices, with **Show** to bring one back |
 | Click the center, or the **Scan** chip | Start discovery |
+| Hold the center for a second, then let go | Turn Bluetooth off, or on while it is off. From 0.3 s an arc fills around the center, red when it would turn Bluetooth off; at one second it ticks and stays full. Let go earlier, or slide off the center, and nothing happens |
+| Grab the inner ring and turn it from **ON** (top) to **OFF** (bottom), then let go | Turn Bluetooth off; while it is off, turn it back to **ON** to turn it on. It turns like a radio knob: grab it anywhere, each notch ticks, and only letting go at the far end switches; anywhere else it springs back. The notches and the labels show while the pointer is on the ring. The mouse wheel never turns it; a two-finger twist on a touchpad does (not yet tried on real hardware) |
 | <kbd>Esc</kbd>, click outside, or <kbd>←</kbd> | Step back: menu, hidden list, then detail card |
 
 On the desktop widget the keyboard is on demand: <kbd>Esc</kbd> works while the pointer is over the widget or while a menu, a card or the hidden list is open, and the keyboard goes back to your window when the pointer leaves.
@@ -82,7 +84,9 @@ When you pull a device out and it is **still connected** 8 seconds later, it spr
 
 ### Bluetooth is off
 
-When Bluetooth is off, the orbit is empty and the center says **Bluetooth is off**, with a **Turn on** button.
+When Bluetooth goes off, every device spirals into the center and is swallowed; the center shrinks to a point of light and comes back cold and grey, and the stars dim. The devices you paired stay on the outer field as dashed grey ghosts, waiting. The center says **Bluetooth is off**, with a **Turn on** button; holding the center or turning the ring back to **ON** turns it on too. When Bluetooth comes back, the center gathers itself and bursts: the devices are thrown back to their places with a flash, and the sky is whole again.
+
+It plays whoever switched Bluetooth (Orbit, the bar, a key, `bluetoothctl`), once, when the adapter really changes, and only while the orbit is on screen. With *Reduce motion* the orbit switches at once.
 
 ![Bluetooth is off, with the note shown when Turn on had no effect](../screenshots/bluetooth-off.png)
 
@@ -113,6 +117,8 @@ A press held for half a second does what a right click does, so everything in th
 - the dotted **ghost planet** of a suggested group: it is turned down, as with a right click ([Suggested groups](#suggested-groups)).
 
 A ring fills around the thing under your finger or pointer while you hold. Let go early and it is a plain click. Move more than 5 px and the hold is cancelled: a device is picked up for a drag as usual, so carrying one onto another to listen together is unchanged. When the menu opens, the release that follows is not a click. While a menu is open, any press closes it, as a right click does. It works in the bar's popout and in the Control Center, wherever right click does.
+
+The center has its own, longer hold, which turns Bluetooth off or on (see [The orbit](#the-orbit)); a press under 0.3 s there is still a plain click.
 
 Nothing runs until you press: a 30 Hz timer lives only for the half second of the hold. Measured offscreen, holding in a loop costs +0.07 % of a core over no hold (within noise), far under the 2 % per-action budget.
 
