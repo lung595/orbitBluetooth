@@ -5,8 +5,9 @@ import "../device"
 
 // The host at the orbit's center: this computer's glyph on a soft glow. It
 // breathes with the scene clock, pulses when a device connects, and its
-// inner part starts a scan. While a Listen together has the center it sits
-// small and dimmed at the back, and a click brings it back for a moment.
+// inner part starts a scan; held for a second, it switches Bluetooth
+// (CoreHold). While a Listen together has the center it sits small and
+// dimmed at the back, and a click brings it back for a moment.
 Item {
     id: core
     required property var scene
@@ -97,24 +98,45 @@ Item {
         stroke: 1.4
     }
 
-    // Only the inner 70% starts a scan, and never over a device. Small at
-    // the back it is all one target: a click brings it to the center.
+    // A click on the core: a scan, or the core back to the center from
+    // behind a group. With Bluetooth off it does nothing (the hold turns it on).
+    function click() {
+        if (core.centre.hostAway) {
+            core.centre.recall();
+            return;
+        }
+        if (!core.scene.btOn)
+            return;
+        // The scan sphere is the answer: no connection wave on top of it
+        core.scene.startScan();
+    }
+
+    // Only the inner 70% is the core's target, and never over a device. Small
+    // at the back it is all one target. Off too: the hold turns Bluetooth on.
+    // Not while the adapter is being switched: one switch at a time.
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        enabled: core.scene.btOn && !core.scene.cardOpen
+        enabled: BluetoothService.available && !core.scene.cardOpen && !core.scene.onOff.busy
         onPressed: mouse => {
             const inner = Math.hypot(mouse.x - width / 2, mouse.y - height / 2) < width * (core.centre.hostAway ? 0.5 : 0.35);
             const p = mapToItem(core.scene, mouse.x, mouse.y);
             mouse.accepted = inner && !core.world.bodyAt(p.x, p.y);
+            if (mouse.accepted)
+                coreHold.begin();
         }
-        onClicked: {
-            if (core.centre.hostAway) {
-                core.centre.recall();
-                return;
-            }
-            // The scan sphere is the answer: no connection wave on top of it
-            core.scene.startScan();
+        // Sliding off the core lets the hold go
+        onPositionChanged: mouse => {
+            if (Math.hypot(mouse.x - width / 2, mouse.y - height / 2) > width / 2)
+                coreHold.cancel();
         }
+        onReleased: coreHold.release()
+        onCanceled: coreHold.cancel()
+    }
+    CoreHold {
+        id: coreHold
+        anchors.fill: parent
+        scene: core.scene
+        onClicked: core.click()
     }
 }
