@@ -1,0 +1,63 @@
+import QtQuick
+import qs.Services
+import "../common/Guide.js" as Guide
+import "OnOff.js" as OnOff
+
+// Bluetooth's power, seen from the scene. turn() asks BlueZ to switch the
+// adapter; follow() is told when the adapter really changed state, from here or
+// from anywhere else (the bar, a shortcut, bluetoothctl), and starts the
+// implosion (off) or the big bang (on). Each is a one-shot on the scene's
+// effects clock: `t` runs from 0 to 1 while `busy`, the parts bind their own
+// curve on it, and the physics keeps stepping until it is over. With Reduce
+// motion, or while nobody sees the scene, nothing plays: the scene snaps.
+// BlueZ can refuse (rfkill, airplane mode): then the state never changes, so
+// nothing plays and nothing waits for it, and after 3 s a note says why.
+Item {
+    id: onOff
+    required property var scene
+
+    // "" | "implode" | "bang": the one-shot playing, if any
+    readonly property string phase: busy ? _phase : ""
+    // The last one started, and when, on the effects clock (s); it is over
+    // once t reaches 1, so nothing has to clear it
+    property string _phase: ""
+    property real at: 0
+    readonly property real t: _phase === "" ? 1 : OnOff.progress(scene.fxTime, at, OnOff.durationOf(_phase))
+    readonly property bool busy: _phase !== "" && t < 1
+    readonly property bool imploding: busy && phase === "implode"
+    readonly property bool banging: busy && phase === "bang"
+    // Shown on a screen: the one-shot only plays where someone can see it, and
+    // stops the moment the scene is hidden (its clock would stand still)
+    readonly property bool seen: scene.active && scene.visible && scene.width > 0 && !scene.screenAsleep && !scene.covered
+
+    onSeenChanged: if (!seen)
+        _phase = ""
+
+    // Asks BlueZ to switch the adapter; the scene follows once it has
+    function turn(on) {
+        if (!BluetoothService.available || on === scene.btOn)
+            return;
+        BluetoothService.setBluetoothEnabled(on);
+        if (on)
+            stillOff.restart();
+    }
+
+    // The adapter changed state: play its one-shot
+    function follow(on) {
+        if (on)
+            stillOff.stop();
+        at = scene.fxTime;
+        _phase = OnOff.phaseFor(on, scene.motion, seen);
+        scene.wake();
+    }
+
+    // One shot after turn(true), never running otherwise
+    Timer {
+        id: stillOff
+        interval: 3000
+        onTriggered: {
+            if (!onOff.scene.btOn)
+                onOff.scene.explain(Guide.blockedNote());
+        }
+    }
+}

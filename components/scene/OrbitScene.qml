@@ -133,9 +133,17 @@ OrbitState {
         devices.finalizeRemoval(address);
     }
     onBtOnChanged: {
+        onOffCtl.follow(btOn);
         refresh();
         discovery.update();
     }
+
+    // --- Bluetooth's power: the switch, the implosion and the big bang ------------
+    OrbitOnOff {
+        id: onOffCtl
+        scene: orbitRoot
+    }
+    readonly property alias onOff: onOffCtl
 
     // --- Offer to connect a new device ---------------------------------------
     OrbitOffer {

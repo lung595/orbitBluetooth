@@ -250,8 +250,10 @@ Item {
             // or not (a stop while not awake leaves none, OrbitScene)
             fx = fx || (s.scanBusy && !s.discovering && s.motion);
         }
-        fx = fx || comet;
-        const fast = comet || s.detailOpen || centre.travelling || ghost.fading;
+        // Bluetooth turned off or on: its one-shot plays to the end (OrbitOnOff
+        // stops it itself if the scene is hidden meanwhile)
+        fx = fx || comet || s.onOff.busy;
+        const fast = comet || s.detailOpen || centre.travelling || ghost.fading || s.onOff.busy;
         _fxFast = fast;
         // Ambient's slow drift on the desktop with nobody around: bodies move
         // a few px per second, more frames would not show (P123)

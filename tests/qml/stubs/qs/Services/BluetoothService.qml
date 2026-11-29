@@ -16,6 +16,10 @@ QtObject {
             cb({});
         });
     }
+    // Asks, like BlueZ: the test flips `enabled` itself, or never (a refusal)
+    function setBluetoothEnabled(on) {
+        log.push("power " + on);
+    }
     function connectDeviceWithTrust(d) {
         log.push("connect " + d.name);
         Qt.callLater(() => d.connected = true);
