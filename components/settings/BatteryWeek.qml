@@ -101,6 +101,11 @@ Column {
                 renderStrategy: Canvas.Cooperative
                 onWidthChanged: requestPaint()
                 onHeightChanged: requestPaint()
+                // A theme or accent switch repaints an open page
+                readonly property color ink: Theme.surfaceVariantText
+                readonly property color accent: Theme.primary
+                onInkChanged: requestPaint()
+                onAccentChanged: requestPaint()
 
                 Connections {
                     target: device
@@ -119,8 +124,8 @@ Column {
                     const h = height - labels;
                     const X = t => (Math.max(t0, Math.min(now, t)) - t0) / (now - t0) * width;
                     const Y = v => 2 + (100 - v) / 100 * (h - 4);
-                    const ink = Theme.surfaceVariantText;
-                    const c = Theme.primary;
+                    const ink = chart.ink;
+                    const c = chart.accent;
 
                     // The days: a faint line at each local midnight, the
                     // day's initial under the middle of its column
