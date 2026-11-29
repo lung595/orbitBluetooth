@@ -140,6 +140,7 @@ orbitBluetooth/
 │   ├── card/                    # the detail and hidden-devices cards
 │   │   ├── FocusCard.qml, PlanetControl.qml  # detail card (layout of its sections); focused glyph: click to mute, wheel for the volume
 │   │   ├── CardActions.qml, CardButton.qml, NameBox.qml  # corner buttons (back, look, star, connect, ring, hide, forget), their round button (and why it is dimmed), the name and its rename
+│   │   ├── CardSlide.qml, PullHandler.qml  # the rise the three cards share; the detail card's pulled down by its top strip or name to close (tests/qml/cardPull.test.qml)
 │   │   ├── RingTone.qml         # "make it ring": `pw-play` of sounds/ring.wav on the headset's own output, no fallback
 │   │   ├── VolumeSection.qml, FoldButton.qml, GlyphPicker.qml  # the two volumes (strip or scope) and the button that folds them, the glyph grid
 │   │   ├── CodecSwitch.qml      # the headset's codec chips; the switch itself is volume/CodecSwitcher.qml in the daemon
