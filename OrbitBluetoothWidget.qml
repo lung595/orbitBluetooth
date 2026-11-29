@@ -81,46 +81,13 @@ PluginComponent {
     }
 
     // --- Bar ------------------------------------------------------------------
-    component ConnectedStack: Row {
-        spacing: -4
-        Repeater {
-            model: root.connectedDevices.slice(0, 3)
-            Rectangle {
-                width: root.iconSize + 2
-                height: width
-                radius: width / 2
-                color: Theme.surfaceContainerHigh
-                border.width: 1
-                border.color: Theme.withAlpha(Theme.primary, 0.5)
-                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-
-                DeviceGlyph {
-                    anchors.centerIn: parent
-                    width: parent.width * 0.64
-                    height: width
-                    kind: Catalog.resolve(modelData, root.overrides)
-                    color: Theme.primary
-                    stroke: 1.8
-                }
-            }
-        }
-    }
-
     horizontalBarPill: Component {
-        Row {
-            spacing: Theme.spacingXS
-
-            DankIcon {
-                name: root.ccWidgetIcon
-                size: root.iconSize
-                color: root.iconColor
-                anchors.verticalCenter: parent.verticalCenter
-                visible: root.connectedDevices.length === 0
-            }
-            ConnectedStack {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: root.connectedDevices.length > 0
-            }
+        PillOrbit {
+            devices: root.connectedDevices
+            overrides: root.overrides
+            bluetoothOn: BluetoothService.enabled
+            iconColor: root.iconColor
+            iconSize: root.iconSize
         }
     }
 
