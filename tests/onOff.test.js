@@ -41,6 +41,7 @@ eq("a device is whole at the start and gone once swallowed", [O.shrink(0, 0.5), 
 eq("each at its own moment: a low hash goes first", O.shrink(0.45, 0) < O.shrink(0.45, 1), true);
 eq("all of them before the core shrinks", [0, 0.3, 0.7, 1].map(hash => O.shrink(0.72, hash)), [0, 0, 0, 0]);
 eq("the name goes first", [O.nameFade(0), O.nameFade(0.125), O.nameFade(0.25), O.nameFade(1)], [1, 0.5, 0, 0]);
+eq("thrown out, the name comes once the body is off the core", [O.nameRise(0), O.nameRise(O.BURST), r(O.nameRise(0.4)), O.nameRise(0.5), O.nameRise(1)], [0, 0, 0.5, 1, 1]);
 
 // The spiral: nearer each step and turned, on the orbit's tilt
 const rx = 200, ry = 60;

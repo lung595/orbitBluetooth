@@ -278,8 +278,9 @@ BodyState {
     BodyLabel {
         anchors.fill: parent
         body: body
-        // Falling into the core, its name goes first: it must not trail the spiral
-        opacity: body.fallen ? OnOff.nameFade(body.scene.onOff.t) : 1
+        // Falling into the core, its name goes first: it must not trail the
+        // spiral; thrown out by the big bang, it comes once the body is out
+        opacity: body.fallen ? OnOff.nameFade(body.scene.onOff.t) : body.scene.onOff.banging ? OnOff.nameRise(body.scene.onOff.t) : 1
     }
 
     QuickDisconnect {

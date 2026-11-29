@@ -110,6 +110,11 @@ function shrink(t, hash) {
 function nameFade(t) {
     return 1 - seg(t, 0, 0.25);
 }
+// A device thrown out by the big bang shows its name once it has left the
+// core, so the names do not pile up on the host's
+function nameRise(t) {
+    return smooth(seg(t, 0.3, 0.5));
+}
 // The point an imploding device chases, as an offset from the core, from its
 // own offset (dx, dy): turned and pulled in on the orbit's ellipse (rx, ry), so
 // the spiral keeps the orbit's tilt
