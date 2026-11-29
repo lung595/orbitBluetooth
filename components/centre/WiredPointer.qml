@@ -36,6 +36,9 @@ MouseArea {
 
     property point pressPoint
     property point menuPoint
+    // This press has carried the body: once the drag is over (Escape puts
+    // it back) the press neither picks it up again nor ends as a click
+    property bool _dragged: false
 
     HoldRing {
         id: hold
@@ -53,17 +56,19 @@ MouseArea {
     onPressed: m => {
         pressPoint = worldPoint(m);
         menuPoint = mapToItem(pointer.body.scene, m.x, m.y);
+        _dragged = false;
         if (m.button === Qt.RightButton)
             pointer.body.scene.openMenu(pointer.body, menuPoint);
         else
             hold.begin();
     }
     onPositionChanged: m => {
-        if (!pressed || pressedButtons & Qt.RightButton || hold.fired)
+        if (!pressed || pressedButtons & Qt.RightButton || hold.fired || (_dragged && !pointer.body.dragging))
             return;
         const p = worldPoint(m);
         if (!pointer.body.dragging && Hold.moved(pressPoint, p)) {
             hold.cancel();
+            _dragged = true;
             pointer.body.scene.beginDrag(pointer.body, p);
         }
         if (pointer.body.dragging)
@@ -81,7 +86,7 @@ MouseArea {
             return;
         if (pointer.body.dragging)
             pointer.body.scene.endDrag();
-        else
+        else if (!_dragged)
             pointer.body.scene.focusOn(pointer.body);
     }
     onCanceled: {

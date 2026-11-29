@@ -66,25 +66,32 @@ Item {
         b.device.name = next;
     }
 
-    // Escape steps back one level (rename, menu, radar, hidden list, detail card)
-    // before it may close the host. A Shortcut runs before the host's own
-    // key handler (the bar popout and Control Center keep keyboard focus for
-    // themselves), and it is only enabled while there is something to step
-    // back from.
+    // Escape steps back one level (a drag, rename, menu, radar, hidden list,
+    // detail card) before it may close the host. A Shortcut runs before the
+    // host's own key handler (the bar popout and Control Center keep keyboard
+    // focus for themselves), and it is only enabled while there is something
+    // to step back from.
     Shortcut {
         sequence: "Escape"
-        enabled: focusCtl.scene.active && (focusCtl.scene.menuOpen || focusCtl.scene.cardOpen)
-        onActivated: {
-            if (focusCtl.scene.renaming)
-                focusCtl.scene.renaming = false;
-            else if (focusCtl.scene.menuOpen)
-                focusCtl.menu.close();
-            else if (focusCtl.scene.radar.open)
-                focusCtl.scene.radar.close();
-            else if (focusCtl.scene.hiddenOpen)
-                focusCtl.scene.closeHidden();
-            else
-                focusCtl.clear();
-        }
+        enabled: focusCtl.scene.active && (focusCtl.scene.menuOpen || focusCtl.scene.cardOpen || !!focusCtl.scene.dragBody)
+        onActivated: focusCtl.escapeKey()
     }
+
+    function escapeKey() {
+        const s = scene;
+        // A drag let go of: the device springs back to its place, nothing happens
+        if (s.dragBody)
+            s.cancelDrag();
+        else if (s.renaming)
+            s.renaming = false;
+        else if (s.menuOpen)
+            menu.close();
+        else if (s.radar.open)
+            s.radar.close();
+        else if (s.hiddenOpen)
+            s.closeHidden();
+        else
+            clear();
+    }
+
 }

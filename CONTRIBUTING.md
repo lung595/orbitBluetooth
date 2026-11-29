@@ -112,7 +112,7 @@ orbitBluetooth/
 │   │   ├── OrbitState.qml       # its base type: inputs, geometry, clocks, black hole, preferences
 │   │   ├── Orbit.js, OrbitDevices.qml  # which devices the orbit shows (Orbit.js pure, tested), one model entry per body
 │   │   ├── OrbitConnections.qml, OrbitDiscovery.qml, OrbitOffer.qml  # connection flow, scan for as long as a view is open, offer to connect
-│   │   ├── OrbitDrag.qml, OrbitHidden.qml, OrbitFocus.qml  # the drag gestures, hiding in the black hole, focus + rename + Escape
+│   │   ├── OrbitDrag.qml, OrbitHidden.qml, OrbitFocus.qml  # the drag gestures (Escape lets go of one), hiding in the black hole, focus + rename + Escape
 │   │   ├── OrbitAnc.qml, OrbitDaemonData.qml, FocusLayout.qml  # noise control, what the daemon publishes + its clock, the detail card's measures
 │   │   ├── OrbitBackdrop.qml, OrbitWorld.qml, OrbitCore.qml, OrbitHint.qml  # sky, orbits and bodies, host core, drag hint
 │   │   ├── OrbitList.qml, WatchOrbit.qml  # the list under 260 px wide, the small desktop widget's watch face

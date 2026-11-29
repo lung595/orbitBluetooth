@@ -135,7 +135,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 | Click the black hole | List hidden devices, **Show** brings one back |
 | Click the **Scan** chip | Stop the scan (a view scans for as long as it is open), or scan again; a click on the center scans again too |
 | Scroll over the sky | Zoom the devices and the center in or out (not saved) ([more](docs/GUIDE.md#keys-and-zoom)) |
-| <kbd>Esc</kbd> | Step back: menu, hidden list, detail card |
+| <kbd>Esc</kbd> | Step back: menu, hidden list, detail card; during a drag, put the device back |
 
 In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow expands the orbit. In the **bar**, left click opens the orbit, right click turns Bluetooth on or off, middle click moves the headset to its next noise-control mode.
 

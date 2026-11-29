@@ -260,6 +260,9 @@ OrbitState {
     function endDrag() {
         drag.end();
     }
+    function cancelDrag() {
+        drag.cancel();
+    }
 
     // --- Listen together (drop a device onto another, OrbitTogether) ----------------
     OrbitTogether {

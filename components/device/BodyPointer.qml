@@ -30,6 +30,9 @@ MouseArea {
 
     property point pressPoint
     property point menuPoint
+    // This press has carried the body: once the drag is over (Escape puts
+    // it back) the press neither picks it up again nor ends as a click
+    property bool _dragged: false
     property double pressTime: 0
 
     HoldRing {
@@ -49,6 +52,7 @@ MouseArea {
         pressPoint = worldPoint(m);
         pressTime = Date.now();
         menuPoint = mapToItem(pointer.body.scene, m.x, m.y);
+        _dragged = false;
         // Right click: the device menu (connect, noise control, hide); the left
         // button held 500 ms does the same (D368), for a mouse without a right
         // button and for touch
@@ -58,11 +62,12 @@ MouseArea {
             hold.begin();
     }
     onPositionChanged: m => {
-        if (!pressed || pressedButtons & Qt.RightButton || hold.fired)
+        if (!pressed || pressedButtons & Qt.RightButton || hold.fired || (_dragged && !pointer.body.dragging))
             return;
         const p = worldPoint(m);
         if (!pointer.body.dragging && Hold.moved(pressPoint, p)) {
             hold.cancel();
+            _dragged = true;
             pointer.body.scene.beginDrag(pointer.body, p);
         }
         if (pointer.body.dragging)
@@ -82,7 +87,7 @@ MouseArea {
             pointer.body.scene.endDrag();
         // Released before the hold fired is a click, up to the very moment the
         // menu would open: one threshold (Hold.HOLD_MS), so no gap does nothing
-        else if (!Hold.done(Date.now() - pressTime))
+        else if (!_dragged && !Hold.done(Date.now() - pressTime))
             pointer.body.scene.focusOn(pointer.body);
     }
     onCanceled: {
