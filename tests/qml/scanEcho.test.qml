@@ -12,8 +12,8 @@ import "mock/State.js" as State
 // the belt (the sphere reaches past the farthest slot); the ping rings once per
 // wave, from the first device it reaches, and only for a wave born before the
 // stop; with Reduce motion no echo exists and nothing rings; with nothing
-// around, a scan is silent. A ping is the scene's scanPingAt moving (it
-// plays the sound in the same step).
+// around, a scan is silent; a desktop widget rings only under the pointer.
+// A ping is the scene's scanPingAt moving (it plays the sound in the same step).
 // Run with tests/qml/run.sh.
 Item {
     id: h
@@ -114,6 +114,14 @@ Item {
         }, () => {}, () => {}, () => {
             tally.check("nothing around: the scan is silent", h.pings.length, 0);
             BluetoothService.discovering = false;
+            // Only the view in use rings: discovery is shared by every view
+            scene.freezeWhenIdle = true;
+            const at = scene.scanPingAt;
+            scene.scanEcho(at + 1);
+            tally.check("desktop widget, pointer away: nothing rings", scene.scanPingAt, at);
+            scene.interacting = true;
+            scene.scanEcho(at + 1);
+            tally.check("desktop widget, pointer on it: it rings", scene.scanPingAt, at + 1);
             tally.finish();
         }]
     property int i: 0

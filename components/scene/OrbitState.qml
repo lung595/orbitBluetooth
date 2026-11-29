@@ -84,7 +84,9 @@ Item {
     // first device it reaches (ScanEcho), never when nothing is around
     property real scanPingAt: -10
     function scanEcho(born) {
-        if (born > scanPingAt) {
+        // Only the view in use rings: discovery is shared, and every desktop
+        // widget nobody points at would ring each wave again
+        if (born > scanPingAt && (!freezeWhenIdle || interacting)) {
             scanPingAt = born;
             sounds.play("ping");
         }
