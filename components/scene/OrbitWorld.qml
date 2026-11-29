@@ -357,7 +357,8 @@ Item {
         color: world.scene.night.primary
         strength: 0.16
         opacity: hostName.opacity
-        visible: hostName.text !== ""
+        // Only on the glass desktop, like the devices' names
+        visible: hostName.text !== "" && world.scene.glass
     }
 
     StyledText {

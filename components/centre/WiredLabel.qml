@@ -19,6 +19,8 @@ Item {
         spanY: name.height + 14
         color: caption.body.night.primary
         strength: 0.26
+        // Only on the glass desktop, like the Bluetooth devices' names
+        visible: caption.body.scene.glass
     }
 
     StyledText {

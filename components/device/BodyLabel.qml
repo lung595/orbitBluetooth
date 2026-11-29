@@ -20,7 +20,8 @@ Item {
         color: caption.body.night.primary
         strength: caption.body.connected || caption.body.hovered ? 0.26 : caption.body.scene.anyConnected ? 0.1 : 0.18
         opacity: label.opacity
-        visible: label.visible && label.opacity > 0
+        // Only on the glass desktop, over a wallpaper that can be bright: the opaque sky needs no puddle
+        visible: label.visible && label.opacity > 0 && caption.body.scene.glass
     }
 
     // Name + connection timer. Orbiting bodies in the upper half (above the

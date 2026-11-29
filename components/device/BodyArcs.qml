@@ -32,6 +32,117 @@ Item {
     readonly property real levelSweep: 360 * Math.max(0.02, body.battery / 100)
     readonly property real arcRadius: (body.diameter + 7) / 2 - 1
 
+    // What the arcs draw: the level, filling from empty when the view opens
+    // and gliding when the level moves, with one-shot animations so the arc is
+    // re-drawn only while it moves
+    property real fill: 1
+    property real glideSweep: levelSweep
+    Behavior on glideSweep {
+        enabled: arcs.body.scene.motion === true && arcs.body.scene.awake === true && levelRing.visible
+        NumberAnimation {
+            duration: 350
+            easing.type: Easing.OutCubic
+        }
+    }
+    readonly property real shownSweep: glideSweep * fill
+
+    // A level that drops into the red beats twice, then stays red
+    readonly property bool critical: body.connected && body.battery >= 0 && stretch.to === "critical"
+    onCriticalChanged: if (critical && !fillIn.running)
+        beat()
+
+    // The view opening: the popout shown again (active), or a new view. Played
+    // on the next turn of the event loop, once awake and Reduce motion read
+    // what the opened view will show.
+    readonly property bool viewActive: body.scene.active === true
+    onViewActiveChanged: viewActive ? opening.restart() : settle()
+    readonly property bool seen: body.scene.awake === true
+    onSeenChanged: if (!seen)
+        settle()
+    Component.onCompleted: if (viewActive)
+        opening.restart()
+
+    function open() {
+        const s = body.scene;
+        if (s.awake && s.motion && levelRing.visible) {
+            // One planet after the other, in the ring's order (OrbitPhysics sorts it by address)
+            const before = s.world.bodyList().filter(b => b.connected === true && b.battery >= 0 && !b.focused && b.address < body.address);
+            fillDelay.duration = 80 * before.length;
+            fill = 0;
+            fillIn.restart();
+        } else {
+            beat();
+        }
+    }
+    function beat() {
+        const s = body.scene;
+        if (s.awake && s.motion && critical && levelRing.visible)
+            beats.restart();
+    }
+    // Nothing moves while nobody sees the scene: the arc shows its level, whole
+    function settle() {
+        fillIn.stop();
+        beats.stop();
+        fill = 1;
+        levelRing.opacity = 1;
+    }
+
+    Timer {
+        id: opening
+        interval: 0
+        onTriggered: arcs.open()
+    }
+    SequentialAnimation {
+        id: fillIn
+        PauseAnimation {
+            id: fillDelay
+        }
+        NumberAnimation {
+            target: arcs
+            property: "fill"
+            from: 0
+            to: 1
+            duration: 600
+            easing.type: Easing.OutCubic
+        }
+        ScriptAction {
+            script: arcs.beat()
+        }
+    }
+    // Two beats of 250 ms, written out rather than looped: a running animation
+    // repaints the whole shell, so it must end on its own
+    SequentialAnimation {
+        id: beats
+        NumberAnimation {
+            target: levelRing
+            property: "opacity"
+            to: 0.2
+            duration: 100
+            easing.type: Easing.OutQuad
+        }
+        NumberAnimation {
+            target: levelRing
+            property: "opacity"
+            to: 1
+            duration: 150
+            easing.type: Easing.InQuad
+        }
+        NumberAnimation {
+            target: levelRing
+            property: "opacity"
+            to: 0.2
+            duration: 100
+            easing.type: Easing.OutQuad
+        }
+        NumberAnimation {
+            target: levelRing
+            property: "opacity"
+            to: 1
+            duration: 150
+            easing.type: Easing.InQuad
+        }
+    }
+
     // Two colours blended by hue, saturation and lightness: a blend of red and
     // green in RGB goes muddy in the middle, this one stays as vivid as its ends
     function blend(a, b, t) {
@@ -130,7 +241,7 @@ Item {
                 radiusX: centerX - 1
                 radiusY: radiusX
                 startAngle: -90
-                sweepAngle: arcs.levelSweep
+                sweepAngle: arcs.shownSweep
             }
         }
     }
@@ -154,7 +265,7 @@ Item {
                 radiusX: centerX - 1
                 radiusY: radiusX
                 startAngle: -90
-                sweepAngle: arcs.levelSweep
+                sweepAngle: arcs.shownSweep
             }
         }
 
@@ -168,7 +279,7 @@ Item {
         active: levelRing.visible && arcs.body.charging && !arcs.body.night.chargingApart
         // No anchors: a sized Loader would stretch the marker to its own size
         sourceComponent: Rectangle {
-            readonly property real angle: (-90 + arcs.levelSweep) * Math.PI / 180
+            readonly property real angle: (-90 + arcs.shownSweep) * Math.PI / 180
             width: 13
             height: width
             radius: width / 2

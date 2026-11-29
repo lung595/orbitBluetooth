@@ -159,13 +159,14 @@ BodyState {
     function celebrate() {
         if (!body.scene.motion)
             return;
-        lockRing.lock();
-        motion.pulseTether();
+        // The tether draws out first: the ring and the pulse come as it lands
+        motion.drawTether();
     }
     function release() {
         if (!body.scene.motion)
             return;
         lockRing.release();
+        motion.retractTether();
     }
     function shake() {
         if (!body.scene.motion)
@@ -183,6 +184,7 @@ BodyState {
         body: body
         visual: visual
         tether: tetherRoot
+        lockRing: lockRing
     }
 
     // --- Tether to the host core (lives in the scene's tether layer) ---------

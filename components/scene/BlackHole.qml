@@ -87,7 +87,8 @@ Item {
         spanY: holeName.height + 12
         color: hole.night.primary
         strength: 0.14
-        visible: holeName.visible
+        // Only on the glass desktop, like the devices' names
+        visible: holeName.visible && hole.scene.glass
     }
 
     StyledText {
