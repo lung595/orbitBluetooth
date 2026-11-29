@@ -53,6 +53,8 @@ On the desktop widget the keyboard is on demand: <kbd>Esc</kbd> works while the 
 
 Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays airy; the others float in the outer field. While a connection is being made, a small comet circles the device and sonar rings leave it. Named devices are ranked before devices that only expose a MAC address.
 
+**Scanning.** While Orbit scans, a soap bubble leaves this computer every 1.3 s and grows until it wraps the farthest devices. Its equator lies on the inner ring: the far half passes behind the devices, the near half in front of them. The inner ring glows faintly. Each device a wave reaches answers like a radar echo, with a soft halo and a thin ring that opens out as it fades; its name and icon keep their colors. When the scan stops, the waves already out finish their trip. With *Sounds* on, each wave pings once, when it finds its first device; with nothing around, the scan stays silent. With *Reduce motion*, one still, pale sphere sits just past the ring while it scans, with no echo and no ping.
+
 **The living sky.** While you look at the orbit, the biggest stars twinkle, the nebulae breathe and drift over a minute or more, and a nearer plane of stars drifts slowly; when you drag a device it leans twice as far as the rest. With *Shooting stars* on, a satellite crosses now and then. A soft halo breathes around this computer, a notch brighter for each connected device (up to four), and the inner ring is brighter on its near half. A paired device out of range breathes slowly, and dust falls into the black hole while it holds hidden devices. When the view opens, the battery arcs fill from empty one after the other; a level in the red beats twice, then stays red. The sky, the halo, the breathing and the dust ride the scene's one clock, so they stop when nobody sees the orbit; the arcs play once when the view opens and the tether once per connection. With *Reduce motion* none of it moves. On the opaque sky the names have no glow behind them; on the desktop widget's glass a soft one lifts them off the wallpaper.
 
 **Example: connecting new headphones.**
@@ -731,7 +733,7 @@ Nothing runs while the page is still: no timer, no animation after the short fad
 | | Visualizer | Points | Points, Rays, Waves or None |
 | | Visualizer motion | Light | Light (30 images/s) or Smooth (60) |
 | Audio details | Audio details | Line: connection, codec, sample rate, bit depth; unfolded: all | Two switches per fact, *on the line* and *more info*, see [What really plays](#what-really-plays) |
-| Sounds | Sounds | Off | Short cues on snap, connect and disconnect |
+| Sounds | Sounds | Off | Short cues on snap, connect and disconnect, and a soft ping when a scan wave finds a device |
 | | Volume | 60 % | Of the short cues |
 | Desktop | Displays | All | Which displays show the desktop widget |
 | | Backdrop | 72 % | Depth of the veil behind the orbit |

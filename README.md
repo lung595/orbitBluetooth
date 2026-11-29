@@ -96,7 +96,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 - **How long a conversation lasts** (Sony): *Short*, *Standard*, *Long* or *Never*, right in the headset's card ([more](docs/GUIDE.md#how-long-a-conversation-lasts)).
 - **Hide what you never use**: drop a device into the black hole, or hide outputs from the group menu with an eye (or <kbd>H</kbd>) or by dragging a row onto the black hole ([more](docs/GUIDE.md#hiding-devices-the-black-hole)).
 - **28 device icons** matched by name, or your own pictures.
-- **A living scene**: twinkling stars, breathing nebulae, a halo around this computer, battery arcs that fill when the view opens, and a mini-orbit of the connected devices in the bar pill. The sky moves only while you look at it and stands still with *Reduce motion*; there is no new setting ([more](docs/GUIDE.md#the-orbit)).
+- **A living scene**: twinkling stars, breathing nebulae, a halo around this computer, a scan that sends out a sphere of waves and lights up each device it reaches, battery arcs that fill when the view opens, and a mini-orbit of the connected devices in the bar pill. The sky moves only while you look at it and stands still with *Reduce motion*; there is no new setting ([more](docs/GUIDE.md#the-orbit)).
 - **Light and dark themes**; the sky always stays night.
 - **Lightweight and private**: no frames drawn at rest, no telemetry, no network access, nothing leaves your machine.
 
