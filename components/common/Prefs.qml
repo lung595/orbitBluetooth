@@ -39,6 +39,10 @@ QtObject {
 
     readonly property bool showUnnamed: _get("showUnnamed", false)
     readonly property bool showLabels: _get("showLabels", true)
+    // What a device's caption reads under its name (BodyLabel)
+    readonly property bool labelBattery: _get("labelBattery", true)
+    readonly property bool labelAnc: _get("labelAnc", true)
+    readonly property bool labelCodec: _get("labelCodec", false)
     readonly property int maxDevices: parseInt(_get("maxDevices", "8"))
     // Offer to connect a new unpaired device found while scanning
     readonly property bool offerNew: _get("offerNew", true)

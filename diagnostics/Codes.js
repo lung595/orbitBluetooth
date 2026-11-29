@@ -51,6 +51,9 @@ var SURFACES = FIELDS.surface;
 var SETTINGS = {
     "showUnnamed": "bool",
     "showLabels": "bool",
+    "labelBattery": "bool",
+    "labelAnc": "bool",
+    "labelCodec": "bool",
     "maxDevices": "int",
     "offerNew": "bool",
     "autoScan": "bool",

@@ -59,7 +59,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 
 On the desktop widget the keyboard is on demand: <kbd>Esc</kbd> works while the pointer is over the widget or while a menu, a card or the hidden list is open, and the keyboard goes back to your window when the pointer leaves.
 
-Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays airy; the others float in the outer field. While a connection is being made, a small comet circles the device and sonar rings leave it. Named devices are ranked before devices that only expose a MAC address. Names never cover one another, this computer's name or the black hole's: when two would meet, one moves to the other side of its device or a little away, and comes back once there is room; no name leaves the view.
+Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays airy; the others float in the outer field. While a connection is being made, a small comet circles the device and sonar rings leave it. Named devices are ranked before devices that only expose a MAC address. Names never cover one another, this computer's name or the black hole's: when two would meet, one moves to the other side of its device or a little away, and comes back once there is room; no name leaves the view. Under a name, a short line says what you pick in **Orbit** settings: the battery in percent and the noise-control mode (both on by default), and the codec (off by default), for example *72% · Silence · LDAC*.
 
 **Scanning.** A scan runs for as long as the view is open (on the desktop widget, while the pointer is on it). A soap bubble leaves this computer every 1.3 s and grows until it wraps the farthest devices. Its equator lies on the inner ring: the far half passes behind the devices, the near half in front of them. The inner ring glows faintly. Each device a wave reaches answers like a radar echo, with a soft halo and a thin ring that opens out as it fades; its name and icon keep their colors. When the scan stops, the waves already out finish their trip (not when Bluetooth goes off: they go with it). With *Sounds* on, each wave pings once, when it finds its first device; with nothing around, the scan stays silent. Meanwhile the **Scan** chip at the top turns a small arc, once per wave leaving the center, and counts the devices around that are neither paired nor connected (*Scanning · 3*); under the pointer the arc becomes a stop square, and a click stops the scan. With *Reduce motion*, one still, pale sphere sits just past the ring while it scans, with no echo and no ping, and the chip's arc stands still. A device that shows up during the scan, neither paired nor connected, flies in from beyond the edge like a comet and wears a small dot at its top right for 10 s (until it is paired or connected); with *Reduce motion* it appears in place, dot included.
 
@@ -773,6 +773,9 @@ Nothing runs while the page is still: no timer, no animation after the short fad
 | --- | --- | --- | --- |
 | Orbit | Devices in orbit | 8 | Connected devices always show; the rest are ranked by pairing and name |
 | | Always show names | On | Otherwise names appear on hover |
+| | Battery under the name | On | The level in percent |
+| | Noise control under the name | On | *Silence*, *Ambient* or *Adaptive*, for a headset Orbit can talk to (nothing when it is off) |
+| | Codec under the name | Off | *SBC*, *AAC*, *LDAC*... of a connected audio device, read from what PipeWire already tells Orbit |
 | | Show unnamed devices | Off | Devices that only expose a MAC address |
 | | Quick disconnect button | Off | An × on connected devices, on hover |
 | | Center device | Automatic | Icon of this machine (laptop or desktop is detected) |

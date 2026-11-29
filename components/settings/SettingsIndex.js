@@ -52,6 +52,9 @@ var ENTRIES = [
     // --- orbit -----------------------------------------------------------------
     _entry("maxDevices", "orbit", "Devices in orbit", "Connected devices always show", ["count", "number", "how many", "limit", "max"]),
     _entry("showLabels", "orbit", "Always show names", "Otherwise on hover", ["labels", "text", "title", "hover"]),
+    _entry("labelBattery", "orbit", "Battery under the name", "The level in percent", ["battery", "percent", "charge", "level", "label", "info"]),
+    _entry("labelAnc", "orbit", "Noise control under the name", "Silence, Ambient or Adaptive, when the headset says", ["noise", "ambient", "transparency", "label", "info"]),
+    _entry("labelCodec", "orbit", "Codec under the name", "SBC, AAC, LDAC... while it plays", ["codec", "ldac", "aac", "sbc", "quality", "label", "info"]),
     _entry("showUnnamed", "orbit", "Show unnamed devices", "Devices with only an address", ["hidden", "unknown", "mac", "anonymous", "nameless"]),
     _entry("quickDisconnect", "orbit", "Quick disconnect button", "An × on connected devices, on hover", ["close", "cross", "remove", "unplug"]),
     _entry("hostGlyph", "orbit", "Center device", "The icon in the middle of the orbit", ["computer", "laptop", "desktop", "pc", "icon", "host", "middle"]),

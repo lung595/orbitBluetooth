@@ -9,7 +9,7 @@ import "mock/State.js" as State
 // Test of the devices' names in the real scene (BodyLabel, the label spread of
 // OrbitPhysics): in a small view crowded with devices no name covers another
 // or the host's, the spread's side and shift are what the name shows, and the
-// line under the name says what the settings ask. Run with tests/qml/run.sh.
+// line under the name says what the settings ask by default. Run with tests/qml/run.sh.
 Item {
     id: h
     width: 360
@@ -66,6 +66,11 @@ Item {
             tally.check("no name covers the host's", rects.filter(r => h.overlaps(r, h.rectOf(scene.world.hostLabel))).length, 0);
             tally.check("no name leaves the view", rects.every(r => r.x >= 0 && r.y >= 0 && r.x + r.width <= h.width + 0.5 && r.y + r.height <= h.height + 0.5), true);
             print("     (" + shown.length + " names, " + shown.filter(b => b.labelFlip || b.labelDx || b.labelDy).length + " moved)");
+
+            // Under the headset's name, by default: its battery and its noise mode, no codec
+            const headset = h.bodies().find(x => x.address === "02:00:00:00:10:06");
+            const info = headset.caption.children.find(c => c.visible && String(c.text).indexOf("%") > 0);
+            tally.check("the line under the name says the battery and the noise mode, not the codec", info?.text, headset.battery + "% · Silence");
 
             // The spread's shift and side are what the name shows
             const b = shown[0];

@@ -3,9 +3,12 @@ import qs.Common
 import qs.Widgets
 import "DeviceCatalog.js" as Catalog
 import "../card/Charge.js" as Charge
+import "../noise/Anc.js" as Anc
+import "../volume/Codecs.js" as Codecs
 
-// The caption next to a device: its name and the time left on its battery
-// (or since it connected), over a soft glow that lifts it off the background.
+// The caption next to a device: its name, what the settings ask under it
+// (battery, noise control, codec) and the time left on its battery (or since
+// it connected), over a soft glow that lifts it off the background.
 Item {
     id: caption
     required property var body
@@ -56,6 +59,23 @@ Item {
             color: Qt.rgba(1, 1, 1, caption.body.connected || caption.body.hovered ? 0.95 : caption.body.scene.anyConnected ? 0.68 : 0.85)
             font.pixelSize: Math.max(9, Math.round(caption.body.diameter * 0.2))
             font.weight: caption.body.connected ? Font.Medium : Font.Normal
+        }
+
+        // What the settings ask under the name. The codec is the one the audio
+        // route's sink plays (it already tracks that node: nothing more is watched)
+        StyledText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            readonly property var prefs: caption.body.scene.prefs
+            readonly property string mode: caption.body.ancMode
+            readonly property string codec: prefs.labelCodec && caption.body.connected ? Codecs.name(caption.body.scene.audioRoute?.known(caption.body.address)?.sink?.properties?.["api.bluez5.codec"] ?? "") : ""
+            // An "off" noise mode says nothing, as the noise ring does
+            text: [prefs.labelBattery && caption.body.battery >= 0 ? caption.body.battery + "%" : "", prefs.labelAnc && mode !== "" && mode !== "off" ? (Anc.SHORT[mode] ?? mode) : "", codec].filter(t => t !== "").join(" · ")
+            visible: text !== ""
+            color: Theme.withAlpha(caption.body.night.primary, 0.8)
+            font.pixelSize: Math.max(8, Math.round(caption.body.diameter * 0.17))
+            font.features: {
+                "tnum": 1
+            }
         }
 
         // Time left under the name: a bolt and the time to full while

@@ -28,6 +28,30 @@ CategoryPage {
     }
 
     ToggleSetting {
+        settingKey: "labelBattery"
+        visible: page.shown("labelBattery")
+        label: page.label("labelBattery")
+        description: page.help("labelBattery")
+        defaultValue: true
+    }
+
+    ToggleSetting {
+        settingKey: "labelAnc"
+        visible: page.shown("labelAnc")
+        label: page.label("labelAnc")
+        description: page.help("labelAnc")
+        defaultValue: true
+    }
+
+    ToggleSetting {
+        settingKey: "labelCodec"
+        visible: page.shown("labelCodec")
+        label: page.label("labelCodec")
+        description: page.help("labelCodec")
+        defaultValue: false
+    }
+
+    ToggleSetting {
         settingKey: "showUnnamed"
         visible: page.shown("showUnnamed")
         label: page.label("showUnnamed")
