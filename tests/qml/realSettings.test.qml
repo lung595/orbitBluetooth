@@ -76,14 +76,16 @@ Item {
         {
             "then": 50,
             "run": () => {
-                tally.check("the Scanning page shows the battery pill of the scan time", h.pill("scanSeconds").visible, true);
+                // A scan lasts as long as the view is open (3.0): the pill moved to the switch
+                tally.check("the Scanning page shows the battery pill of automatic scans", h.pill("autoScan").visible, true);
+                tally.check("and no scan duration row any more", h.find(settings, i => i.settingKey === "scanSeconds"), null);
                 h.field.view.query = "wired delay";
             }
         },
         {
             "then": 50,
             "run": () => {
-                tally.check("a search for another setting hides the pill", h.pill("scanSeconds").visible, false);
+                tally.check("a search for another setting hides the pill", h.pill("autoScan").visible, false);
                 h.field.view.query = "";
             }
         }

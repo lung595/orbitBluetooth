@@ -10,7 +10,7 @@ import "../../diagnostics/Log.js" as Log
 //    and only runs while the scene is active and not settled;
 //  - bodies are plain items whose px/py are written in a single JS pass;
 //  - static art (stars, nebulae, orbit rings) is painted once;
-//  - discovery only runs while the scene is open and stops on its own.
+//  - discovery only runs while the scene is open.
 //
 // This file wires the parts, each in its own file, and gives them the
 // entry points they call on each other: the device list (OrbitDevices),
@@ -127,6 +127,7 @@ OrbitState {
         scene: orbitRoot
         onListed: list => offer.update(list)
     }
+    readonly property alias foundCount: devices.found
     function refresh() {
         devices.refresh();
     }

@@ -96,6 +96,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 - **How long a conversation lasts** (Sony): *Short*, *Standard*, *Long* or *Never*, right in the headset's card ([more](docs/GUIDE.md#how-long-a-conversation-lasts)).
 - **Switch Bluetooth from the sky**: hold this computer's core for a second, or turn the connected ring like a radio knob from ON to OFF. Going off, the devices spiral into the core and the paired ones wait as dashed grey ghosts; coming back, they burst out to their places ([more](docs/GUIDE.md#bluetooth-is-off)).
 - **Hide what you never use**: drop a device into the black hole, or hide outputs from the group menu with an eye (or <kbd>H</kbd>) or by dragging a row onto the black hole ([more](docs/GUIDE.md#hiding-devices-the-black-hole)).
+- **Scan while you look**: a view scans for as long as it is open; the **Scan** chip counts the new devices found and stops the scan on a click ([more](docs/GUIDE.md#the-orbit)).
 - **28 device icons** matched by name, or your own pictures.
 - **A living scene**: twinkling stars, breathing nebulae, a halo around this computer, a scan that sends out a sphere of waves and lights up each device it reaches, battery arcs that fill when the view opens, and a mini-orbit of the connected devices in the bar pill. The sky moves only while you look at it and stands still with *Reduce motion*; there is no new setting ([more](docs/GUIDE.md#the-orbit)).
 - **Light and dark themes**; the sky always stays night.
@@ -127,7 +128,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 | Forget a device (unpair) | Right-click → **Forget**, click again to confirm; or the 🗑 button of its detail card |
 | Drag a device into the black hole | Hide it (it stays connected) |
 | Click the black hole | List hidden devices, **Show** brings one back |
-| Click the center, or the **Scan** chip | Start discovery |
+| Click the center, or the **Scan** chip | Start discovery; click the chip again to stop |
 | <kbd>Esc</kbd> | Step back: menu, hidden list, detail card |
 
 In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow expands the orbit. In the **bar**, left click opens the orbit, right click turns Bluetooth on or off.
@@ -149,9 +150,8 @@ In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow
 | | Wired delay (nudges the wait that lines wired outputs up with Bluetooth ones, −100 to +100 ms) | 0 ms |
 | | Learn my groups (remember which outputs you listen to together, as short hashes, to suggest your usual group, [more](docs/GUIDE.md#learn-my-groups)) | On |
 | | Forget what Orbit learned (erases it, [more](docs/GUIDE.md#forget-what-orbit-learned)) | |
-| Scanning | Scan automatically | On |
+| Scanning | Scan automatically (for as long as a view is open) ⚡ | On |
 | | Offer new devices (a *Connect* card in the view) | On |
-| | Scan duration: 20 s, 45 s, 90 s or *While open* ⚡ | 45 s |
 | Headphones | Noise control | On |
 | | Turn off conversation awareness on disconnect | On |
 | | Pause when you take the headset off (Sony with a wearing sensor; keeps a control connection open, [more](docs/GUIDE.md#pause-when-you-take-the-headset-off)) | On |

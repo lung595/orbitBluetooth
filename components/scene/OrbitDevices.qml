@@ -16,6 +16,8 @@ Item {
     // The paired devices BlueZ knows, on or off: their ghosts stand in for
     // them while Bluetooth is off (OffGhosts)
     property var known: []
+    // Picked devices that are neither connected nor paired (Orbit.found)
+    property int found: 0
     // Orbit.signature of the devices picked at the last refresh
     property string _listedAs: "\u0000"
 
@@ -67,6 +69,7 @@ Item {
                 "leaving": false
             });
         deviceMap = next.devices;
+        found = s.btOn ? Orbit.found(list) : 0;
         listed(list);
         s.wake();
     }

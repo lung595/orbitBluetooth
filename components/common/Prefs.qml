@@ -42,14 +42,14 @@ QtObject {
     readonly property bool offerNew: _get("offerNew", true)
     // Settings of features removed after 1.15: the pairing sheet under the
     // bar (and the addresses refused with "Don't offer again"), Orbit OSD,
-    // the old way the volume keys were taken, and the launcher's words. The daemon clears them
-    // once (null reads as unset)
-    readonly property var retiredKeys: ["offerPopup", "offerScan", "offerEvery", "offerMinBattery", "ignoredDevices", "popupMode", "popupSize", "popupScreens", "keysOffered", "keysGivenBack", "launcherWords"]
+    // the old way the volume keys were taken, the launcher's words, and the
+    // scan duration (a scan now lasts as long as the view is open, 3.0). The
+    // daemon clears them once (null reads as unset)
+    readonly property var retiredKeys: ["offerPopup", "offerScan", "offerEvery", "offerMinBattery", "ignoredDevices", "popupMode", "popupSize", "popupScreens", "keysOffered", "keysGivenBack", "launcherWords", "scanSeconds"]
     readonly property bool retiredSettings: retiredKeys.some(k => _data[k] !== undefined && _data[k] !== null)
     readonly property bool autoScan: _get("autoScan", true)
     // Hover × on connected devices; off by default (drag away or right-click instead)
     readonly property bool quickDisconnect: _get("quickDisconnect", false)
-    readonly property int scanSeconds: parseInt(_get("scanSeconds", "45"))
     readonly property bool sounds: _get("sounds", false)
     readonly property real soundVolume: _get("soundVolume", 60) / 100
     readonly property bool shootingStars: _get("shootingStars", true)

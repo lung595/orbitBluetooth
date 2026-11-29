@@ -60,9 +60,8 @@ var ENTRIES = [
     _entry("togetherHabits", "orbit", "Forget what Orbit learned", "Erases the groups Orbit remembers", ["habits", "clear", "delete", "erase", "reset", "history", "privacy"]),
 
     // --- scanning --------------------------------------------------------------
-    _entry("autoScan", "scanning", "Scan automatically", "When a view opens; otherwise click the center", ["search", "discover", "find", "start"]),
+    _entry("autoScan", "scanning", "Scan automatically", "For as long as a view is open; otherwise click the center", ["search", "discover", "find", "start", "duration", "battery"]),
     _entry("offerNew", "scanning", "Offer new devices", "A card with Connect inside the view when an unpaired device shows up", ["pair", "unpaired", "discover", "card", "connect"]),
-    _entry("scanSeconds", "scanning", "Scan duration", "How long a scan runs after it starts", ["time", "length", "seconds", "battery", "search"]),
 
     // --- headphones ------------------------------------------------------------
     _entry("ancEnabled", "headphones", "Noise control", "Supported headphones, 13 brands (needs python3)", ["anc", "ambient", "transparency", "cancelling", "cancellation", "sony", "bose", "airpods"]),

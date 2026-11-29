@@ -71,6 +71,9 @@ eq("a window without layout yet does not count", Cover.covered(spaces, [{ worksp
     eq("not idle: a body to add", Orbit.idle(Orbit.plan([], { a: a }, {}), {}, [a], ""), false);
     eq("not idle: the first refresh", Orbit.idle(same, { a: a }, [a], "\u0000"), false);
     eq("an unknown leaving entry is not resolved", Object.keys(Orbit.plan([{ address: "z", leaving: true }], {}, {}).devices), []);
+    // The scan chip counts strangers only: a paired or connected device was found long ago
+    eq("found: only devices neither connected nor paired", Orbit.found([{ connected: true }, { paired: true }, { bonded: true }, {}, { connected: false, paired: false }]), 2);
+    eq("found: nothing picked, nothing found", Orbit.found([]), 0);
 }
 
 // Orbit physics: a 200x100 scene, ring at 0.5, black hole far away

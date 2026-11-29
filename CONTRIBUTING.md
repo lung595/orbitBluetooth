@@ -110,13 +110,13 @@ orbitBluetooth/
 │   │   ├── OrbitScene.qml       # the scene: composition and wiring of the files below
 │   │   ├── OrbitState.qml       # its base type: inputs, geometry, clocks, black hole, preferences
 │   │   ├── Orbit.js, OrbitDevices.qml  # which devices the orbit shows (Orbit.js pure, tested), one model entry per body
-│   │   ├── OrbitConnections.qml, OrbitDiscovery.qml, OrbitOffer.qml  # connection flow, scan only while viewed, offer to connect
+│   │   ├── OrbitConnections.qml, OrbitDiscovery.qml, OrbitOffer.qml  # connection flow, scan for as long as a view is open, offer to connect
 │   │   ├── OrbitDrag.qml, OrbitHidden.qml, OrbitFocus.qml  # the drag gestures, hiding in the black hole, focus + rename + Escape
 │   │   ├── OrbitAnc.qml, OrbitDaemonData.qml, FocusLayout.qml  # noise control, what the daemon publishes + its clock, the detail card's measures
 │   │   ├── OrbitBackdrop.qml, OrbitWorld.qml, OrbitCore.qml, OrbitHint.qml  # sky, orbits and bodies, host core, drag hint
 │   │   ├── OrbitPhysics.qml, Physics.js  # one motion step for every body (Physics.js pure, tested)
 │   │   ├── Cover.js             # is the desktop hidden behind windows? (pure, tested)
-│   │   ├── OrbitChrome.qml, ScanChip.qml, AdapterNotice.qml, OrbitNote.qml  # what floats above the world: scan chip, Bluetooth off, notes
+│   │   ├── OrbitChrome.qml, ScanChip.qml, AdapterNotice.qml, OrbitNote.qml  # what floats above the world: scan chip (count, arc, stop), Bluetooth off, notes
 │   │   ├── OrbitOnOff.qml, OnOff.js, OffGhosts.qml  # Bluetooth's power: turn(), the implosion and the big bang on the effects clock (OnOff.js pure, tested), the paired devices' ghosts while off
 │   │   ├── CoreHold.qml, Hold.js, RingKnob.qml, Knob.js  # switching Bluetooth: the core's one-second hold, the ring turned like a radio knob (Hold.js and Knob.js pure, tested)
 │   │   ├── OrbitMenu.qml, MenuEntries.js  # the right-click menu: the QML gathers the facts and draws, MenuEntries.js (pure, tested) decides the entries, their order and hairlines; `addDevices()` opens the group chooser on its own

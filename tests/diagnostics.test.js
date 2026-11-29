@@ -344,7 +344,7 @@ for (const code of Object.keys(Codes.CODES)) {
 }
 eq("every code with every hostile value gives a plain line", dirty, []);
 
-eq("a numeric setting is reported, not shown as ?", Allow.pick(Codes.SETTINGS, { "scanSeconds": 45 }), ["scanSeconds=45"]);
+eq("a numeric setting is reported, not shown as ?", Allow.pick(Codes.SETTINGS, { "maxDevices": 8 }), ["maxDevices=8"]);
 
 // --- Codes.js against the settings pages: B cannot drift from what the user can pick ---
 // Every settingKey of the pages is either listed in Codes.SETTINGS with exactly the

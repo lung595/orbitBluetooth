@@ -46,7 +46,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 | In a device's menu: <kbd>↑</kbd> / <kbd>↓</kbd>, then <kbd>Enter</kbd> or <kbd>Space</kbd> | Move the highlight along the entries, then choose the highlighted one |
 | Drag a device into the black hole | It is swallowed and hidden (it stays connected) |
 | Click the black hole | List of hidden devices, with **Show** to bring one back |
-| Click the center, or the **Scan** chip | Start discovery |
+| Click the center, or the **Scan** chip | Start discovery; click the chip again to stop it |
 | Hold the center for a second, then let go | Turn Bluetooth off, or on while it is off. From 0.3 s an arc fills around the center, red when it would turn Bluetooth off; at one second it ticks and stays full. Let go earlier, or slide off the center, and nothing happens |
 | Grab the inner ring and turn it from **ON** (top) to **OFF** (bottom), then let go | Turn Bluetooth off; while it is off, turn it back to **ON** to turn it on. It turns like a radio knob: grab it anywhere, each notch ticks, and only letting go at the far end switches; anywhere else it springs back. The notches and the labels show while the pointer is on the ring. The mouse wheel never turns it; a two-finger twist on a touchpad does (not yet tried on real hardware) |
 | <kbd>Esc</kbd>, click outside, or <kbd>←</kbd> | Step back: menu, hidden list, then detail card |
@@ -55,7 +55,7 @@ On the desktop widget the keyboard is on demand: <kbd>Esc</kbd> works while the 
 
 Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays airy; the others float in the outer field. While a connection is being made, a small comet circles the device and sonar rings leave it. Named devices are ranked before devices that only expose a MAC address.
 
-**Scanning.** While Orbit scans, a soap bubble leaves this computer every 1.3 s and grows until it wraps the farthest devices. Its equator lies on the inner ring: the far half passes behind the devices, the near half in front of them. The inner ring glows faintly. Each device a wave reaches answers like a radar echo, with a soft halo and a thin ring that opens out as it fades; its name and icon keep their colors. When the scan stops, the waves already out finish their trip. With *Sounds* on, each wave pings once, when it finds its first device; with nothing around, the scan stays silent. With *Reduce motion*, one still, pale sphere sits just past the ring while it scans, with no echo and no ping.
+**Scanning.** A scan runs for as long as the view is open (on the desktop widget, while the pointer is on it). A soap bubble leaves this computer every 1.3 s and grows until it wraps the farthest devices. Its equator lies on the inner ring: the far half passes behind the devices, the near half in front of them. The inner ring glows faintly. Each device a wave reaches answers like a radar echo, with a soft halo and a thin ring that opens out as it fades; its name and icon keep their colors. When the scan stops, the waves already out finish their trip. With *Sounds* on, each wave pings once, when it finds its first device; with nothing around, the scan stays silent. Meanwhile the **Scan** chip at the top turns a small arc, once per wave leaving the center, and counts the devices around that are neither paired nor connected (*Scanning · 3*); under the pointer the arc becomes a stop square, and a click stops the scan. With *Reduce motion*, one still, pale sphere sits just past the ring while it scans, with no echo and no ping, and the chip's arc stands still.
 
 **The living sky.** While you look at the orbit, the biggest stars twinkle, the nebulae breathe and drift over a minute or more, and a nearer plane of stars drifts slowly; when you drag a device it leans twice as far as the rest. With *Shooting stars* on, a satellite crosses now and then. A soft halo breathes around this computer, a notch brighter for each connected device (up to four), and the inner ring is brighter on its near half. A paired device out of range breathes slowly, and dust falls into the black hole while it holds hidden devices. When the view opens, the battery arcs fill from empty one after the other; a level in the red beats twice, then stays red. The sky, the halo, the breathing and the dust ride the scene's one clock, so they stop when nobody sees the orbit; the arcs play once when the view opens and the tether once per connection. With *Reduce motion* none of it moves. On the opaque sky the names have no glow behind them; on the desktop widget's glass a soft one lifts them off the wallpaper.
 
@@ -724,9 +724,8 @@ Nothing runs while the page is still: no timer, no animation after the short fad
 | | The listening source takes the center | On | While Listen together plays, the source sits in the middle and the other outputs orbit it, see [The source at the center](#the-source-at-the-center) |
 | | Learn my groups | On | Remember which outputs you listen to together, as short hashes, to suggest your usual group, see [Learn my groups](#learn-my-groups) |
 | | Forget what Orbit learned | | Erases the learned groups at once (shown with how many are remembered), see [Forget what Orbit learned](#forget-what-orbit-learned) |
-| Scanning | Scan automatically | On | Start discovery when a view opens; otherwise click the center |
+| Scanning | Scan automatically | On | Scan for as long as a view is open (the **Scan** chip stops it); otherwise click the center ⚡ |
 | | Offer new devices | On | A card with *Connect* inside the Orbit view, see [New devices](#new-devices) |
-| | Scan duration | 45 s | 20 s, 45 s, 90 s or *While open* ⚡ |
 | Headphones | Noise control | On | Supported headphones (needs Python 3) |
 | | Turn off conversation awareness on disconnect | On | Turns *Conversation* off before Orbit disconnects a headset, and after it reconnects |
 | | Pause when you take the headset off | On | Sony headsets with a wearing sensor, see [Pause when you take the headset off](#pause-when-you-take-the-headset-off); keeps one control connection open |
@@ -754,7 +753,7 @@ Two buttons in **Reset & help** reset custom device icons and bring back every h
 
 ### Battery pills
 
-A setting that costs battery has a small pill under it with its level, *High battery use*, *Some battery use* or *Light on battery*, and one line saying why (the scan duration, the headset *Always connected* engine, the visualizer motion, ambient motion). A setting with no real cost has none. The pill is still: nothing runs for it.
+A setting that costs battery has a small pill under it with its level, *High battery use*, *Some battery use* or *Light on battery*, and one line saying why (automatic scans, the headset *Always connected* engine, the visualizer motion, ambient motion). A setting with no real cost has none. The pill is still: nothing runs for it.
 
 ![The Scanning category with its battery pills](../screenshots/settings-battery.png)
 

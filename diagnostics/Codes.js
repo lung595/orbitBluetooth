@@ -55,7 +55,6 @@ var SETTINGS = {
     "offerNew": "bool",
     "autoScan": "bool",
     "quickDisconnect": "bool",
-    "scanSeconds": "int",
     "sounds": "bool",
     "shootingStars": "bool",
     "starDensity": ["low", "normal", "high"],

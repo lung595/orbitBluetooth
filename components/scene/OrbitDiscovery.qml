@@ -1,7 +1,7 @@
 import QtQuick
 
-// Bluetooth discovery for one Orbit view: it only runs while the view is
-// open and stops on its own after the scan time (prefs.scanSeconds).
+// Bluetooth discovery for one Orbit view: it runs for as long as the view is
+// open and stops when it closes (or on a click on the Scan chip).
 Item {
     id: discovery
     required property var scene
@@ -17,12 +17,9 @@ Item {
             _ownsDiscovery = true;
             adapter.discovering = true;
         }
-        if (discovery.scene.prefs.scanSeconds > 0)
-            scanStopTimer.restart();
     }
 
     function stop() {
-        scanStopTimer.stop();
         if (adapter && _ownsDiscovery && adapter.discovering)
             adapter.discovering = false;
         _ownsDiscovery = false;
@@ -36,11 +33,5 @@ Item {
             start();
         else if (!s.active || !s.btOn || !s.autoScan)
             stop();
-    }
-
-    Timer {
-        id: scanStopTimer
-        interval: Math.max(5, discovery.scene.prefs.scanSeconds) * 1000
-        onTriggered: discovery.stop()
     }
 }
