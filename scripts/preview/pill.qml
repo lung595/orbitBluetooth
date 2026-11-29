@@ -50,7 +50,7 @@ Item {
 
         Rectangle {
             id: bar
-            width: 96
+            width: Math.max(96, pill.width + 32)
             height: 40
             color: Theme.surfaceContainer
 
@@ -65,6 +65,7 @@ Item {
                 id: pill
                 anchors.centerIn: parent
                 devices: pane.connected
+                power: PluginService.globalVars.orbitBluetooth?.power ?? ({})
                 bluetoothOn: BluetoothService.enabled
                 iconColor: pane.iconColor
                 iconSize: 20
