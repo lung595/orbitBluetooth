@@ -113,7 +113,7 @@ eq("every help is one short line", Index.ENTRIES.filter(e => e.help.length > 100
 // Label and help are worded once, in the index: a page that spells its own would drift from what a search matches
 eq("pages take label and help from the index", settingsQml.filter(n => pageOf(n) && /^\s*(label|description): "/m.test(read("components/settings/" + n).replace(/\{[^{}]*\bvalue:[^{}]*\}/g, ""))), []);
 // The rows that are not settings widgets word themselves from the index too
-for (const [file, keys] of [["HabitsRow.qml", ["learnHabits", "togetherHabits"]], ["FineDelayRow.qml", ["togetherFineDelay"]]]) {
+for (const [file, keys] of [["HabitsRow.qml", ["learnHabits", "togetherHabits"]], ["FineDelayRow.qml", ["togetherFineDelay"]], ["BatteryWeek.qml", ["batteryHistory"]]]) {
     const src = read("components/settings/" + file);
     eq(file + " reads its words from the index", Index.ENTRIES.filter(e => keys.includes(e.id) && (src.includes('"' + e.label + '"') || src.includes('"' + e.help + '"'))).map(e => e.id), []);
 }
@@ -122,8 +122,8 @@ eq("byId finds an entry by its key", View.byId(Index.ENTRIES).soundVolume.label,
 // --- Categories and the view of a search ---------------------------------------
 const cats = Index.CATEGORIES.map(c => c.id);
 // Nine since the Pop-up category left with Orbit's OSD (0c73f6a); its visualizer settings live in Volume now.
-// Ten with Getting started, first on the rail
-eq("ten categories, each with an icon, a name and a help line", [cats.length, Index.CATEGORIES.every(c => c.icon && c.name && c.help)], [10, true]);
+// Ten with Getting started, first on the rail; eleven with Battery (history and notifications)
+eq("eleven categories, each with an icon, a name and a help line", [cats.length, Index.CATEGORIES.every(c => c.icon && c.name && c.help)], [11, true]);
 eq("Getting started comes first", cats[0], "start");
 eq("every entry sits in a known category", Index.ENTRIES.filter(e => !cats.includes(e.category)).map(e => e.id), []);
 eq("every category has entries", cats.filter(c => !Index.ENTRIES.some(e => e.category === c)), []);

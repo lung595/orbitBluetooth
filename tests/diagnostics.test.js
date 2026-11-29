@@ -351,7 +351,8 @@ eq("a numeric setting is reported, not shown as ?", Allow.pick(Codes.SETTINGS, {
 // words (or number kind) of its choices, or left out on purpose.
 // Three behaviour flags live in Prefs.qml without a settings control of their own
 const KEPT_PREFS = ["keysOrbit", "keysReturned", "learnHabits"];
-const OMITTED = ["imageFolder", "factCard_", "factMore_"];
+// batteryHistory is a chart, not a choice: it has no value to report
+const OMITTED = ["imageFolder", "factCard_", "factMore_", "batteryHistory"];
 const keysFound = {};
 for (const n of list("components/settings", ".qml")) {
     const qml = read("components/settings/" + n);

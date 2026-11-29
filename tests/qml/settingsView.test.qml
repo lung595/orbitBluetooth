@@ -103,7 +103,7 @@ Item {
             "run": () => {
                 SettingsData.reduceMotion = false;
                 // Nine since the Pop-up category left with Orbit's OSD (0c73f6a), ten with Getting started
-                tally.check("ten categories on the rail", rail.view.categories.length, 10);
+                tally.check("eleven categories on the rail", rail.view.categories.length, 11);
                 tally.check("no Orbit widget placed: Getting started is open", [view.current, h.entryOf("start").on], ["start", true]);
                 tally.check("no page of another category shows", [sounds.visible, look.visible], [false, false]);
                 tally.check("narrow? no: the rail is 172 px", rail.width, 172);

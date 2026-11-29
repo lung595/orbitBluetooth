@@ -36,6 +36,7 @@ var CATEGORIES = [
     { "id": "orbit", "icon": "bluetooth", "name": "Orbit", "help": "What the orbit shows" },
     { "id": "scanning", "icon": "bluetooth_searching", "name": "Scanning", "help": "When Orbit looks for devices" },
     { "id": "headphones", "icon": "headphones", "name": "Headphones", "help": "Noise control and the wearing sensor" },
+    { "id": "battery", "icon": "battery_full", "name": "Battery", "help": "Battery life and notifications" },
     { "id": "volume", "icon": "volume_up", "name": "Volume", "help": "Levels, steps and keys" },
     { "id": "audio", "icon": "info", "name": "Audio details", "help": "What the output is, read from PipeWire" },
     { "id": "sounds", "icon": "graphic_eq", "name": "Sounds", "help": "Snap, connect, disconnect and scan" },
@@ -68,6 +69,11 @@ var ENTRIES = [
     _entry("ancEngine", "headphones", "Engine", "\"Always connected\" shows headset button presses live", ["anc", "connection", "button", "battery", "demand"]),
     _entry("ancChatOff", "headphones", "Turn off conversation awareness on disconnect", "A disconnected headset would stay in conversation mode with no way to leave it", ["speak to chat", "talk", "voice", "anc", "sony", "chat"]),
     _entry("wearPause", "headphones", "Pause when you take the headset off", "Pauses what plays when you take the headset off, resumes when you put it back on", ["wear", "sensor", "music", "media", "player", "resume", "ears", "earbuds"]),
+
+    // --- battery ---------------------------------------------------------------
+    _entry("lowBattery", "battery", "Low battery warning", "A notification when a device drops to this level, once per discharge", ["notification", "notify", "alert", "warning", "low", "percent", "threshold", "popup"]),
+    _entry("notifyConnections", "battery", "Connection popups", "A silent notification when a device connects or disconnects", ["notification", "notify", "popup", "toast", "connected", "disconnected", "alert", "message"]),
+    _entry("batteryHistory", "battery", "Battery history", "The last 7 days of each device's discharges, kept on this computer only", ["history", "chart", "graph", "battery life", "week", "hours", "estimate", "discharge", "drain"]),
 
     // --- volume ----------------------------------------------------------------
     _entry("separatePc", "volume", "Separate PC volume", "For devices with a volume of their own: the device's level and what this PC sends to it, set apart", ["two", "double", "pipewire", "level", "device volume"]),

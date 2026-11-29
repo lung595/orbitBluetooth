@@ -112,6 +112,9 @@ PluginSettings {
                         HeadphonesPage {
                             view: view
                         }
+                        BatteryPage {
+                            view: view
+                        }
                         VolumePage {
                             view: view
                         }
