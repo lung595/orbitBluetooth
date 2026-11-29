@@ -13,6 +13,9 @@ Item {
     // address -> device for every body, leaving ones included
     property var deviceMap: ({})
     property bool anyConnected: false
+    // The paired devices BlueZ knows, on or off: their ghosts stand in for
+    // them while Bluetooth is off (OffGhosts)
+    property var known: []
     // Orbit.signature of the devices picked at the last refresh
     property string _listedAs: "\u0000"
 
@@ -55,6 +58,7 @@ Item {
         if (Orbit.idle(next, deviceMap, list, _listedAs))
             return;
         _listedAs = Orbit.signature(list);
+        known = list.filter(d => d.paired || d.bonded);
         for (const [i, leaving] of next.marks)
             bodyModel.setProperty(i, "leaving", leaving);
         for (const address of next.added)

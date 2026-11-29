@@ -477,12 +477,41 @@ Item {
         }
     }
 
+    // The known devices' ghosts while Bluetooth is off, under everything else
+    Loader {
+        anchors.fill: parent
+        active: world.scene.onOff.ghosts > 0
+        opacity: world.dim
+        sourceComponent: OffGhosts {
+            scene: world.scene
+        }
+    }
+
     // Host core
     OrbitCore {
         id: core
         scene: world.scene
         world: world
         z: world.centre.hostZ
+    }
+
+    // The big bang's light, out of the core over it (and a glint as the
+    // implosion ends); only while it shows. One fixed gradient, only scaled
+    // and faded, so it is a node update per frame and no new geometry
+    Loader {
+        active: world.scene.onOff.flash > 0
+        z: world.centre.hostZ + 1
+        sourceComponent: LabelGlow {
+            readonly property real span: world.scene.coreSize * 1.6
+            x: world.centre.host.x - span / 2
+            y: world.centre.host.y - span / 2
+            spanX: span
+            spanY: span
+            color: world.scene.night.primary
+            strength: 0.85
+            scale: world.scene.onOff.flashScale
+            opacity: world.scene.onOff.flash
+        }
     }
 
     LabelGlow {

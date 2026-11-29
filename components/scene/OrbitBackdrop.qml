@@ -42,6 +42,8 @@ Item {
         width: backdrop.scene.width + 24
         height: backdrop.scene.height + 24
         clock: backdrop.scene.clock
+        // The sky dims to 55 % while Bluetooth is off (OnOff.js)
+        opacity: backdrop.scene.onOff.stars
         // Nothing twinkles or flies behind the blurred copy: it is a still texture
         animate: backdrop.scene.motion && backdrop.scene.active && !skyDepth.frozen
         shootingStars: backdrop.scene.prefs.shootingStars && backdrop.scene.awake && !skyDepth.frozen

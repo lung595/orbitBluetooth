@@ -40,6 +40,7 @@ OrbitState {
 
     // --- State that reads a part ---------------------------------------------------
     readonly property alias deviceMap: devices.deviceMap
+    readonly property alias knownDevices: devices.known
     // Names of connected devices read stronger than the others; with nothing
     // connected there is no hierarchy to show, so every name is lifted
     readonly property alias anyConnected: devices.anyConnected

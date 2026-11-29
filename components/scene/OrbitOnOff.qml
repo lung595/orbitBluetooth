@@ -26,6 +26,13 @@ Item {
     readonly property bool busy: _phase !== "" && t < 1
     readonly property bool imploding: busy && phase === "implode"
     readonly property bool banging: busy && phase === "bang"
+    // Each part's curve (OnOff.js), read in one place; at rest the on or off look
+    readonly property real stars: OnOff.stars(phase, t, scene.btOn)
+    readonly property real coreScale: OnOff.coreScale(phase, t)
+    readonly property real cold: OnOff.cold(phase, t, scene.btOn)
+    readonly property real flash: OnOff.flash(phase, t)
+    readonly property real flashScale: OnOff.flashScale(phase, t)
+    readonly property real ghosts: OnOff.ghosts(phase, t, scene.btOn)
     // Shown on a screen: the one-shot only plays where someone can see it, and
     // stops the moment the scene is hidden (its clock would stand still)
     readonly property bool seen: scene.active && scene.visible && scene.width > 0 && !scene.screenAsleep && !scene.covered
@@ -48,6 +55,9 @@ Item {
             stillOff.stop();
         at = scene.fxTime;
         _phase = OnOff.phaseFor(on, scene.motion, seen);
+        // The bang's wave on the ring plane (none with Reduce motion: emitWave checks)
+        if (_phase === "bang")
+            scene.emitWave(true);
         scene.wake();
     }
 

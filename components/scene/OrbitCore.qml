@@ -26,8 +26,13 @@ Item {
     y: centre.host.y - height / 2
     width: core.scene.coreSize
     height: width
-    opacity: (core.scene.cardOpen ? 0.15 : core.scene.btOn ? 1 : 0.45) * (centre.hostAway ? 0.6 : 1)
-    scale: (core.scene.motion ? 1 + 0.018 * Math.sin(core.scene.clock * 1.3) : 1) * corePulse.value * centre.host.scale
+    // Off, the core is not faded but cold (its grey disc below), so the hold's
+    // arc on it stays readable
+    opacity: (core.scene.cardOpen ? 0.15 : 1) * (centre.hostAway ? 0.6 : 1)
+    // The implosion shrinks it to a point, the big bang bursts it (OnOff.js)
+    scale: (core.scene.motion ? 1 + 0.018 * Math.sin(core.scene.clock * 1.3) : 1) * corePulse.value * centre.host.scale * core.scene.onOff.coreScale
+    // 0 warm .. 1 grey (Bluetooth off)
+    readonly property real cold: core.scene.onOff.cold
 
     Behavior on opacity {
         NumberAnimation {
@@ -71,7 +76,7 @@ Item {
         spanY: spanX
         // The core hides the heart, so the strength is the alpha at its rim,
         // where the gradient is at 0.59 of the heart (radius 0.5 of 1.1)
-        opacity: (core.scene.btOn ? 0.10 + 0.015 * Math.min(core.connected, 4) + (core.scene.motion ? 0.03 * Math.sin(core.scene.clock * 0.7) : 0) : 0.02) / 0.59
+        opacity: ((0.10 + 0.015 * Math.min(core.connected, 4) + (core.scene.motion ? 0.03 * Math.sin(core.scene.clock * 0.7) : 0)) * (1 - core.cold) + 0.02 * core.cold) / 0.59
     }
     Rectangle {
         anchors.fill: parent
@@ -87,14 +92,34 @@ Item {
             }
         }
         border.width: 1
-        border.color: Theme.withAlpha(core.scene.night.primary, core.scene.btOn ? 0.4 : 0.12)
+        border.color: Theme.withAlpha(core.scene.night.primary, 0.4)
+    }
+    // The cold core: the same disc in grey over the warm one, faded in as
+    // Bluetooth goes off (only its opacity moves, no new gradient per frame)
+    Rectangle {
+        anchors.fill: parent
+        radius: width / 2
+        opacity: core.cold
+        visible: opacity > 0
+        gradient: Gradient {
+            GradientStop {
+                position: 0
+                color: core.scene.night.coldTop
+            }
+            GradientStop {
+                position: 1
+                color: core.scene.night.coldBottom
+            }
+        }
+        border.width: 1
+        border.color: core.scene.night.coldEdge
     }
     DeviceGlyph {
         anchors.centerIn: parent
         width: parent.width * 0.5
         height: width
         kind: core.scene.prefs.hostGlyph !== "auto" ? core.scene.prefs.hostGlyph : (BatteryService.batteryAvailable ? "laptop" : "desktop")
-        color: core.scene.btOn ? (core.scene.night.whiteBodies ? core.scene.night.bodyInk : Qt.lighter(core.scene.night.primary, 1.2)) : (core.scene.night.whiteBodies ? core.scene.night.bodyMuted : core.scene.night.ink(0.4))
+        color: core.cold < 0.5 ? (core.scene.night.whiteBodies ? core.scene.night.bodyInk : Qt.lighter(core.scene.night.primary, 1.2)) : (core.scene.night.whiteBodies ? core.scene.night.bodyMuted : core.scene.night.ink(0.4))
         stroke: 1.4
     }
 

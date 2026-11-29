@@ -5,6 +5,7 @@ import "../scene"
 import "DeviceCatalog.js" as Catalog
 import "../centre/Centre.js" as Centre
 import "../centre/Perspective.js" as Perspective
+import "../scene/OnOff.js" as OnOff
 
 // One orbiting device: its place, size and fade on the orbit, and its parts.
 // What it knows about the device lives in its base type BodyState, its
@@ -131,7 +132,15 @@ BodyState {
     // Bodies on the far side of the ring pass behind the host core (z 50); in
     // the profile view everything sorts by height (Centre.bodyZ)
     z: focused ? 20000 : dragging ? 10000 : Centre.bodyZ(body, scene.centre.grouped, scene.centre.groupZ)
-    opacity: leaving ? 0 : (spawned ? 1 : 0) * ((scene.cardOpen && !focused) ? 0.1 : 1) * (inSlot ? 1 : dormant ? 0.75 : 0.8 + 0.2 * signal)
+    // Bluetooth went off: it spirals into the core (OrbitPhysics) and is
+    // swallowed there, shrinking on its visual (not on the opacity: its
+    // Behavior would restart every frame)
+    readonly property bool imploding: leaving && scene.onOff.imploding
+    // Gone with Bluetooth: swallowed, and still nothing once the implosion is
+    // over and until the body is removed (or at once, when it snapped)
+    readonly property bool fallen: leaving && !scene.btOn
+    readonly property real implode: fallen ? OnOff.shrink(scene.onOff.t, homeHash) : 1
+    opacity: leaving && !imploding ? 0 : (spawned ? 1 : 0) * ((scene.cardOpen && !focused) ? 0.1 : 1) * (inSlot ? 1 : dormant ? 0.75 : 0.8 + 0.2 * signal)
 
     Behavior on opacity {
         enabled: body.scene.motion
@@ -141,8 +150,11 @@ BodyState {
         }
     }
 
-    onLeavingChanged: if (leaving)
-        removeTimer.start()
+    // An imploding body stays until the implosion is over
+    onLeavingChanged: if (leaving) {
+        removeTimer.interval = scene.onOff.imploding ? OnOff.IMPLODE_MS : 420;
+        removeTimer.start();
+    }
     Timer {
         id: removeTimer
         interval: 420
@@ -204,7 +216,7 @@ BodyState {
     Item {
         id: visual
         anchors.fill: parent
-        scale: body.baseScale * body.popScale * body.focusScale * body.hoverScale * body.hideMix * body.swallowScale
+        scale: body.baseScale * body.popScale * body.focusScale * body.hoverScale * body.hideMix * body.swallowScale * body.implode
         // Slightly dimmer on the far side (as dark as it is small in the profile
         // view). Changes every frame, so it lives here and not in the body's
         // opacity (whose Behavior would restart endlessly and never finish
@@ -266,6 +278,8 @@ BodyState {
     BodyLabel {
         anchors.fill: parent
         body: body
+        // Falling into the core, its name goes first: it must not trail the spiral
+        opacity: body.fallen ? OnOff.nameFade(body.scene.onOff.t) : 1
     }
 
     QuickDisconnect {

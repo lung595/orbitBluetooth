@@ -1,6 +1,7 @@
 import QtQuick
 import "Physics.js" as Physics
 import "../centre/Perspective.js" as Perspective
+import "OnOff.js" as OnOff
 
 // Drives the orbit scene: one step() moves every body and the black hole,
 // advances the clocks, then decides how often the next step comes.
@@ -49,11 +50,19 @@ Item {
         scene.settled = false;
     }
 
-    // Places a body for its first frame: spat out of the black hole, or at
-    // its own spot just outside the belt
+    // Places a body for its first frame: thrown out of the core by the big
+    // bang, spat out of the black hole, or at its own spot just outside the belt
     function _spawn(b, geo) {
         const from = scene.spawnFrom[b.address];
-        if (from) {
+        if (scene.onOff.banging) {
+            // It waits, unseen, for the burst; then its spring to its place
+            // overshoots, which is the burst
+            if (scene.onOff.t < OnOff.BURST)
+                return;
+            b.px = centre.host.x;
+            b.py = centre.host.y;
+            b.pop();
+        } else if (from) {
             b.px = from.x;
             b.py = from.y;
             const next = Object.assign({}, scene.spawnFrom);
@@ -111,13 +120,26 @@ Item {
                 "k": 260,
                 "zeta": 0.9
             };
+        } else if (b.imploding) {
+            // Bluetooth went off: a point a little round and nearer the core,
+            // from wherever it is now, which the spring winds into a spiral
+            // (the core itself, so it works behind a group too)
+            const h = centre.host;
+            const p = OnOff.spiral(b.px - h.x, b.py - h.y, geo.rx, geo.ry);
+            t = {
+                "x": h.x + p.x,
+                "y": h.y + p.y,
+                "k": 50,
+                "zeta": 0.9
+            };
         } else if (b.leaving) {
             const a = Math.atan2(b.py - geo.cy, b.px - geo.cx);
             t.x = geo.cx + Math.cos(a) * geo.rx * 1.3;
             t.y = geo.cy + Math.sin(a) * geo.ry * 1.3;
             t.k = 30;
         }
-        if (!b.dragging && !b.focused && !b.swallowing && !held)
+        // Not while it falls in: separate keeps bodies off the core
+        if (!b.dragging && !b.focused && !b.swallowing && !held && !b.imploding)
             Physics.separate(geo, b, t, all, !!s.focusBody, centre.core);
         if (!s.motion && !b.dragging)
             t.zeta = 1;
@@ -174,8 +196,11 @@ Item {
         let moving = !!s.dragBody || centre.travelling || ghost.fading;
         let maxLag = 0;     // px, farthest any body is from where it should be
         for (const b of all) {
-            if (!b.spawned)
+            if (!b.spawned) {
                 _spawn(b, geo);
+                if (!b.spawned)
+                    continue;
+            }
             // The signal glides to its new value (about 0.9 s, as the old
             // Behavior did); with Reduce motion it is put there at once
             const ds = b.signalTarget - b.signal;
