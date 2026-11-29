@@ -95,7 +95,7 @@ var ENTRIES = [
     _entry("soundVolume", "sounds", "Volume", "How loud the sounds are", ["sound", "loudness", "level", "quiet"]),
 
     // --- desktop ---------------------------------------------------------------
-    _entry("desktopBackdrop", "desktop", "Backdrop", "Veil behind the orbit", ["background", "dim", "darkness", "opacity", "transparency", "blur", "veil"]),
+    _entry("desktopBackdrop", "desktop", "Veil opacity", "How dark the veil behind the widget is", ["background", "backdrop", "dim", "darkness", "opacity", "transparency", "blur", "veil"]),
     _entry("desktopAmbient", "desktop", "Ambient motion", "Keep moving when the pointer is away", ["animation", "idle", "battery", "cpu", "drift", "wallpaper"]),
 
     // --- look ------------------------------------------------------------------

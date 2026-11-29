@@ -779,7 +779,7 @@ Nothing runs while the page is still: no timer, no animation after the short fad
 | Sounds | Sounds | Off | Short cues on snap, connect and disconnect, and a soft ping when a scan wave finds a device |
 | | Volume | 60 % | Of the short cues |
 | Desktop | Displays | All | Which displays show the desktop widget |
-| | Backdrop | 72 % | Depth of the veil behind the orbit |
+| | Veil opacity | 72 % | How dark the veil behind the widget is |
 | | Ambient motion | Off | Keep orbits moving when the pointer is away ⚡ (paused while windows hide the desktop) |
 | Look | Black hole | Black hole | Realistic, or the tesseract |
 | | Charging beam | Filament | Pulse, Filament, Chain or Horizon: how power flows to charging devices |

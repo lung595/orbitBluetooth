@@ -170,7 +170,7 @@ In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow
 | Audio details | Audio details: per fact (connection, profile, codec, bit rate, sample rate, bit depth, channels, latency, quantum, resampling), on the line / when unfolded ([more](docs/GUIDE.md#what-really-plays)) | Line: connection, codec, sample rate, bit depth; unfolded: all |
 | Sounds | Sounds (short cues) / their volume | Off / 60 % |
 | Desktop | Displays | All |
-| | Backdrop | 72 % |
+| | Veil opacity | 72 % |
 | | Ambient motion ⚡ | Off |
 | Look | Black hole: realistic or tesseract | Black hole |
 | | Charging beam: Pulse, Filament, Chain or Horizon | Filament |
