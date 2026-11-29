@@ -32,8 +32,9 @@ var WEEK_MS = 7 * 24 * 3600 * 1000;
 
 // ---- Sessions ------------------------------------------------------------
 
+// `peak`: the level a charge left the device at, -1 when none; see feed()
 function newTracker() {
-    return { open: null };
+    return { open: null, peak: -1 };
 }
 
 function _close(open) {
@@ -49,7 +50,10 @@ function _begin(r) {
 // Returns { tracker, ended } where `ended` is a finished session or null.
 // A session is one stretch of discharge: it ends on charging, on a gap with no
 // reading, on a level that went up while not charging, on a clock that went
-// backwards, or on disconnect().
+// backwards, or on disconnect(). After a charge (reported, or seen as a rise)
+// the next one starts at the first level below the one the charge reached: a
+// device may sit full on its charger for hours, and levels come only when they
+// change, so the top reading's time is not when the discharge began.
 function feed(tracker, reading) {
     var open = tracker.open;
     var at = reading.at;
@@ -61,23 +65,26 @@ function feed(tracker, reading) {
         return { tracker: tracker, ended: null };
 
     var ended = null;
+    var peak = tracker.peak >= 0 ? tracker.peak : -1;
     if (open) {
-        var cut = reading.charging || at < open.lastAt || at - open.lastAt > MAX_GAP_MS || level > open.lastLevel;
-        if (cut) {
+        var rose = level > open.lastLevel;
+        if (reading.charging || rose || at < open.lastAt || at - open.lastAt > MAX_GAP_MS) {
             ended = _close(open);
             open = null;
+            if (rose)
+                peak = level;
         }
     }
-    if (reading.charging)
-        return { tracker: { open: null }, ended: ended };
+    if (reading.charging || (!open && peak >= 0 && level >= peak))
+        return { tracker: { open: null, peak: level }, ended: ended };
     if (!open)
-        return { tracker: { open: _begin(reading) }, ended: ended };
-    return { tracker: { open: { start: open.start, from: open.from, lastAt: at, lastLevel: level } }, ended: ended };
+        return { tracker: { open: _begin(reading), peak: -1 }, ended: ended };
+    return { tracker: { open: { start: open.start, from: open.from, lastAt: at, lastLevel: level }, peak: -1 }, ended: ended };
 }
 
 // The device went away: its session ends at the last reading
 function disconnect(tracker) {
-    return { tracker: { open: null }, ended: tracker.open ? _close(tracker.open) : null };
+    return { tracker: newTracker(), ended: tracker.open ? _close(tracker.open) : null };
 }
 
 function usable(s) {

@@ -37,7 +37,14 @@ eq("the next starts after the charge", p.tracker.open.start, T0 + 5 * H);
 // A level that rises while "not charging" is a charge the system did not report
 p = play([[0, 50], [1, 40], [2, 90], [3, 85]]);
 eq("a rise cuts the session", p.ended, [{ start: T0, end: T0 + H, from: 50, to: 40 }]);
-eq("and a new one starts at the new level", p.tracker.open.from, 90);
+eq("and the next starts at the first level below the top", [p.tracker.open.from, p.tracker.open.start], [85, T0 + 3 * H]);
+// Charged while connected with no charging state, then full on the charger for
+// hours: the plateau at the top is not counted as discharge
+p = play([[0, 90], [1, 100], [9, 90], [12, 80]]);
+eq("a rise, a plateau, a drop: the discharge starts below the top", S.disconnect(p.tracker).ended, { start: T0 + 9 * H, end: T0 + 12 * H, from: 90, to: 80 });
+p = play([[0, 90, true], [1, 99, true], [2, 100], [6, 99]]);
+eq("full once the charge is over: still waits for the first drop", p.tracker.open.start, T0 + 6 * H);
+eq("a disconnect forgets the charge's top", S.disconnect(play([[0, 90], [1, 100]]).tracker).tracker, S.newTracker());
 
 // Missing readings
 p = play([[0, 100], [1, null], [1.5, undefined], [2, 90]]);

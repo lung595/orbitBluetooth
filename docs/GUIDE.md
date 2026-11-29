@@ -614,7 +614,7 @@ Until then the card falls back on what it had: the drop measured during this con
 
 ### Battery history
 
-Orbit remembers each device's discharges. A discharge starts at the first level read while the device runs on its battery, and ends when it charges, disconnects, or gives no level for 48 hours. **Settings → Battery → Battery history** draws the last 7 days of each device: one line from the level each discharge started at to the level it ended at, with *Lasts about 30 h on a full charge* once three are measured (*Learning: 1 of 3 discharges measured* before).
+Orbit remembers each device's discharges. A discharge starts at the first level read while the device runs on its battery, and ends when it charges, disconnects, or gives no level for 48 hours. After a charge it starts at the first level below the one the charge reached, so the hours a full device sits on its charger are not counted. **Settings → Battery → Battery history** draws the last 7 days of each device: one line from the level each discharge started at to the level it ended at, with *Lasts about 30 h on a full charge* once three are measured (*Learning: 1 of 3 discharges measured* before).
 
 - **One writer.** Only the shell's background part (the daemon) keeps the history, and it writes once per finished discharge, with no timer. The settings and the cards only read what it publishes.
 - **What is kept** is in [Privacy](#privacy): no name, no address.
