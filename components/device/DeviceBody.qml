@@ -235,6 +235,15 @@ BodyState {
             body: body
         }
 
+        // Its radar echo while the scan sphere shows (not for a group's member or a body on its card)
+        Loader {
+            anchors.fill: parent
+            active: body.scene.scanBusy && body.scene.active && body.scene.motion && !body.focused && body.role === "" && !body.leaving && !body.swallowing
+            sourceComponent: ScanEcho {
+                owner: body
+            }
+        }
+
         // The device the volume keys move, while it is not the output you hear
         Loader {
             anchors.fill: parent

@@ -92,7 +92,8 @@ Item {
         if (discovering)
             scanFrom = fxTime;
         else
-            scanTo = fxTime;
+            // With Reduce motion no wave flies: none is left to finish if motion comes back
+            scanTo = motion ? fxTime : scanFrom;
         wake();
     }
     Component.onCompleted: if (discovering)

@@ -126,7 +126,7 @@ orbitBluetooth/
 │   │   └── Starfield.qml, Sky.js, Vignette.qml, NightColors.qml  # the sky: where its stars and nebulae sit, how they twinkle and breathe (Sky.js pure, tested)
 │   ├── device/                  # one orbiting device
 │   │   ├── DeviceBody.qml, BodyState.qml, BodyMotion.qml, BodyFace.qml, BodyPointer.qml, QuickDisconnect.qml  # body, its base state, its one-shot motions, its look, its mouse, its close button
-│   │   ├── ConnectingFx.qml, LockRing.qml, LabelGlow.qml  # connection comet and rings, lock ring, label glow
+│   │   ├── ConnectingFx.qml, LockRing.qml, LabelGlow.qml, ScanEcho.qml  # connection comet and rings, lock ring, label glow, a scan wave's echo
 │   │   ├── BeamLink.qml, EnergyBeam.qml, BeamPulse.qml, BeamChain.qml, BeamHorizon.qml  # charging beam: the one place that picks the style (Filament is the shader, shaders/beam.frag)
 │   │   ├── BeamStyle.js, BeamMotion.js, HorizonShape.js  # which style, where the moving parts are at a moment, Horizon's geometry (pure, tested by tests/beamStyle.test.js)
 │   │   ├── BodyTether.qml, ChargeBeam.qml, BodyArcs.qml, BodyLabel.qml, Battery.js  # tether to the core, charge beam, rings (noise control, battery), caption, the battery tones (pure, tested)

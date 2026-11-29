@@ -11,7 +11,8 @@ import "mock/State.js" as State
 // discovery stamps when it started and stopped on the effects clock; after a
 // stop the waves in flight finish their trip even on the desktop widget once
 // the pointer has left (not awake), then the clock rests; with Reduce motion
-// nothing is left in flight, only the still sphere while scanning.
+// nothing is left in flight, only the still sphere while scanning, and no
+// wave shows up when motion comes back.
 // Run with tests/qml/run.sh.
 Item {
     id: h
@@ -68,6 +69,7 @@ Item {
             BluetoothService.discovering = false;
             tally.check("Reduce motion, stopped: nothing is left in flight", scene.scanBusy, false);
             SettingsData.reduceMotion = false;
+            tally.check("motion back: no wave born under Reduce motion flies", scene.scanBusy, false);
             tally.check("the contract: one wave every 1.3 s", ScanWave.EVERY, 1.3);
             tally.finish();
         }]
