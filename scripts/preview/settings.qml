@@ -111,6 +111,8 @@ Window {
                 view.open("popup", "");
             else if (win.state === "battery")
                 view.open("scanning", "");
+            else if (win.state === "look")
+                view.open("look", "");
             else if (win.state === "history") {
                 win.stageHistory();
                 view.open("battery", "");

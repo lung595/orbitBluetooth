@@ -35,28 +35,6 @@ CategoryPage {
         defaultValue: "smart"
     }
 
-    SelectionSetting {
-        settingKey: "volumeSpeed"
-        visible: page.shown("volumeSpeed") && volumeSteps.value !== "fixed"
-        label: page.label("volumeSpeed")
-        description: page.help("volumeSpeed")
-        options: [
-            {
-                label: "Gentle",
-                value: "gentle"
-            },
-            {
-                label: "Balanced",
-                value: "balanced"
-            },
-            {
-                label: "Fast",
-                value: "fast"
-            }
-        ]
-        defaultValue: "balanced"
-    }
-
     SliderSetting {
         settingKey: "volumeStep"
         visible: page.shown("volumeStep") && volumeSteps.value === "fixed"
@@ -70,28 +48,6 @@ CategoryPage {
 
     VolumeKeysRow {
         visible: page.shown("volumeKeys")
-    }
-
-    SelectionSetting {
-        settingKey: "groupKeys"
-        visible: page.shown("groupKeys")
-        label: page.label("groupKeys")
-        description: page.help("groupKeys")
-        options: [
-            {
-                label: "Follow the last change",
-                value: "follow"
-            },
-            {
-                label: "Always the group volume",
-                value: "group"
-            },
-            {
-                label: "Always the last single device",
-                value: "device"
-            }
-        ]
-        defaultValue: "follow"
     }
 
     // The sound drawn inside the card's two half circles
@@ -121,26 +77,70 @@ CategoryPage {
         defaultValue: "points"
     }
 
-    SelectionSetting {
-        settingKey: "scopeFps"
-        visible: page.shown("scopeFps")
-        label: page.label("scopeFps")
-        description: page.help("scopeFps")
-        options: [
-            {
-                label: "Smooth",
-                value: "60"
-            },
-            {
-                label: "Light",
-                value: "30"
-            }
-        ]
-        defaultValue: "30"
-    }
-
-    BatteryPill {
-        forKey: "scopeFps"
-        visible: page.shown("scopeFps")
-    }
+    // Folded under "Advanced"
+    advanced: [
+        SelectionSetting {
+            settingKey: "volumeSpeed"
+            visible: page.shown("volumeSpeed") && volumeSteps.value !== "fixed"
+            label: page.label("volumeSpeed")
+            description: page.help("volumeSpeed")
+            options: [
+                {
+                    label: "Gentle",
+                    value: "gentle"
+                },
+                {
+                    label: "Balanced",
+                    value: "balanced"
+                },
+                {
+                    label: "Fast",
+                    value: "fast"
+                }
+            ]
+            defaultValue: "balanced"
+        },
+        SelectionSetting {
+            settingKey: "groupKeys"
+            visible: page.shown("groupKeys")
+            label: page.label("groupKeys")
+            description: page.help("groupKeys")
+            options: [
+                {
+                    label: "Follow the last change",
+                    value: "follow"
+                },
+                {
+                    label: "Always the group volume",
+                    value: "group"
+                },
+                {
+                    label: "Always the last single device",
+                    value: "device"
+                }
+            ]
+            defaultValue: "follow"
+        },
+        SelectionSetting {
+            settingKey: "scopeFps"
+            visible: page.shown("scopeFps")
+            label: page.label("scopeFps")
+            description: page.help("scopeFps")
+            options: [
+                {
+                    label: "Smooth",
+                    value: "60"
+                },
+                {
+                    label: "Light",
+                    value: "30"
+                }
+            ]
+            defaultValue: "30"
+        },
+        BatteryPill {
+            forKey: "scopeFps"
+            visible: page.shown("scopeFps")
+        }
+    ]
 }

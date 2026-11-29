@@ -147,7 +147,7 @@ In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow
 
 ## Settings
 
-**Settings → Plugins → Orbit Bluetooth**, a search field on top and the categories down the left (Getting started, Orbit, Scanning, Headphones, Battery, Volume, Audio details, Sounds, Desktop, Look, Reset & help), one open at a time. Type to filter the page in place (names, help lines and synonyms, a typo is forgiven); **Esc** gives the page back, **Ctrl+F** or **/** goes to the field, **Enter** opens the best match and lights it. A setting with a real battery cost carries a pill under it (*High battery use*, *Some battery use* or *Light on battery*) and one line saying why; options marked ⚡ below are the ones that have one.
+**Settings → Plugins → Orbit Bluetooth**, a search field on top and the categories down the left (Getting started, Orbit, Look, Scanning, Headphones, Battery, Volume, Sounds, Desktop, Audio details, Reset & help), one open at a time, a live mini-orbit on top of *Orbit* and *Look*, the rare settings of a page folded under *Advanced*, and a *Reset this page* button at the bottom of each. Type to filter the page in place (names, help lines and synonyms, a typo is forgiven); **Esc** gives the page back, **Ctrl+F** or **/** goes to the field, **Enter** opens the best match and lights it. A setting with a real battery cost carries a pill under it (*High battery use*, *Some battery use* or *Light on battery*) and one line saying why; options marked ⚡ below are the ones that have one.
 
 | Section | Setting | Default |
 | --- | --- | --- |

@@ -10,6 +10,10 @@ CategoryPage {
 
     // --- Orbit -----------------------------------------------------------------
 
+    SettingsPreview {
+        visible: !page.view.filtering
+    }
+
     SelectionSetting {
         settingKey: "maxDevices"
         visible: page.shown("maxDevices")
@@ -52,14 +56,6 @@ CategoryPage {
     }
 
     ToggleSetting {
-        settingKey: "showUnnamed"
-        visible: page.shown("showUnnamed")
-        label: page.label("showUnnamed")
-        description: page.help("showUnnamed")
-        defaultValue: false
-    }
-
-    ToggleSetting {
         settingKey: "quickDisconnect"
         visible: page.shown("quickDisconnect")
         label: page.label("quickDisconnect")
@@ -92,14 +88,24 @@ CategoryPage {
         defaultValue: true
     }
 
-    FineDelayRow {
-        visible: page.shown("togetherFineDelay")
-        owner: page
-        settings: page.settings
-    }
-
     HabitsRow {
         owner: page
         settings: page.settings
     }
+
+    // Folded under "Advanced"
+    advanced: [
+        ToggleSetting {
+            settingKey: "showUnnamed"
+            visible: page.shown("showUnnamed")
+            label: page.label("showUnnamed")
+            description: page.help("showUnnamed")
+            defaultValue: false
+        },
+        FineDelayRow {
+            visible: page.shown("togetherFineDelay")
+            owner: page
+            settings: page.settings
+        }
+    ]
 }

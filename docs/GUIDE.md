@@ -762,7 +762,7 @@ Orbit keeps its night sky in every theme. With a light DMS theme, devices turn i
 Each part of the orbit you can use has a name and a role for a screen reader: a device reads as a button with its name, its state and its battery (*WH-1000XM6, connected, 54 %, charging*), this computer's core as *Scan for devices* (or *Back to the center*, or *Bluetooth is off*), the black hole as *Hidden, 2 devices*. The card's buttons say what they do, and *Colour* and *Favourite* say whether they are on. The chips, the key legend and the plain list read the same way; the drawn layers (stars, arcs, beams) are skipped. This has not been tried with Orca yet.
 
 ## Settings
-A search field on top, the categories down the left (**Getting started**, **Orbit**, **Scanning**, **Headphones**, **Battery**, **Volume**, **Audio details**, **Sounds**, **Desktop**, **Look**, **Reset & help**), one open at a time, see [Find a setting](#find-a-setting).
+A search field on top, the categories down the left (**Getting started**, **Orbit**, **Look**, **Scanning**, **Headphones**, **Battery**, **Volume**, **Sounds**, **Desktop**, **Audio details**, **Reset & help**), one open at a time, see [Find a setting](#find-a-setting). What you change most comes first. **Orbit** and **Look** open on a small live orbit of three made-up devices that shows each change at once; it runs only while its page is open. On a page, the rare settings wait under **Advanced** at the bottom (a search looks inside it too). **Reset this page**, at the bottom of a page, puts that page's settings back to their defaults: click it, then click *Click again to reset* within four seconds.
 
 ### Getting started
 

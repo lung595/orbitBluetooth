@@ -26,6 +26,7 @@ Item {
     property bool detailsUnfolded: false     // the card's tech details, folded until clicked; same, never saved
     property real cornerRadius: 0            // rounded hosts (Control Center, popout)
     property var previewDevices: []          // fake device objects, for previews and tests
+    property bool previewOnly: false         // settings preview: previewDevices only, never the adapter's
     readonly property alias prefs: prefsObj
     readonly property alias sounds: soundFx
 

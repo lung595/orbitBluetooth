@@ -16,37 +16,6 @@ CategoryPage {
         defaultValue: true
     }
 
-    SelectionSetting {
-        settingKey: "ancEngine"
-        visible: page.shown("ancEngine")
-        label: page.label("ancEngine")
-        description: page.help("ancEngine")
-        options: [
-            {
-                label: "On demand",
-                value: "demand"
-            },
-            {
-                label: "Always connected",
-                value: "live"
-            }
-        ]
-        defaultValue: "demand"
-    }
-
-    BatteryPill {
-        forKey: "ancEngine"
-        visible: page.shown("ancEngine")
-    }
-
-    ToggleSetting {
-        settingKey: "ancChatOff"
-        visible: page.shown("ancChatOff")
-        label: page.label("ancChatOff")
-        description: page.help("ancChatOff")
-        defaultValue: true
-    }
-
     ToggleSetting {
         settingKey: "wearPause"
         visible: page.shown("wearPause")
@@ -54,4 +23,36 @@ CategoryPage {
         description: page.help("wearPause")
         defaultValue: true
     }
+
+    // Folded under "Advanced"
+    advanced: [
+        SelectionSetting {
+            settingKey: "ancEngine"
+            visible: page.shown("ancEngine")
+            label: page.label("ancEngine")
+            description: page.help("ancEngine")
+            options: [
+                {
+                    label: "On demand",
+                    value: "demand"
+                },
+                {
+                    label: "Always connected",
+                    value: "live"
+                }
+            ]
+            defaultValue: "demand"
+        },
+        BatteryPill {
+            forKey: "ancEngine"
+            visible: page.shown("ancEngine")
+        },
+        ToggleSetting {
+            settingKey: "ancChatOff"
+            visible: page.shown("ancChatOff")
+            label: page.label("ancChatOff")
+            description: page.help("ancChatOff")
+            defaultValue: true
+        }
+    ]
 }

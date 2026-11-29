@@ -17,11 +17,23 @@ CategoryPage {
         text: "Read from PipeWire only while the card or the pop-up shows. Pick what shows on the line or unfolds"
     }
 
+    // The PipeWire internals (quantum, the path to the device) are folded
+    readonly property var rare: ["quantum", "chain"]
+
     Repeater {
-        model: Audiophile.INFOS
+        model: Audiophile.INFOS.filter(i => !page.rare.includes(i.key))
+        delegate: fact
+    }
+    advanced: Repeater {
+        model: Audiophile.INFOS.filter(i => page.rare.includes(i.key))
+        delegate: fact
+    }
+
+    Component {
+        id: fact
         Column {
             required property var modelData
-            width: parent.width
+            width: parent ? parent.width : 0
             spacing: Theme.spacingXS
             ToggleSetting {
                 settingKey: "factCard_" + modelData.key
