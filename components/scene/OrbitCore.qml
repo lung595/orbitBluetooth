@@ -113,8 +113,8 @@ Item {
                 core.centre.recall();
                 return;
             }
+            // The scan sphere is the answer: no connection wave on top of it
             core.scene.startScan();
-            core.scene.emitWave(true);
         }
     }
 }

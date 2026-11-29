@@ -54,7 +54,7 @@ Item {
         }, () => {
             tally.check("stopped, pointer away: not awake", scene.awake, false);
             tally.check("stopped, pointer away: the waves' clock goes on (about 1 s)", scene.fxTime - h.fx0 > 0.8, true);
-        }, () => {}, () => {}, () => {
+        }, () => {}, () => {}, () => {}, () => {
             // The last wave was born before the stop: LIFE + TAIL (4.1 s) after it at most
             tally.check("the last wave and its echoes are over", scene.scanBusy, false);
             h.fx0 = scene.fxTime;

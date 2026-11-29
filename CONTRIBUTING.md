@@ -121,6 +121,7 @@ orbitBluetooth/
 │   │   ├── OrbitTogether.qml    # Listen together in the scene: the drop, the notes, leave and stop
 │   │   ├── GroupChooser.qml, GroupRow.qml  # the *Create a group…* checklist (created by the menu only while it is open) and its rows
 │   │   ├── BlackHole.qml, RingWave.qml   # the "Hidden" black hole (two shaders), the connected ring's wave
+│   │   ├── ScanBubble.qml, ScanWave.js  # the scan sphere: one wave's bubble and equator, drawn once and only scaled; the waves' clock, reach and echoes (ScanWave.js pure, tested)
 │   │   ├── Depth.js, Atmosphere.qml  # the depth of field's thresholds (pure, tested) and the sky's static glow or veil
 │   │   └── Starfield.qml, Sky.js, Vignette.qml, NightColors.qml  # the sky: where its stars and nebulae sit, how they twinkle and breathe (Sky.js pure, tested)
 │   ├── device/                  # one orbiting device

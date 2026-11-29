@@ -9,8 +9,9 @@ import "../device"
 import "../radar"
 import "Depth.js" as Depth
 import "Physics.js" as Physics
+import "ScanWave.js" as ScanWave
 
-// The orbit itself, back to front: the two orbits, the radar ping, the
+// The orbit itself, back to front: the two orbits, the scan bubble, the
 // connection waves, the host core and its name, the device bodies, and the
 // cards that slide up over them. Bodies and cards are siblings so a
 // focused body can sit above its card as the card's glyph. While a Listen
@@ -40,6 +41,11 @@ Item {
     // How far the host's system is from the camera: the camera's progress on the
     // group (a value that follows it, not an animation; Reduce motion: half way)
     readonly property real deep: Depth.level(world.centre.away, world.scene.motion)
+    // The scan sphere (ScanBubble, ScanWave.js) while a wave or an echo shows:
+    // the age of each of its two waves (-1: not in flight), read once for both halves
+    readonly property bool scanning: world.scene.scanBusy && world.scene.active
+    readonly property real scanAgeA: scanning && world.scene.motion ? ScanWave.wave(world.scene.fxTime, world.scene.scanFrom, world.scene.scanUntil, 0) : -1
+    readonly property real scanAgeB: scanning && world.scene.motion ? ScanWave.wave(world.scene.fxTime, world.scene.scanFrom, world.scene.scanUntil, 1) : -1
 
     // A ring wave from the connected orbit: outward when a device connects,
     // inward when one leaves. Two waves, so a quick second edge still shows.
@@ -103,6 +109,16 @@ Item {
             }
         }
 
+        // The scan sphere's back half: behind the connected ring, the core and the devices
+        Loader {
+            objectName: "scanBack"
+            anchors.fill: parent
+            active: world.scanning
+            sourceComponent: ScanHalf {
+                orbit: world
+            }
+        }
+
         // Connected orbit ring
         Shape {
             id: innerRing
@@ -133,6 +149,82 @@ Item {
                     radiusY: world.centre.flat.ringRy
                     startAngle: 0
                     sweepAngle: 360
+                }
+            }
+
+            // The ring glows faintly while scanning: a soft light inside it and
+            // along it. No Behavior: its opacity follows the effects clock
+            Item {
+                objectName: "scanGlow"
+                anchors.fill: parent
+                opacity: !world.scanning ? 0 : world.scene.motion ? ScanWave.glow(world.scene.fxTime, world.scene.scanFrom, world.scene.scanUntil) : (world.scene.discovering ? 1 : 0)
+                visible: opacity > 0.005
+
+                // The gradient is round: drawn as a circle, squashed into the ring
+                Shape {
+                    anchors.fill: parent
+                    preferredRendererType: Shape.CurveRenderer
+                    transform: Scale {
+                        origin.x: world.scene.cx
+                        origin.y: world.centre.flat.ringCy
+                        yScale: world.centre.flat.ringRy / Math.max(1, world.scene.rx * world.scene.innerNorm)
+                    }
+                    ShapePath {
+                        strokeWidth: -1
+                        fillGradient: RadialGradient {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            centerRadius: world.scene.rx * world.scene.innerNorm
+                            focalX: centerX
+                            focalY: centerY
+                            GradientStop {
+                                position: 0
+                                color: Theme.withAlpha(world.scene.night.primary, 0)
+                            }
+                            GradientStop {
+                                position: 1
+                                color: Theme.withAlpha(world.scene.night.primary, 0.06)
+                            }
+                        }
+                        PathAngleArc {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            radiusX: world.scene.rx * world.scene.innerNorm
+                            radiusY: world.scene.rx * world.scene.innerNorm
+                            startAngle: 0
+                            sweepAngle: 360
+                        }
+                    }
+                }
+                Shape {
+                    anchors.fill: parent
+                    preferredRendererType: Shape.CurveRenderer
+                    ShapePath {
+                        strokeColor: Theme.withAlpha(world.scene.night.primary, 0.07)
+                        strokeWidth: 6
+                        fillColor: "transparent"
+                        PathAngleArc {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            radiusX: world.scene.rx * world.scene.innerNorm
+                            radiusY: world.centre.flat.ringRy
+                            startAngle: 0
+                            sweepAngle: 360
+                        }
+                    }
+                    ShapePath {
+                        strokeColor: Theme.withAlpha(world.scene.night.primary, 0.3)
+                        strokeWidth: 1.8
+                        fillColor: "transparent"
+                        PathAngleArc {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            radiusX: world.scene.rx * world.scene.innerNorm
+                            radiusY: world.centre.flat.ringRy
+                            startAngle: 0
+                            sweepAngle: 360
+                        }
+                    }
                 }
             }
 
@@ -207,23 +299,56 @@ Item {
         }
     }
 
-    // Radar ping while discovering
-    Rectangle {
-        id: ping
-        x: world.centre.host.x - width / 2
-        y: world.centre.host.y - height / 2
-        width: world.scene.coreSize
-        height: width
-        radius: width / 2
-        color: "transparent"
-        border.width: 1
-        border.color: world.scene.night.primary
-        visible: world.scene.discovering && world.scene.active && world.scene.motion
-        // One ring every 2.6 s from the effects clock: grows (OutCubic)
-        // while it fades (OutQuad)
-        readonly property real t: (world.scene.fxTime % 2.6) / 2.6
-        scale: (1 + 2.2 * (1 - Math.pow(1 - t, 3))) * world.centre.host.scale
-        opacity: 0.35 * (1 - t) * (1 - t) * (world.centre.hostAway ? 0.6 : 1)
+    // The scan sphere's front half, over the core and the devices. It belongs
+    // to the host's system: carried like it, and behind the group (and its
+    // veil) while a group has the centre
+    Loader {
+        objectName: "scanFront"
+        width: parent.width
+        height: parent.height
+        transformOrigin: Item.TopLeft
+        scale: systemLayer.scale
+        opacity: systemLayer.opacity
+        x: systemLayer.x
+        y: systemLayer.y
+        z: world.centre.hostAway ? world.centre.groupZ - 4 : 4000
+        active: world.scanning
+        sourceComponent: ScanHalf {
+            orbit: world
+            front: true
+        }
+    }
+
+    // One half of the scan sphere (ScanBubble): its two waves in flight, and
+    // the one still sphere while scanning with Reduce motion. An inline
+    // component does not see the file's ids: the world comes in.
+    component ScanHalf: Item {
+        id: half
+        required property Item orbit
+        property bool front: false
+
+        ScanBubble {
+            scene: half.orbit.scene
+            geo: half.orbit.centre.flat
+            front: half.front
+            age: half.orbit.scanAgeA
+            dim: half.orbit.dim
+        }
+        ScanBubble {
+            scene: half.orbit.scene
+            geo: half.orbit.centre.flat
+            front: half.front
+            age: half.orbit.scanAgeB
+            dim: half.orbit.dim
+        }
+        ScanBubble {
+            scene: half.orbit.scene
+            geo: half.orbit.centre.flat
+            front: half.front
+            still: true
+            visible: half.orbit.scene.discovering && !half.orbit.scene.motion
+            dim: half.orbit.dim
+        }
     }
 
     Item {
