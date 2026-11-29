@@ -53,6 +53,12 @@ eq("learned: nothing while charging", Charge.analyze([], 50, { state: 1 }, now, 
 eq("not learned yet: the rated life, with ≈", Charge.timeText(Charge.analyze([[now, 50]], 50, null, now, rated, 0), false), "≈ 15 h left");
 const clock = Charge.formatClock(learned.emptyAt);
 eq("learned: the hour it runs out", [Charge.timeText(learned, false), Charge.levelText(60, learned, false)], ["Empty around " + clock, "60%  •  Empty around " + clock]);
+// A slow device lasts for days: past a day the hour alone would read as today's
+const lasting = hours => Charge.analyze([[now, 80]], 80, null, now, 0, hours);
+const twoDays = lasting(45);
+eq("learned, a day and more away: the day name with the hour", Charge.timeText(twoDays, false), "Empty around " + ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(twoDays.emptyAt).getDay()] + " " + Charge.formatClock(twoDays.emptyAt));
+eq("learned, a week and more away: in days", [Charge.timeText(lasting(300), false), Charge.levelText(80, lasting(300), false)], ["Empty in about 10 days", "80%  •  Empty in about 10 days"]);
+eq("learned, under a day away: the hour alone", Charge.timeText(lasting(29), false), "Empty around " + Charge.formatClock(lasting(29).emptyAt));
 eq("learned tiles: the time left, not the hour twice", Charge.statItems(learned, false, now).map(t => t.label + " " + t.value), ["TIME LEFT 12 h", "DRAIN 10 %/h"]);
 eq("footnote, learned", Charge.footnote(learned, false), "From how long its last charges lasted");
 

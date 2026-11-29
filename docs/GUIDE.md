@@ -608,7 +608,7 @@ When not charging, the readout shows the time left and the tiles switch to **EMP
 
 ### When it runs out
 
-Off the charger, the card tells when the battery should be empty, for example `60%  •  Empty around 18:40`, and its tile reads **TIME LEFT**. The clock time comes from the device's own past: once Orbit has measured three of its discharges (each one at least 30 minutes long and 5 points deep), it divides by how long they lasted, and the footnote says *From how long its last charges lasted*. Only a time the device reports itself (through UPower) comes first.
+Off the charger, the card tells when the battery should be empty, for example `60%  •  Empty around 18:40`, and its tile reads **TIME LEFT**. The clock time comes from the device's own past: once Orbit has measured three of its discharges (each one at least 30 minutes long and 5 points deep), it divides by how long they lasted, and the footnote says *From how long its last charges lasted*. Only a time the device reports itself (through UPower) comes first. A device that lasts for days gets the day too (`Empty around Tue 18:40`), and from 6 days on the count of days (`Empty in about 10 days`).
 
 Until then the card falls back on what it had: the drop measured during this connection, or the usual battery life of that kind of device, both shown with `≈`.
 

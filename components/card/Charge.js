@@ -186,9 +186,22 @@ function approxMark(c) {
     return c && (c.source === "estimated" || c.source === "rated") ? "≈ " : "";
 }
 
-// From the device's own history: "Empty around 18:00"
+// From the device's own history: "Empty around 18:00" within a day,
+// "Empty around Tue 18:00" within the week, "Empty in about 10 days" past
+// that, since a mouse in 1 % steps can last for weeks and an hour alone would
+// read as today's.
+// English day names, like the rest of the UI text: no Qt.locale in a pure module
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 function _emptyAround(c, charging) {
-    return !charging && c && c.source === "learned" && c.emptyAt > 0 ? "Empty around " + formatClock(c.emptyAt) : "";
+    if (charging || !c || c.source !== "learned" || !(c.emptyAt > 0))
+        return "";
+    const days = c.minutesLeft / 1440;
+    if (days < 1)
+        return "Empty around " + formatClock(c.emptyAt);
+    // From 6 days on, a day name would repeat today's
+    if (days < 6)
+        return "Empty around " + DAYS[new Date(c.emptyAt).getDay()] + " " + formatClock(c.emptyAt);
+    return "Empty in about " + Math.round(days) + " days";
 }
 
 // The card's time line: "≈ 2 h 08 to full", "1 h 30 left",
