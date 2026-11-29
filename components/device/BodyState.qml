@@ -54,7 +54,7 @@ Item {
     readonly property int battery: device?.batteryAvailable ? Math.round(device.battery * 100) : connected ? (power?.percentage ?? ancLevel) : -1
     // Rated life depends only on the model and mode: looked up once, not on every clock tick
     readonly property real ratedHours: Endurance.ratedHours(model, kind, ancMode)
-    readonly property var charge: connected && battery >= 0 ? Charge.analyze(scene.batteryLogFor(address), battery, power, scene.now, ratedHours) : null
+    readonly property var charge: connected && battery >= 0 ? Charge.analyze(scene.batteryLogFor(address), battery, power, scene.now, ratedHours, scene.learnedLifeFor(address)) : null
     // Time until empty, when discharging and known ("≈" unless the system says it)
     readonly property real minutesLeft: charge && !charging ? charge.minutesLeft : 0
     readonly property bool charging: charge?.state === "charging"

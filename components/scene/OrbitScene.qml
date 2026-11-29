@@ -76,6 +76,9 @@ OrbitState {
     function powerFor(address) {
         return daemon.powerFor(address);
     }
+    function learnedLifeFor(address) {
+        return daemon.learnedLifeFor(address);
+    }
 
     // --- Noise control (the daemon runs the helper, see AncService) ----------
     OrbitAnc {

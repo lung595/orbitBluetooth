@@ -43,6 +43,19 @@ eq("tiles, full", Charge.statItems({ source: "system", state: "full", health: 0 
 eq("footnote, reported", Charge.footnote(fill, true), "Reported by the device");
 eq("footnote, rated", Charge.footnote(drain, false), "From the rated battery life · refines as it drains");
 
+// Its own history (3 usable discharges or more) gives the time left, with no "≈"
+const learned = Charge.analyze([[now - 180 * 60000, 90], [now, 60]], 60, null, now, rated, 20);
+eq("learned: from history, the drain still measured", [learned.source, learned.minutesLeft, learned.emptyAt, Math.round(learned.ratePerHour)], ["learned", 720, now + 720 * 60000, -10]);
+eq("learned before anything is measured", Charge.analyze([[now, 50]], 50, null, now, rated, 10).minutesLeft, 300);
+eq("learned: the system's own figure still wins", Charge.analyze([], 50, { state: 2, timeToEmpty: 3600 }, now, rated, 10).source, "system");
+eq("learned while discharging under UPower (no time from it)", Charge.analyze([], 50, { state: 2 }, now, rated, 10).source, "learned");
+eq("learned: nothing while charging", Charge.analyze([], 50, { state: 1 }, now, rated, 10).minutesLeft, 0);
+eq("not learned yet: the rated life, with ≈", Charge.timeText(Charge.analyze([[now, 50]], 50, null, now, rated, 0), false), "≈ 15 h left");
+const clock = Charge.formatClock(learned.emptyAt);
+eq("learned: the hour it runs out", [Charge.timeText(learned, false), Charge.levelText(60, learned, false)], ["Empty around " + clock, "60%  •  Empty around " + clock]);
+eq("learned tiles: the time left, not the hour twice", Charge.statItems(learned, false, now).map(t => t.label + " " + t.value), ["TIME LEFT 12 h", "DRAIN 10 %/h"]);
+eq("footnote, learned", Charge.footnote(learned, false), "From how long its last charges lasted");
+
 // The arc around a disc: a colour that drifts with the level (red, amber, green), its own look while charging
 const stretchAt = (l, charging) => Battery.stretch(l, charging || false);
 eq("charging is its own tone, whatever the level", [100, 40, 15, 0].map(l => stretchAt(l, true)), Array(4).fill({ from: "charging", to: "charging", t: 0 }));

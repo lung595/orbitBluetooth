@@ -37,12 +37,17 @@ function _risingRun(samples) {
 
 // `ratedHours` (optional): the device's rated life on a full charge, used
 // for a first time-left estimate until the real drain can be measured.
-function analyze(samples, level, up, now, ratedHours) {
+// `learnedHours` (optional): how long a full charge lasted in the device's
+// own past discharges (BatteryWatch, 0 until 3 usable ones). When known it
+// gives the time left, since it is measured on this very battery, and only
+// the system's own figure beats it.
+function analyze(samples, level, up, now, ratedHours, learnedHours) {
     const out = {
         state: "unknown",       // "charging" | "full" | "discharging" | "unknown"
-        source: "none",         // "system" | "estimated" | "rated" | "none"
+        source: "none",         // "system" | "estimated" | "rated" | "learned" | "none"
         minutesToFull: 0,
         minutesLeft: 0,
+        emptyAt: 0,             // epoch ms, with the "learned" time left
         fullAt: 0,              // epoch ms
         ratePerHour: 0,         // percent per hour, signed
         watts: 0,
@@ -132,6 +137,13 @@ function analyze(samples, level, up, now, ratedHours) {
             if (out.source === "none")
                 out.source = "rated";
         }
+        // The device's own history (BatterySessions.estimate): the measured
+        // drain above still gives the DRAIN tile
+        if (!(up && up.timeToEmpty > 0) && learnedHours > 0 && level > 0) {
+            out.minutesLeft = level / 100 * learnedHours * 60;
+            out.emptyAt = now + out.minutesLeft * 60000;
+            out.source = "learned";
+        }
     }
     return out;
 }
@@ -174,10 +186,18 @@ function approxMark(c) {
     return c && (c.source === "estimated" || c.source === "rated") ? "≈ " : "";
 }
 
-// The card's time line: "≈ 2 h 08 to full", "1 h 30 left", "Measuring…" or ""
+// From the device's own history: "Empty around 18:00"
+function _emptyAround(c, charging) {
+    return !charging && c && c.source === "learned" && c.emptyAt > 0 ? "Empty around " + formatClock(c.emptyAt) : "";
+}
+
+// The card's time line: "≈ 2 h 08 to full", "1 h 30 left",
+// "Empty around 18:00", "Measuring…" or ""
 function timeText(c, charging) {
     if (!c)
         return "";
+    if (_emptyAround(c, charging))
+        return _emptyAround(c, charging);
     const time = formatMinutes(charging ? c.minutesToFull : c.minutesLeft);
     if (time)
         return approxMark(c) + time + (charging ? " to full" : " left");
@@ -190,12 +210,15 @@ function levelText(level, c, charging) {
         const full = c ? formatMinutes(c.minutesToFull) : "";
         return level + "%" + (full ? "  •  Full in " + approxMark(c) + full : "  •  Measuring speed...");
     }
+    if (_emptyAround(c, charging))
+        return level + "%  •  " + _emptyAround(c, charging);
     const left = c ? formatMinutes(c.minutesLeft) : "";
     return level + "%" + (left ? "  •  " + approxMark(c) + left + " left" : "");
 }
 
 // The stat tiles: READY AT, POWER or SPEED, CHARGING FOR while charging;
-// EMPTY AT and DRAIN while draining; HEALTH whenever it is known
+// EMPTY AT (TIME LEFT when the line already says the hour) and DRAIN while
+// draining; HEALTH whenever it is known
 function statItems(c, charging, now) {
     if (!c)
         return [];
@@ -210,7 +233,9 @@ function statItems(c, charging, now) {
             tile("SPEED", c.ratePerHour > 0 ? "+" + Math.round(c.ratePerHour) + " %/h" : "—");
         tile(c.gained > 0 ? "+" + c.gained + "% IN" : "CHARGING FOR", c.since > 0 ? (formatMinutes((now - c.since) / 60000) || "< 1 min") : "—");
     } else if (c.state !== "full") {
-        if (c.minutesLeft > 0)
+        if (c.source === "learned" && c.minutesLeft > 0)
+            tile("TIME LEFT", formatMinutes(c.minutesLeft));
+        else if (c.minutesLeft > 0)
             tile("EMPTY AT", approx + formatClock(now + c.minutesLeft * 60000));
         if (c.ratePerHour < 0)
             tile("DRAIN", Math.round(-c.ratePerHour) + " %/h");
@@ -230,6 +255,8 @@ function footnote(c, charging) {
         return "Estimated from level changes · refines as it charges";
     if (c.source === "rated")
         return "From the rated battery life · refines as it drains";
+    if (c.source === "learned")
+        return "From how long its last charges lasted";
     return c.source === "estimated" ? "Estimated from level changes" : "";
 }
 
