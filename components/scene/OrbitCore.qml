@@ -92,7 +92,8 @@ Item {
             }
         }
         border.width: 1
-        border.color: Theme.withAlpha(core.scene.night.primary, 0.4)
+        // Goes with the warmth: the cold disc's grey edge is translucent
+        border.color: Theme.withAlpha(core.scene.night.primary, 0.4 * (1 - core.cold))
     }
     // The cold core: the same disc in grey over the warm one, faded in as
     // Bluetooth goes off (only its opacity moves, no new gradient per frame)
