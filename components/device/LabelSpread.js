@@ -7,9 +7,9 @@
 // tests/labelSpread.test.js; OrbitPhysics runs it on each step the scene moves,
 // for two dozen labels at most (each one is checked against those before it).
 
-// px: a label leaves its place only past this much overlap, and goes back to
-// its own only with this much room; without the band it would flicker between
-// two places as the orbit turns
+// px: a label leaves its place only past this much overlap, and goes back to a
+// nearer one (its own first) only with this much room; without the band it
+// would flicker between two places as the orbit turns
 var STICKY = 4;
 // px kept between two labels, so that they do not touch
 var GAP = 2;
@@ -67,10 +67,13 @@ function spread(boxes, obstacles, bounds, last) {
         const was = before[box.key];
         let pick = null;
         if (was >= 0 && was < PLACES.length) {
-            const home = _at(box, 0, bounds);
-            if (was !== 0 && _score(home.r, placed, GAP + STICKY) === 0)
-                pick = home;
-            else {
+            // A nearer place with room to spare wins, home first; else it stays
+            for (let i = 0; i < was && !pick; i++) {
+                const c = _at(box, i, bounds);
+                if (_score(c.r, placed, GAP + STICKY) === 0)
+                    pick = c;
+            }
+            if (!pick) {
                 const kept = _at(box, was, bounds);
                 if (_score(kept.r, placed, GAP) <= STICKY)
                     pick = kept;

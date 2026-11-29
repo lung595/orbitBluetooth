@@ -53,6 +53,7 @@ const last = { "a": first[0].place, "b": first[1].place };
 eq("two names: the second one goes elsewhere", first[1].place !== 0, true);
 eq("hysteresis: a label keeps its place while its own is only just free", L.spread([box("a", 200, 100), box("b", 262, 100)], [], bounds, last)[1].place, first[1].place);
 eq("hysteresis: it goes back home once there is room", L.spread([box("a", 200, 100), box("b", 300, 100)], [], bounds, last)[1].place, 0);
+eq("hysteresis: pushed far out, it comes back to the nearest place with room", L.spread([box("a", 200, 100), box("b", 250, 100)], [], bounds, { "a": 0, "b": L.PLACES.length - 1 })[1].place, L.spread([box("a", 200, 100), box("b", 250, 100)], [], bounds, {})[1].place);
 eq("hysteresis: it keeps its own place with a touch of overlap (up to 4 px)", L.spread([box("a", 200, 100), box("b", 258, 100)], [], bounds, { "a": 0, "b": 0 })[1].place, 0);
 eq("hysteresis: more than that and it moves", L.spread([box("a", 200, 100), box("b", 250, 100)], [], bounds, { "a": 0, "b": 0 })[1].place !== 0, true);
 
