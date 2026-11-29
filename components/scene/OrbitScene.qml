@@ -171,7 +171,7 @@ OrbitState {
         Qt.callLater(ancSyncViews);   // bodies exist once the model is filled
     }
     Component.onDestruction: {
-        stopScan();
+        discovery.stop();
         anc.endViews();
     }
 
@@ -185,7 +185,7 @@ OrbitState {
         discovery.start();
     }
     function stopScan() {
-        discovery.stop();
+        discovery.userStop();
     }
 
     // The scan waves' stamps (OrbitState). Only waves that really flew finish

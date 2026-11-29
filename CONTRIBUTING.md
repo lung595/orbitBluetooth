@@ -119,6 +119,7 @@ orbitBluetooth/
 │   │   ├── OrbitChrome.qml, ScanChip.qml, AdapterNotice.qml, OrbitNote.qml  # what floats above the world: scan chip (count, arc, stop), Bluetooth off, notes
 │   │   ├── OrbitOnOff.qml, OnOff.js, OffGhosts.qml  # Bluetooth's power: turn(), the implosion and the big bang on the effects clock (OnOff.js pure, tested), the paired devices' ghosts while off
 │   │   ├── CoreHold.qml, Hold.js, RingKnob.qml, Knob.js  # switching Bluetooth: the core's one-second hold, the ring turned like a radio knob (Hold.js and Knob.js pure, tested)
+│   │   ├── ScanStop.js          # whether the user stopped the scan, shared by every view (one BlueZ client for the whole shell): another view still open takes over a scan one stops, never one the user stopped (`tests/qml/discovery.test.qml`)
 │   │   ├── OrbitMenu.qml, MenuEntries.js  # the right-click menu: the QML gathers the facts and draws, MenuEntries.js (pure, tested) decides the entries, their order and hairlines; `addDevices()` opens the group chooser on its own
 │   │   ├── OrbitTogether.qml    # Listen together in the scene: the drop, the notes, leave and stop
 │   │   ├── GroupChooser.qml, GroupRow.qml  # the *Create a group…* checklist (created by the menu only while it is open) and its rows
