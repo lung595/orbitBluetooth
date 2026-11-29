@@ -13,7 +13,8 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 - [Earbuds: the trio](#earbuds-the-trio)
 - [Hiding devices: the black hole](#hiding-devices-the-black-hole)
 - [Noise control](#noise-control) · [Pause when you take the headset off](#pause-when-you-take-the-headset-off) · [How long a conversation lasts](#how-long-a-conversation-lasts)
-- [Charging and battery](#charging-and-battery) · [Battery arc colours](#battery-arc-colours) · [Charging beam](#charging-beam)
+- [Charging and battery](#charging-and-battery) · [When it runs out](#when-it-runs-out) · [Battery history](#battery-history) · [Battery arc colours](#battery-arc-colours) · [Charging beam](#charging-beam)
+- [Notifications](#notifications)
 - [New devices](#new-devices)
 - [Pairing safety](#pairing-safety)
 - [Device icons](#device-icons)
@@ -605,6 +606,20 @@ When not charging, the readout shows the time left and the tiles switch to **EMP
 1. **Reported by the device.** Headsets with noise control report their charging state through the helper. Devices with a kernel battery driver (game controllers, Logitech peripherals…) publish it through UPower, matched to their Bluetooth address via `HID_UNIQ` in sysfs.
 2. **Estimated from level changes.** Otherwise charging is inferred from a rising level, accounting for the usual slowdown past 80 %. Estimates are shown with `≈`, appear after a few minutes and refine over time.
 
+### When it runs out
+
+Off the charger, the card tells when the battery should be empty, for example `60%  •  Empty around 18:40`, and its tile reads **TIME LEFT**. The clock time comes from the device's own past: once Orbit has measured three of its discharges (each one at least 30 minutes long and 5 points deep), it divides by how long they lasted, and the footnote says *From how long its last charges lasted*. Only a time the device reports itself (through UPower) comes first.
+
+Until then the card falls back on what it had: the drop measured during this connection, or the usual battery life of that kind of device, both shown with `≈`.
+
+### Battery history
+
+Orbit remembers each device's discharges. A discharge starts at the first level read while the device runs on its battery, and ends when it charges, disconnects, or gives no level for 48 hours. **Settings → Battery → Battery history** draws the last 7 days of each device: one line from the level each discharge started at to the level it ended at, with *Lasts about 30 h on a full charge* once three are measured (*Learning: 1 of 3 discharges measured* before).
+
+- **One writer.** Only the shell's background part (the daemon) keeps the history, and it writes once per finished discharge, with no timer. The settings and the cards only read what it publishes.
+- **What is kept** is in [Privacy](#privacy): no name, no address.
+- **Earbuds whose level only the noise-control helper reads** (BlueZ and UPower give none) get no history, no *Empty around* and no low-battery warning.
+
 ### Battery arc colours
 
 The arc around a connected device's disc tells the level at a glance by its color, which drifts with the level between three colors of your theme, and never takes the color of the group's [volume gauge](#the-volume-at-the-center) (your theme's primary):
@@ -656,6 +671,21 @@ Each clip shows the style moving, as its still frame under Reduce motion, and wi
 - **A value Orbit does not know** (a typo, a style from a newer version) is Filament.
 - **From the command line**: `dms ipc call orbitBluetooth beamStyle pulse` (or `filament`, `chain`, `horizon`) tries a style until the shell restarts, in memory only, nothing is saved; `beamStyle reset` gives the setting back.
 
+## Notifications
+
+Orbit tells a few things through DMS's own notifications, always without a sound:
+
+| Notice | When | In the notification center |
+| --- | --- | --- |
+| *WH-1000XM6*: Connected / Disconnected | A device's link changed, then held still 2 seconds | No: it shows, then goes |
+| *WH-1000XM6*: Battery low: 15 % left | A device that runs on its battery reaches the warning level | Yes, so you still see it after a break |
+
+- **Settings → Battery**: **Connection popups** (on by default) turns the first kind off; **Low battery warning** is *Off*, 10, 15 (default), 20 or 30 %.
+- **Once per discharge.** The warning comes once, however the level wavers around the threshold. A charge gives it back, and so does a level 5 points above the threshold (earbuds charged in their case never say they charge). A shell restart in the middle of a discharge may warn once more.
+- **Do not disturb** drops the connection notices and holds the warning: it comes when Do not disturb ends, if the device is still low.
+- **No notice** for a hidden device, for the devices already connected when the shell starts, for every device leaving when you turn Bluetooth off, or for a link that flaps: it is told once it settles, and only if it ended in another state.
+- **One of each**, whatever surfaces are open: only the daemon sends them, through `dms notify`. The device name is in the title only. Orbit needs DMS 2.0 or newer for this.
+
 ## New devices
 
 Put new headphones, earbuds or a speaker in pairing mode while an Orbit view is open and scanning: when it shows up, a small card at the bottom of the view shows the icon Orbit guesses for it and says *… can be paired* with a **Connect** button. **Connect** pairs and connects it, with the same checks as dragging it into the orbit (see [Pairing safety](#pairing-safety)). The card goes away by itself after 12 s, or as soon as you open a detail card or drag a device.
@@ -699,7 +729,7 @@ Orbit keeps its night sky in every theme. With a light DMS theme, devices turn i
 | ![White devices on the night sky](../screenshots/light.png) | ![Soft off-white detail card](../screenshots/light-detail.png) |
 
 ## Settings
-A search field on top, the categories down the left (**Getting started**, **Orbit**, **Scanning**, **Headphones**, **Volume**, **Audio details**, **Sounds**, **Desktop**, **Look**, **Reset & help**), one open at a time, see [Find a setting](#find-a-setting).
+A search field on top, the categories down the left (**Getting started**, **Orbit**, **Scanning**, **Headphones**, **Battery**, **Volume**, **Audio details**, **Sounds**, **Desktop**, **Look**, **Reset & help**), one open at a time, see [Find a setting](#find-a-setting).
 
 ### Getting started
 
@@ -800,7 +830,9 @@ The CPU figure is the whole shell (DMS and every plugin), not Orbit's share.
 - **Codec and ring**: a headset's codec changes only when you click one on its card (`pactl set-card-profile`); WirePlumber remembers that choice for the headset, and *Auto* gives it back to the headset and PipeWire. The bell plays a sound shipped with Orbit through `pw-play`, to the headset only.
 - **One helper process**: the noise-control helper opens a local Bluetooth socket to your headset and nothing else, only while needed: while a card is open, or, with [Pause when you take the headset off](#pause-when-you-take-the-headset-off) on, for as long as a Sony headset with a wearing sensor is connected. That option reads and pauses your media players through MPRIS on the local D-Bus; it keeps nothing and sends nothing. `ORBIT_ANC_DEBUG=1` prints its raw packets on stderr; nothing is logged to a file (but a shell started as a systemd service sends stderr to the journal, so leave it unset there). The headset's address and name reach the helper through its environment, not its command line, which every user can read.
 - **The anonymous report** is built in memory only when you ask for it ([Report a problem](#report-a-problem)); the 200 last events vanish with the shell and nothing is written to disk.
-- **Nothing written to disk by Orbit**: connection times and battery history live in memory for the session.
+- **Battery history**: the only file Orbit writes, `~/.cache/orbitBluetooth/battery/history.json` (yours only: mode 0600). Per device it holds a salted short hash (no name, no address) and, for each discharge, when it started and ended and the levels at both ends: at most 200 per device and 64 devices, none older than a year. It never leaves your computer, and uninstalling Orbit erases it. To erase it by hand, delete that file while the shell is stopped. [More](#battery-history)
+- **Notifications** go to DMS's notification center on your computer, through `dms notify`; Orbit keeps nothing of them. [More](#notifications)
+- **Nothing else written to disk by Orbit**: connection times live in memory for the session.
 - **Files read**: only the sysfs `uevent` of kernel batteries, once each.
 - **Settings** (choices, custom icons, favourites, hidden devices, learned groups) are stored by DMS with your other plugin settings.
 - **Device names** you set are stored by BlueZ, like any Bluetooth alias.

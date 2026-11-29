@@ -17,7 +17,7 @@ Drag a device to the center to connect it, pull it away to disconnect it.
 
 | Dependency | Version | Needed for |
 | --- | --- | --- |
-| DankMaterialShell | 1.6.0 or newer | Everything |
+| DankMaterialShell | 2.0.0 or newer | Everything |
 | BlueZ | Any recent version, adapter powered on | Everything |
 | UPower | Any | *Optional*: real charging states |
 | PipeWire | Any (WirePlumber 0.5+) | *Optional*: the two volumes of audio devices and Listen together (the stock `pipewire` and WirePlumber's `wpexec`; `cava` for the picture of the sound). pipewire-utils is not needed; with it, the audio details also show the quantum and the card's bell can make a headset ring (`pw-play`) |
@@ -90,6 +90,8 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 - **Suggested groups**: when the sound goes to a wired output while a Bluetooth device is connected (or the other way round), a dotted *ghost planet* proposes a group; one click makes it real, a right-click turns it down until the shell restarts ([more](docs/GUIDE.md#suggested-groups)). It is the group you listen to most (Orbit learns it, [more](docs/GUIDE.md#learn-my-groups)), else a pair.
 - **What really plays**: a short line under the device name, for example *Bluetooth · LDAC · 96 kHz · 24 bit*, and a button that unfolds the rest: channels, profile, the codec's bit rate, latency and the audio quantum, each only when it can be honestly read.
 - **Live charging**: energy beam (four styles to choose from: Pulse, Filament, Chain, Horizon), time to full, charge speed, session chart. The battery arc's color follows the level, from red through amber to green, with a color of its own while charging, shared by the beam and the earbuds' bolt (a small bolt rides the arc in themes with no such color, like Blue and Cyan) ([more](docs/GUIDE.md#battery-arc-colours)).
+- **Battery history**: Orbit remembers each device's discharges, draws its last 7 days in *Settings → Battery*, and the card says when it runs out (*Empty around 18:40*) from how long its own last charges lasted ([more](docs/GUIDE.md#battery-history)).
+- **Notifications**: a silent popup when a device connects or disconnects, and a low-battery warning once per discharge (15 % by default) that waits for the end of Do not disturb ([more](docs/GUIDE.md#notifications)).
 - **Earbuds trio**: the case and both buds in their own mini orbit, each with its battery.
 - **The detail card**: switch a headset's codec (*Auto*, SBC, AAC, LDAC...) in one click and the players resume by themselves; ring a headset to find it by ear; star a device and Orbit connects it when Bluetooth turns on; the tech details fold away until clicked; a pencil shows where to rename; pull the card down to close it ([more](docs/GUIDE.md#the-detail-card)).
 - **Noise control** for 13 headphone brands (Sony, Apple, Samsung, Bose, Huawei…).
@@ -138,7 +140,7 @@ In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow
 
 ## Settings
 
-**Settings → Plugins → Orbit Bluetooth**, a search field on top and the categories down the left (Getting started, Orbit, Scanning, Headphones, Volume, Audio details, Sounds, Desktop, Look, Reset & help), one open at a time. Type to filter the page in place (names, help lines and synonyms, a typo is forgiven); **Esc** gives the page back, **Ctrl+F** or **/** goes to the field, **Enter** opens the best match and lights it. A setting with a real battery cost carries a pill under it (*High battery use*, *Some battery use* or *Light on battery*) and one line saying why; options marked ⚡ below are the ones that have one.
+**Settings → Plugins → Orbit Bluetooth**, a search field on top and the categories down the left (Getting started, Orbit, Scanning, Headphones, Battery, Volume, Audio details, Sounds, Desktop, Look, Reset & help), one open at a time. Type to filter the page in place (names, help lines and synonyms, a typo is forgiven); **Esc** gives the page back, **Ctrl+F** or **/** goes to the field, **Enter** opens the best match and lights it. A setting with a real battery cost carries a pill under it (*High battery use*, *Some battery use* or *Light on battery*) and one line saying why; options marked ⚡ below are the ones that have one.
 
 | Section | Setting | Default |
 | --- | --- | --- |
@@ -157,6 +159,9 @@ In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow
 | | Turn off conversation awareness on disconnect | On |
 | | Pause when you take the headset off (Sony with a wearing sensor; keeps a control connection open, [more](docs/GUIDE.md#pause-when-you-take-the-headset-off)) | On |
 | | Engine: *On demand* or *Always connected* ⚡ | On demand |
+| Battery | Low battery warning: Off, 10, 15, 20 or 30 % (a silent notification, once per discharge, [more](docs/GUIDE.md#notifications)) | 15 % |
+| | Connection popups (silent) | On |
+| | Battery history: the last 7 days of each device ([more](docs/GUIDE.md#battery-history)) | — |
 | Volume | Separate PC volume (the device's level and this PC's, [more](docs/GUIDE.md#separate-pc-volume)) | On |
 | | Steps: *Smart* or *Fixed* ([more](docs/GUIDE.md#smart-volume-steps)) / Speed-up / Step | Smart / Balanced / 5 % |
 | | Volume keys: *Use smart steps* or *Give back to DMS* (niri, [more](docs/GUIDE.md#volume-keys)) | DMS's |
@@ -244,7 +249,7 @@ Some Sony headsets do not report charging, or drop Bluetooth while charging: thi
 ## Privacy
 
 - **Safe pairing.** A new device is only trusted once Orbit has checked it is what it looks like; headphones that can also send key presses (for their buttons) are paired only if you say so. [More](docs/GUIDE.md#pairing-safety)
-- **No telemetry.** Connection times and battery history stay in memory; settings, the hidden list (Bluetooth devices and wired outputs: an address or node name and the name it had, at most 64), whether its section is left open or folded and the learned groups are stored by DMS with Orbit's own settings.
+- **No telemetry.** Connection times stay in memory; the battery history is the only file Orbit writes, with salted hashes and levels but no name or address ([more](docs/GUIDE.md#privacy)); settings, the hidden list (Bluetooth devices and wired outputs: an address or node name and the name it had, at most 64), whether its section is left open or folded and the learned groups are stored by DMS with Orbit's own settings.
 - **Noise control**: a small helper talks to your headset over a local Bluetooth socket, only while needed. With **Pause when you take the headset off** on, that connection stays open while a Sony headset with a wearing sensor is connected; Orbit pauses and resumes your players through MPRIS on the local D-Bus, keeps nothing and sends nothing; to the headset it sends one message when the connection opens, the request to log its wearing events.
 - **Two volumes**: talk to the local sound server (PipeWire) only; the picture of the sound is read locally with `cava` or with PipeWire's own peak meter.
 - **Listen together**: one small local sound process (`pipewire` running PipeWire's own loopback module) per output beyond the first, only while a group listens; it talks to PipeWire only, saves no session, no device list and no address (what it learns is the next line), logs nothing, and ends with the shell. Wired outputs are listed with `pactl list sinks` only when something asks (the *Create a group…* list, the suggested group) and kept in memory; a wired member's name is kept in memory for the session, and the groups you turn down are remembered in memory only, until the shell ends. The **Wired delay** nudge is one number in Orbit's own settings. Nothing is sent. [More](docs/GUIDE.md#listen-together)
