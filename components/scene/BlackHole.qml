@@ -79,6 +79,26 @@ Item {
         }
     }
 
+    // Dust falling in while it holds devices: three grains placed from spin
+    // alone, which step() only advances while awake, so they cost a binding
+    // and stop with the scene; no model at all when off
+    Repeater {
+        model: hole.scene.motion && hole.count > 0 ? 3 : 0
+        Rectangle {
+            required property int index
+            readonly property real u: (hole.spin * 0.08 + index / 3) % 1
+            readonly property real angle: hole.spin * 1.2 + index * 2.1 + 4 * u * u
+            readonly property real dist: hole.lensRadius * (1 - u)
+            x: hole.width / 2 + Math.cos(angle) * dist - width / 2
+            y: hole.height / 2 + Math.sin(angle) * dist - height / 2
+            width: 1.2
+            height: 1.2
+            radius: 0.6
+            color: hole.night.tertiary
+            opacity: 0.35 * u * (1 - u) * 4
+        }
+    }
+
     // Name + how many devices it holds
     LabelGlow {
         x: holeName.x + holeName.width / 2 - width / 2
