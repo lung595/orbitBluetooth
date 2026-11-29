@@ -38,7 +38,7 @@ var CATEGORIES = [
     { "id": "headphones", "icon": "headphones", "name": "Headphones", "help": "Noise control and the wearing sensor" },
     { "id": "volume", "icon": "volume_up", "name": "Volume", "help": "Levels, steps and keys" },
     { "id": "audio", "icon": "info", "name": "Audio details", "help": "What the output is, read from PipeWire" },
-    { "id": "sounds", "icon": "graphic_eq", "name": "Sounds", "help": "Snap, connect and disconnect" },
+    { "id": "sounds", "icon": "graphic_eq", "name": "Sounds", "help": "Snap, connect, disconnect and scan" },
     { "id": "desktop", "icon": "desktop_windows", "name": "Desktop", "help": "The desktop widget" },
     { "id": "look", "icon": "palette", "name": "Look", "help": "Black hole, stars and images" },
     { "id": "reset", "icon": "restart_alt", "name": "Reset & help", "help": "Put things back, report a problem" }
@@ -86,7 +86,7 @@ var ENTRIES = [
          FACTS.map(f => _entry("factMore_" + f[0], "audio", f[1] + ": more info", "Shown when the info button unfolds the card", ["audio details", "more", "detail", "pipewire"].concat(f[2]))),
          [
     // --- sounds ----------------------------------------------------------------
-    _entry("sounds", "sounds", "Sounds", "On snap, connect and disconnect", ["sound", "audio", "effects", "mute", "silent", "noise", "beep", "click"]),
+    _entry("sounds", "sounds", "Sounds", "On snap, connect, disconnect and when a scan finds a device", ["sound", "audio", "effects", "mute", "silent", "noise", "beep", "click", "ping"]),
     _entry("soundVolume", "sounds", "Volume", "How loud the sounds are", ["sound", "loudness", "level", "quiet"]),
 
     // --- desktop ---------------------------------------------------------------

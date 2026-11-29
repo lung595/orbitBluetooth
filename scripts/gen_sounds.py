@@ -71,3 +71,9 @@ b = empty(0.3)
 tone(392.0, 0.12, 0.0, b, gain=0.6, decay=26, bell=0.08)
 tone(349.2, 0.16, 0.11, b, gain=0.6, decay=22, bell=0.08)
 write("error.wav", b, peak=0.26)
+
+# Ping: one soft, round sonar note when a scan wave finds a device (A5, slow
+# decay, almost no bell), quieter than the rest: it comes back every 1.3 s.
+b = empty(0.8)
+tone(880.0, 0.75, 0.0, b, gain=0.5, attack=0.006, decay=6.0, bell=0.06)
+write("ping.wav", b, peak=0.16)
