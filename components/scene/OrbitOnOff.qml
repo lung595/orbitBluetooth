@@ -11,7 +11,9 @@ import "OnOff.js" as OnOff
 // curve on it, and the physics keeps stepping until it is over. With Reduce
 // motion, or while nobody sees the scene, nothing plays: the scene snaps.
 // BlueZ can refuse (rfkill, airplane mode): then the state never changes, so
-// nothing plays and nothing waits for it, and after 3 s a note says why.
+// nothing plays and nothing waits for it, and after 3 s a note says why. An
+// adapter that comes or goes (a login, a reload, a dongle) is no switch either:
+// its state loading or leaving snaps too.
 Item {
     id: onOff
     required property var scene
@@ -40,10 +42,33 @@ Item {
     onSeenChanged: if (!seen)
         _phase = ""
 
+    // The adapter as last seen, and since when (ms): Quickshell shows a new one
+    // before its state is read, so `enabled` can flip just after it appears.
+    // shortcut: a switch from elsewhere within 2 s of a new adapter (or of the
+    // scene's creation) snaps instead of playing; upgrade to BlueZ's PowerState
+    // transitions if Quickshell exposes them reliably.
+    property var _adapter: null
+    property real _since: 0
+    readonly property var adapter: BluetoothService.adapter
+    onAdapterChanged: _fresh()
+    Component.onCompleted: _fresh()
+
+    // The adapter is new or gone: a change of state is it loading or leaving
+    function _fresh() {
+        const a = BluetoothService.adapter;
+        if (a !== _adapter) {
+            _adapter = a;
+            _since = Date.now();
+        }
+        return !BluetoothService.available || Date.now() - _since < 2000;
+    }
+
     // Asks BlueZ to switch the adapter; the scene follows once it has
     function turn(on) {
         if (!BluetoothService.available || on === scene.btOn)
             return;
+        // Asked from here: the answer is a switch, however new the adapter
+        _since = 0;
         BluetoothService.setBluetoothEnabled(on);
         if (on)
             stillOff.restart();
@@ -54,7 +79,7 @@ Item {
         if (on)
             stillOff.stop();
         at = scene.fxTime;
-        _phase = OnOff.phaseFor(on, scene.motion, seen);
+        _phase = _fresh() ? "" : OnOff.phaseFor(on, scene.motion, seen);
         // The bang's wave on the ring plane (none with Reduce motion: emitWave checks)
         if (_phase === "bang")
             scene.emitWave(true);

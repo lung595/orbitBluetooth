@@ -9,6 +9,7 @@ import "mock/Devices.js" as Devices
 // the implosion and the big bang play when the adapter really changes state,
 // end on their own, keep the steps coming meanwhile, and snap with Reduce
 // motion or once the scene is hidden. A refused "Turn on" says why after 3 s.
+// An adapter that comes or goes (a login, a dongle) plays nothing.
 // Made-up devices. Run with tests/qml/run.sh.
 Item {
     id: h
@@ -32,6 +33,11 @@ Item {
 
     Tally {
         id: tally
+    }
+    // A dongle plugged in later
+    QtObject {
+        id: dongle
+        property bool discovering: false
     }
     // The scene settled while a one-shot was playing (its clock would stop)
     property bool settledWhileBusy: false
@@ -125,12 +131,42 @@ Item {
             }
         },
         {
-            "then": 0,
+            "then": 2100,
             "run": () => {
                 BluetoothService.log = [];
                 BluetoothService.available = false;
                 scene.onOff.turn(true);
                 tally.check("no adapter: nothing is asked", BluetoothService.log, []);
+                // A dongle plugged in: Quickshell shows it first, then reads it is on
+                SettingsData.reduceMotion = false;
+                BluetoothService.adapter = dongle;
+                BluetoothService.available = true;
+                BluetoothService.enabled = true;
+                tally.check("a new adapter coming up on is no switch: no big bang", [scene.onOff.phase, scene.onOff.busy], ["", false]);
+            }
+        },
+        {
+            "then": 1600,
+            "run": () => {
+                BluetoothService.enabled = false;
+                tally.check("2 s on, the same adapter switched off elsewhere implodes", scene.onOff.phase, "implode");
+            }
+        },
+        {
+            "then": 1600,
+            "run": () => {
+                BluetoothService.enabled = true;
+                tally.check("and bangs back on", scene.onOff.phase, "bang");
+            }
+        },
+        {
+            "then": 0,
+            "run": () => {
+                // Unplugged while on
+                BluetoothService.adapter = null;
+                BluetoothService.available = false;
+                BluetoothService.enabled = false;
+                tally.check("the adapter gone is no switch: no implosion", [scene.onOff.phase, scene.onOff.busy], ["", false]);
             }
         }
     ]
