@@ -70,8 +70,17 @@ Item {
     function reach(b) {
         return Math.hypot((b.px - scene.cx) / scene.rx, (b.py - scene.cy) / scene.ry);
     }
-    // Where each watched body was put when it first showed
+    // Its angle around the center, on the ring's ellipse
+    function angle(b) {
+        return Math.atan2((b.py - scene.cy) / scene.ry, (b.px - scene.cx) / scene.rx);
+    }
+    // How far apart two angles are, in radians (0..π)
+    function apart(a, b) {
+        return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+    }
+    // Where each watched body was put when it first showed, and at what angle
     property var spawnedAt: ({})
+    property var spawnAngle: ({})
     property var watched: null
     Connections {
         target: h.watched
@@ -79,6 +88,7 @@ Item {
             const next = Object.assign({}, h.spawnedAt);
             next[h.watched.address] = h.reach(h.watched);
             h.spawnedAt = next;
+            h.spawnAngle[h.watched.address] = h.angle(h.watched);
         }
     }
     function add(device) {
@@ -125,6 +135,7 @@ Item {
             "run": () => {
                 const b = h.body(h.buds);
                 tally.check("about 2 s later it has come in", h.reach(b) < 1.5, true);
+                tally.check("straight onto its place: it came in on that side", h.apart(h.spawnAngle[h.buds], h.angle(b)) < 0.35, true);
                 tally.check("and the tail is gone", h.part(b, "arrivalTail").visible, false);
                 tally.check("the dot is still on", h.part(b, "arrivalDot").visible, true);
             }

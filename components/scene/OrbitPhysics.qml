@@ -56,7 +56,8 @@ Item {
 
     // Places a body for its first frame: thrown out of the core by the big
     // bang, spat out of the black hole, or at its own spot just outside the belt
-    function _spawn(b, geo) {
+    // (`slotAngle`: where its belt slot is)
+    function _spawn(b, geo, slotAngle) {
         const from = scene.spawnFrom[b.address];
         if (scene.onOff.banging) {
             // It waits, unseen, for the burst; then its spring to its place
@@ -83,7 +84,9 @@ Item {
             // tell them apart by the device's first sighting if anyone minds
             const news = scene.offerPrimed && scene.discovering && !b.connected && !b.paired && !_shown[b.address];
             const far = news && scene.motion ? 2.2 : 1.25;
-            const a = b.homeHash * Math.PI * 2;
+            // A comet comes in on the ray of its own slot, so it falls straight
+            // onto it instead of crossing the view
+            const a = news ? slotAngle : b.homeHash * Math.PI * 2;
             b.px = geo.cx + Math.cos(a) * geo.rx * far;
             b.py = geo.cy + Math.sin(a) * geo.ry * far;
             if (news)
@@ -213,7 +216,7 @@ Item {
         let maxLag = 0;     // px, farthest any body is from where it should be
         for (const b of all) {
             if (!b.spawned) {
-                _spawn(b, geo);
+                _spawn(b, geo, Physics.beltAngle(outer.indexOf(b), outer.length, outerPhase, b.homeHash));
                 if (!b.spawned)
                     continue;
             }

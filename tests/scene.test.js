@@ -88,6 +88,7 @@ eq("a window without layout yet does not count", Cover.covered(spaces, [{ worksp
     eq("belt radius: stronger signal, closer (clamped)", [Physics.beltRadius(g, 0), Physics.beltRadius(g, 1), Physics.beltRadius(g, 5)].map(r), [1, 0.8, 0.8]);
     eq("belt slot without float: on the ellipse", (s => [r(s.x), r(s.y)])(Physics.beltSlot(g, 0, 2, 0, 0.5, 1, 0, 0)), [100, 90]);
     eq("float stays within its amplitude", Math.abs(Physics.beltSlot(g, 0, 2, 0, 0.5, 1, 3.7, 4).x - 100) <= 4, true);
+    eq("belt angle: the slot's own (the comet comes in along it)", r(Physics.beltAngle(0, 2, 0, 0.5)), r(Math.PI / 2));
 
     const b = { px: 0, py: 0, vx: 0, vy: 0 };
     for (let i = 0; i < 300; i++)
