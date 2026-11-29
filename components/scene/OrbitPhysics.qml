@@ -242,10 +242,13 @@ Item {
         // The comet is checked whenever the scene can be seen, not only while
         // awake: on the desktop, awake follows the pointer, and a connect
         // pending for up to 25 s froze mid-comet once the pointer left
-        if (s.active && s.visible && s.width > 0 && !s.screenAsleep && !s.covered)
+        if (s.active && s.visible && s.width > 0 && !s.screenAsleep && !s.covered) {
             for (const b of all)
                 if (b.phase === "connecting")
                     comet = true;
+            // After a stop, the scan waves in flight finish their trip, awake or not
+            fx = fx || (s.scanBusy && !s.discovering && s.motion);
+        }
         fx = fx || comet;
         const fast = comet || s.detailOpen || centre.travelling || ghost.fading;
         _fxFast = fast;

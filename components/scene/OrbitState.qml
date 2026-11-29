@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import "../common"
+import "ScanWave.js" as ScanWave
 
 // The scene's own state, as the base type of OrbitScene: what the host sets,
 // the geometry the size gives, the clocks, the black hole's state and the
@@ -69,6 +70,33 @@ Item {
     property real fxTime: 0
     // When the black hole last swallowed a shooting star (effects clock)
     property real holeFlashAt: -10
+    // The scan waves (ScanWave.js), on the effects clock: when discovery last
+    // started (waves are born at scanFrom + k * EVERY) and stopped.
+    // shortcut: a restart within LIFE (2.6 s) of a stop restarts the cadence
+    // and cuts the waves still in flight, upgrade if BlueZ toggles discovering mid-scan
+    property real scanFrom: -10
+    property real scanTo: -10
+    readonly property real scanUntil: discovering ? Infinity : scanTo
+    // A wave or an echo shows; with Reduce motion only the still sphere, while scanning
+    readonly property bool scanBusy: discovering || (motion && ScanWave.busy(fxTime, scanFrom, scanUntil))
+    // The fx time of the last wave that pinged: one ping per wave, from the
+    // first device it reaches (ScanEcho), never when nothing is around
+    property real scanPingAt: -10
+    function scanEcho(born) {
+        if (born > scanPingAt) {
+            scanPingAt = born;
+            sounds.play("ping");
+        }
+    }
+    onDiscoveringChanged: {
+        if (discovering)
+            scanFrom = fxTime;
+        else
+            scanTo = fxTime;
+        wake();
+    }
+    Component.onCompleted: if (discovering)
+        scanFrom = fxTime
     property real orbitTime: 0
     property bool settled: false
 
