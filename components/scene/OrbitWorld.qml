@@ -80,6 +80,18 @@ Item {
         return wiredRepeater.at(x, y);
     }
 
+    // A group member (BodyWheel, WiredPointer) or the gauge around the source
+    // (CentreRing) under this point: their wheel moves a volume, not the zoom
+    function wheelTaken(x, y) {
+        if ((bodyAt(x, y)?.role ?? "") !== "")
+            return true;
+        const r = ringLoader.item;
+        if (!r)
+            return false;
+        const p = r.mapFromItem(world, x, y);
+        return Math.hypot(p.x - r.width / 2, p.y - r.height / 2) <= r.radius + r.band;
+    }
+
     // The host's orbits and the waves thrown from them, drawn once in the
     // scene's own layout and carried (moved and scaled, nothing redrawn) to
     // where the sun is: its path and size come from the centre

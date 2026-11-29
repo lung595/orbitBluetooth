@@ -54,8 +54,12 @@ Item {
     readonly property real outerMinNorm: 0.8  // strongest signal
     readonly property real snapNorm: 0.7      // magnet engages inside this
     readonly property real detachNorm: Math.max(0.8, innerNorm + 0.1)   // pulling a connected device past this disconnects
-    readonly property real coreSize: Math.round(Math.min(width, height) * 0.17)
-    readonly property real bodySize: Math.round(Math.max(34, Math.min(width, height) * 0.135))
+    // The wheel's zoom on the sky (SkyZoom), 0.8 to 1.5: the planets and the
+    // core grow, and the orbits, made from bodySize, shrink to keep them in view.
+    // Never saved: it is back to 1 when the view closes (OrbitScene).
+    property real zoom: 1
+    readonly property real coreSize: Math.round(Math.min(width, height) * 0.17 * zoom)
+    readonly property real bodySize: Math.round(Math.max(34, Math.min(width, height) * 0.135) * zoom)
     // Too narrow for the orbit (a small screen, a narrow widget): a plain list instead (OrbitList)
     readonly property bool listMode: width > 0 && width < 260
 

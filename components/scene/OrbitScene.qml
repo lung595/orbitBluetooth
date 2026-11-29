@@ -123,8 +123,10 @@ OrbitState {
         refresh();
         discovery.update();
         ancSyncViews();
-        if (!active)
+        if (!active) {
             dismiss();
+            zoom = 1;
+        }
     }
     // A card or a menu has no room in the list
     onListModeChanged: if (listMode)
@@ -413,6 +415,16 @@ OrbitState {
     OrbitChrome {
         scene: orbitRoot
         bodyCount: devices.model.count
+    }
+
+    // The wheel: zoom on the sky, the volumes under it keep theirs
+    SkyZoom {
+        scene: orbitRoot
+        z: 28000
+    }
+    // Whether the wheel at this scene point belongs to something else than the sky
+    function wheelTaken(x, y) {
+        return listMode || cardOpen || menuOpen || !!dragBody || worldItem.wheelTaken(x, y);
     }
 
     // The volume radar of a listening group, over the sky and under the menu

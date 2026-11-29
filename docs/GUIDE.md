@@ -5,7 +5,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 ## Contents
 
 - [Widgets](#widgets)
-- [The orbit](#the-orbit) · [If it does not connect](#if-it-does-not-connect) · [If it does not disconnect](#if-it-does-not-disconnect) · [Bluetooth is off](#bluetooth-is-off)
+- [The orbit](#the-orbit) · [Keys and zoom](#keys-and-zoom) · [If it does not connect](#if-it-does-not-connect) · [If it does not disconnect](#if-it-does-not-disconnect) · [Bluetooth is off](#bluetooth-is-off)
 - [The detail card](#the-detail-card)
 - [Long press](#long-press)
 - [The two volumes](#the-two-volumes) · [Separate PC volume](#separate-pc-volume) · [Visualizer](#visualizer) · [Smart volume steps](#smart-volume-steps) · [Volume keys](#volume-keys) · [Volume keys with a group](#volume-keys-with-a-group) · [What really plays](#what-really-plays)
@@ -73,6 +73,10 @@ Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays 
 4. Release. They pair and connect: the tether draws out from the center, the lock ring closes as it lands, and they settle on the inner ring with their battery arc. A disconnection pulls the tether back in.
 
 ![Dragging earbuds toward the center: magnet snap, connecting, connected](../screenshots/connect.gif)
+
+### Keys and zoom
+
+**Zoom.** Scroll over the sky to make the devices and this computer bigger or smaller (from 0.8 to 1.5 times); the orbits make room so nothing leaves the view. The zoom is not saved: the orbit opens at its normal size. Over a member of a Listen together group, over the gauge around the center, or with a card or a menu open, the wheel moves a volume as before. A scroll keeps doing what it started with until you pause for 0.3 s, so a zoom that passes over a planet never changes its volume.
 
 ### If it does not connect
 
