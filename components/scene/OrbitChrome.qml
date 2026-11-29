@@ -1,10 +1,10 @@
 import QtQuick
 import "../pairing"
 
-// What floats above the world: the contextual hint, the offer to connect a
-// new device, the scan chip, the note on what did not work and the notice
-// when Bluetooth is off. Each one only exists on screen while it has
-// something to say.
+// What floats above the world: the contextual hint, the keys' legend, the
+// offer to connect a new device, the scan chip, the note on what did not
+// work and the notice when Bluetooth is off. Each one only exists on screen
+// while it has something to say.
 Item {
     id: chrome
     required property var scene
@@ -13,8 +13,13 @@ Item {
     anchors.fill: parent
 
     OrbitHint {
+        id: hint
         scene: chrome.scene
         bodyCount: chrome.bodyCount
+    }
+    KeyLegend {
+        scene: chrome.scene
+        quiet: hint.live !== ""
     }
     OfferCard {
         scene: chrome.scene
