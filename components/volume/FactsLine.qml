@@ -22,6 +22,8 @@ Item {
     property bool expanded: source.unfolded
     // The details unfold above the line (over the scope's foot) or below it
     property bool up: false
+    // The ⓘ that unfolds them; the card has its own Details fold instead
+    property bool foldable: true
     // A click: the caller keeps itself open a while longer
     signal touched
 
@@ -92,7 +94,7 @@ Item {
             }
             DankIcon {
                 anchors.verticalCenter: parent.verticalCenter
-                visible: line.source.factsRows.length > 0
+                visible: line.foldable && line.source.factsRows.length > 0
                 name: "info"
                 size: 14
                 color: more.containsMouse || line.expanded ? line.ink : line.muted

@@ -28,5 +28,5 @@ BatteryCard {
     statusIcon: CardStatus.statusIcon(card.body, c)
     statusText: CardStatus.statusText(card.body, c, since, card.scene.now)
     detailText: CardStatus.detailText(card.body, c, level)
-    stats: card.ancShown ? [] : card.statItems
+    stats: card.ancShown || !card.detailsOpen ? [] : card.statItems
 }

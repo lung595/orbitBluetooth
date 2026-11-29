@@ -337,7 +337,9 @@ Window {
             if (facts)
                 facts._all = State.fakeSinks;
             const line = win.findNamed(win.contentItem, "factsLine");
-            if (line)
+            // The card's Details (its own fold), or the pop-up's info button
+            scene.detailsUnfolded = win.facts;
+            if (line && line.foldable)
                 line.source.unfolded = win.facts;
             graphTimer.start();
         }

@@ -37,6 +37,17 @@ Item {
     // control panel for headsets with ANC
     readonly property var statItems: body?.connected ? Charge.statItems(body.charge ?? null, body.charging, scene.now) : []
 
+    // The tech details (the facts' rows and the charge stats): folded until
+    // clicked, then kept for the session (OrbitState.detailsUnfolded)
+    readonly property bool detailsOpen: scene.detailsUnfolded
+    readonly property bool hasDetails: !picking && (statItems.length > 0 || (volumes.factsLine !== "" && volumes.factsRows.length > 0))
+    function toggleDetails() {
+        scene.detailsUnfolded = !scene.detailsUnfolded;
+        // Fresh figures for the rows, as the ⓘ reads them
+        if (scene.detailsUnfolded)
+            volumes.refreshFacts();
+    }
+
     implicitHeight: frameContent.implicitHeight + scene.focusOverlap + Theme.spacingL
 
     onBodyChanged: {
@@ -54,6 +65,7 @@ Item {
         address: card.body && card.body.connected ? card.body.address : ""
         seen: card.visible && card.scene.awake && !card.picking
         live: seen && !card.volumeFolded
+        detailsOpen: card.detailsOpen
     }
     // In the menus the volumes start as a thin line, so the card fits
     // without scrolling; a click unfolds the scope
@@ -111,8 +123,40 @@ Item {
                 width: parent.width
                 height: implicitHeight
                 source: volumes
+                foldable: false
                 ink: card.ink
                 muted: card.muted
+            }
+
+            Item {
+                visible: card.hasDetails
+                width: parent.width
+                height: 22
+                Row {
+                    id: detailsLabel
+                    anchors.centerIn: parent
+                    spacing: 2
+                    StyledText {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "Details"
+                        color: detailsArea.containsMouse ? card.ink : card.muted
+                        font.pixelSize: Theme.fontSizeSmall
+                    }
+                    DankIcon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: card.detailsOpen ? "expand_less" : "expand_more"
+                        size: 16
+                        color: detailsArea.containsMouse ? card.ink : card.muted
+                    }
+                }
+                MouseArea {
+                    id: detailsArea
+                    anchors.fill: detailsLabel
+                    anchors.margins: -4
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: card.toggleDetails()
+                }
             }
 
             // The headset's codecs (A2DP, two or more): the switch runs in the daemon
@@ -172,7 +216,7 @@ Item {
             StatTiles {
                 width: parent.width
                 topPadding: Theme.spacingS
-                stats: card.ancShown ? card.statItems : []
+                stats: card.ancShown && card.detailsOpen ? card.statItems : []
             }
 
             Loader {

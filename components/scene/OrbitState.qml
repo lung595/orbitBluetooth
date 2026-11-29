@@ -23,6 +23,7 @@ Item {
     property bool glass: false               // desktop: frameless, fades into the wallpaper
     property bool foldVolume: false          // menus: the card's two volumes start folded into a thin line
     property bool volumeUnfolded: false      // ...until clicked; kept while the shell runs, never saved
+    property bool detailsUnfolded: false     // the card's tech details, folded until clicked; same, never saved
     property real cornerRadius: 0            // rounded hosts (Control Center, popout)
     property var previewDevices: []          // fake device objects, for previews and tests
     readonly property alias prefs: prefsObj
