@@ -139,7 +139,8 @@ orbitBluetooth/
 │   │   └── EarbudsTrio.qml, EarbudArt.qml, Earbuds.js     # case + buds mini orbit
 │   ├── card/                    # the detail and hidden-devices cards
 │   │   ├── FocusCard.qml, PlanetControl.qml  # detail card (layout of its sections); focused glyph: click to mute, wheel for the volume
-│   │   ├── CardActions.qml, CardButton.qml, NameBox.qml  # corner buttons (back, look, connect, hide, forget), their round button, the name and its rename
+│   │   ├── CardActions.qml, CardButton.qml, NameBox.qml  # corner buttons (back, look, connect, ring, hide, forget), their round button (and why it is dimmed), the name and its rename
+│   │   ├── RingTone.qml         # "make it ring": `pw-play` of sounds/ring.wav on the headset's own output, no fallback
 │   │   ├── VolumeSection.qml, FoldButton.qml, GlyphPicker.qml  # the two volumes (strip or scope) and the button that folds them, the glyph grid
 │   │   ├── CodecSwitch.qml      # the headset's codec chips; the switch itself is volume/CodecSwitcher.qml in the daemon
 │   │   ├── BatteryCard.qml, CardBattery.qml, StatTiles.qml  # gauge, chart and READY AT / SPEED / HEALTH tiles; the card's own wiring of them

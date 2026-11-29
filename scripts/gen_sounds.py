@@ -77,3 +77,12 @@ write("error.wav", b, peak=0.26)
 b = empty(0.8)
 tone(880.0, 0.75, 0.0, b, gain=0.5, attack=0.006, decay=6.0, bell=0.06)
 write("ping.wav", b, peak=0.16)
+
+# Ring: the card's "make it ring", to find a headset by ear. Two bright notes
+# (G6 -> C7) twice, about 1 s. The first 150 ms are silent: a Bluetooth output
+# that was idle wakes up on them and would cut the first note.
+b = empty(1.0)
+for at in (0.15, 0.55):
+    tone(1568.0, 0.3, at, b, gain=0.6, decay=12)
+    tone(2093.0, 0.4, at + 0.12, b, gain=0.6, decay=9)
+write("ring.wav", b, peak=0.45)

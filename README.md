@@ -20,7 +20,7 @@ Drag a device to the center to connect it, pull it away to disconnect it.
 | DankMaterialShell | 1.6.0 or newer | Everything |
 | BlueZ | Any recent version, adapter powered on | Everything |
 | UPower | Any | *Optional*: real charging states |
-| PipeWire | Any (WirePlumber 0.5+) | *Optional*: the two volumes of audio devices and Listen together (the stock `pipewire` and WirePlumber's `wpexec`; `cava` for the picture of the sound). pipewire-utils is not needed; with it, the audio details also show the quantum |
+| PipeWire | Any (WirePlumber 0.5+) | *Optional*: the two volumes of audio devices and Listen together (the stock `pipewire` and WirePlumber's `wpexec`; `cava` for the picture of the sound). pipewire-utils is not needed; with it, the audio details also show the quantum and the card's bell can make a headset ring (`pw-play`) |
 | Python 3 | Standard library only | *Optional*: headphone noise control |
 
 ### 1. Install

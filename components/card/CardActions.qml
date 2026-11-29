@@ -2,7 +2,7 @@ import QtQuick
 import qs.Common
 
 // The two rows of corner buttons on the detail card. Left: the card itself
-// (back, look); right: the device (connect, hide, forget). Two sides keep
+// (back, look); right: the device (connect, ring, hide, forget). Two sides keep
 // the header balanced around the glyph.
 Item {
     id: actions
@@ -10,6 +10,15 @@ Item {
     readonly property PaperColors paper: card.paper
 
     anchors.fill: parent
+    // Over the card's content: a button's reason opens over the name
+    z: 1
+
+    RingTone {
+        id: ringTone
+        route: actions.card.scene.audioRoute
+        address: actions.card.body && actions.card.body.connected ? actions.card.body.address : ""
+        volume: actions.card.scene.sounds.volume
+    }
 
     Row {
         x: Theme.spacingM
@@ -46,6 +55,16 @@ Item {
                 else
                     actions.card.scene.startConnect(actions.card.body);
             }
+        }
+        // Make it ring, to find it by ear
+        CardButton {
+            objectName: "ringButton" // found by the tests
+            paper: actions.paper
+            visible: !!ringTone.sink
+            icon: "notifications_active"
+            active: ringTone.ringing
+            reason: ringTone.reason
+            onClicked: ringTone.play()
         }
         // Into the black hole: gone from the orbit, still connected
         CardButton {

@@ -106,7 +106,8 @@ Click any device to open it: its glyph flies onto the card.
 - **Rename**: click the name of a paired device. <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels, an empty name restores the device's own name. The new name is the Bluetooth alias, so every app shows it; icon, noise control and battery estimates still follow the device's own name.
 - **Connection time and battery level.**
 - **Volume** of connected audio devices: the device's own level and this PC's, see [The two volumes](#the-two-volumes).
-- **Actions**: on the left, back and change icon (the card); on the right, connect or disconnect, hide, forget (asks twice) (the device).
+- **Actions**: on the left, back and change icon (the card); on the right, connect or disconnect, ring, hide, forget (asks twice) (the device).
+- **Ring** (the bell, while the device's sound output exists) plays a short two-note chime in the headset only, at the [sounds' volume](#settings), to find it by ear. It never plays on the speakers, even if the headset goes away meanwhile. While the headset's level or this PC's level for it is muted or under 10 %, the bell is dimmed and says why when you point at it. It needs `pw-play`, which comes with pipewire-utils; without it the bell says so. One short process per click, nothing at rest.
 - **Forget** unpairs the device (BlueZ removes it) and clears what Orbit kept about it (its icon choice), so it can be offered as new next time. Also in the right-click menu: **Forget**, then click again to confirm.
 - **Battery gauge, session chart and stats** (see [Charging and battery](#charging-and-battery)).
 - The **earbuds trio** and **noise control** when the device supports them.
