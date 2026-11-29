@@ -112,6 +112,9 @@ Item {
 
             readonly property bool guiding: !!world.scene.dragBody && !world.scene.dragBody.holding
             readonly property bool armedIn: guiding && world.scene.dragBody.armed
+            // At rest the ring is drawn in depth (the halves below); a drag's
+            // guide stays one even line
+            readonly property bool deep: !guiding
 
             Behavior on opacity {
                 NumberAnimation {
@@ -120,7 +123,7 @@ Item {
             }
 
             ShapePath {
-                strokeColor: innerRing.armedIn ? Theme.withAlpha(world.scene.night.primary, 0.85) : innerRing.guiding ? Theme.withAlpha(world.scene.night.primary, 0.45) : world.scene.night.ink(0.1)
+                strokeColor: innerRing.deep ? "transparent" : innerRing.armedIn ? Theme.withAlpha(world.scene.night.primary, 0.85) : innerRing.guiding ? Theme.withAlpha(world.scene.night.primary, 0.45) : world.scene.night.ink(0.1)
                 strokeWidth: innerRing.armedIn ? 1.8 : 1
                 fillColor: innerRing.armedIn ? Theme.withAlpha(world.scene.night.primary, 0.05) : "transparent"
                 PathAngleArc {
@@ -131,6 +134,63 @@ Item {
                     startAngle: 0
                     sweepAngle: 360
                 }
+            }
+
+            // The ring in depth: the near half (bottom, 0° to 180° clockwise)
+            // bright, the far half faint, and a middle step at each side so
+            // the planets seem to come round from behind. Laid out once, never
+            // animated: moving an arc re-tessellates it.
+            Shape {
+                anchors.fill: parent
+                visible: innerRing.deep
+                preferredRendererType: Shape.CurveRenderer
+
+                RingArc {
+                    orbit: world
+                    from: 12
+                    sweep: 156
+                    alpha: 0.16
+                }
+                RingArc {
+                    orbit: world
+                    from: 168
+                    sweep: 24
+                    alpha: 0.11
+                }
+                RingArc {
+                    orbit: world
+                    from: 192
+                    sweep: 156
+                    alpha: 0.06
+                }
+                RingArc {
+                    orbit: world
+                    from: 348
+                    sweep: 24
+                    alpha: 0.11
+                }
+            }
+        }
+
+        // A piece of the connected ring, for the ring in depth (an inline
+        // component does not see the file's ids: the world comes in)
+        component RingArc: ShapePath {
+            required property Item orbit
+            property real from
+            property real sweep
+            property real alpha
+            strokeColor: orbit.scene.night.ink(alpha)
+            strokeWidth: 1
+            fillColor: "transparent"
+            // Square caps would overlap the next piece into a brighter dot
+            capStyle: ShapePath.FlatCap
+            PathAngleArc {
+                centerX: orbit.scene.cx
+                centerY: orbit.centre.flat.ringCy
+                radiusX: orbit.scene.rx * orbit.scene.innerNorm
+                radiusY: orbit.centre.flat.ringRy
+                startAngle: from
+                sweepAngle: sweep
             }
         }
 

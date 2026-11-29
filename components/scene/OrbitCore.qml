@@ -19,6 +19,8 @@ Item {
     }
 
     readonly property var centre: core.scene.centre
+    // How many devices are connected (the map is new on every change)
+    readonly property int connected: Object.values(core.scene.deviceMap).filter(d => d?.connected).length
     x: centre.host.x - width / 2
     y: centre.host.y - height / 2
     width: core.scene.coreSize
@@ -56,19 +58,19 @@ Item {
         }
     }
 
-    Rectangle {
+    // One soft glow around the core: a notch brighter per connected device,
+    // breathing on the scene clock at its own slower pace. The gradient
+    // stays fixed and only the opacity moves, which is a node update and no
+    // new gradient (the core's own opacity carries a Behavior, so not there).
+    LabelGlow {
         anchors.centerIn: parent
-        width: parent.width * 1.9
-        height: width
-        radius: width / 2
-        color: Theme.withAlpha(core.scene.night.primary, core.scene.btOn ? 0.05 : 0.0)
-    }
-    Rectangle {
-        anchors.centerIn: parent
-        width: parent.width * 1.4
-        height: width
-        radius: width / 2
-        color: Theme.withAlpha(core.scene.night.primary, core.scene.btOn ? 0.08 : 0.02)
+        color: core.scene.night.primary
+        strength: 1
+        spanX: parent.width * 2.2
+        spanY: spanX
+        // The core hides the heart, so the strength is the alpha at its rim,
+        // where the gradient is at 0.59 of the heart (radius 0.5 of 1.1)
+        opacity: (core.scene.btOn ? 0.10 + 0.015 * Math.min(core.connected, 4) + (core.scene.motion ? 0.03 * Math.sin(core.scene.clock * 0.7) : 0) : 0.02) / 0.59
     }
     Rectangle {
         anchors.fill: parent
