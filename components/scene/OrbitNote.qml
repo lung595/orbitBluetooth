@@ -114,6 +114,9 @@ Rectangle {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
+                Accessible.role: Accessible.Button
+                Accessible.name: actionText.text
+                Accessible.onPressAction: note.act()
                 onClicked: note.act()
             }
         }

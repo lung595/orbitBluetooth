@@ -126,6 +126,7 @@ Item {
 
     // The planet's ring: a true ellipse tilted 22°, stroked once and left alone
     Shape {
+        Accessible.ignored: true
         visible: entry.on
         anchors.centerIn: body
         width: 42

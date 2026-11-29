@@ -19,6 +19,7 @@ Item {
     implicitHeight: 24
 
     Shape {
+        Accessible.ignored: true
         width: 24
         height: 24
         anchors.centerIn: parent

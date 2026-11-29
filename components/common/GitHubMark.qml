@@ -13,6 +13,7 @@ Item {
     height: size
 
     Shape {
+        Accessible.ignored: true
         // The path is drawn on a 98 x 96 grid; scaled to the asked size
         width: 98
         height: 96

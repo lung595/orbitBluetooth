@@ -7,6 +7,7 @@ import qs.Common
 // radial gradient (no layer, no shader), so moving it costs nothing.
 Shape {
     id: glow
+    Accessible.ignored: true
 
     property color color: Theme.primary
     property real strength: 0.2          // alpha at the heart of the glow

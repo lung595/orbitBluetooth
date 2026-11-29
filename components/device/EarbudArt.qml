@@ -43,6 +43,7 @@ Item {
         }
 
         Shape {
+            Accessible.ignored: true
             width: 100
             height: 100
             scale: art.width / 100

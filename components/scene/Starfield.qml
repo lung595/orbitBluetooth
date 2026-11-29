@@ -92,6 +92,7 @@ Item {
         model: Sky.nebulae(root.vignette)
         Shape {
             id: blob
+            Accessible.ignored: true
             required property var modelData
             required property int index
             readonly property color tone: modelData[3] === 2 ? root.tint2 : root.tint
@@ -156,6 +157,7 @@ Item {
     // The far plane: the small stars
     Canvas {
         id: canvas
+        Accessible.ignored: true
         anchors.fill: parent
         renderStrategy: Canvas.Cooperative
         onWidthChanged: requestPaint()
@@ -220,6 +222,7 @@ Item {
 
             Canvas {
                 id: nearCanvas
+                Accessible.ignored: true
                 anchors.fill: parent
                 renderStrategy: Canvas.Cooperative
                 onWidthChanged: requestPaint()

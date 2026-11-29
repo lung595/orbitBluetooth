@@ -46,6 +46,7 @@ Item {
 
         Shape {
             id: wedge
+            Accessible.ignored: true
             readonly property real r: fx.width / 2
             readonly property real len: fx.width * 2.4
             x: fx.width / 2

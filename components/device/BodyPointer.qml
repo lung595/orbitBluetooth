@@ -2,6 +2,7 @@ import QtQuick
 import "../scene/Physics.js" as Physics
 import "../scene/Hold.js" as Hold
 import "../scene"
+import "Spoken.js" as Spoken
 
 // A device's mouse: a short click focuses it, a drag past 5 px moves it
 // (the scene owns the drag), a right click or a press held 500 ms opens its
@@ -21,6 +22,12 @@ MouseArea {
     acceptedButtons: Qt.LeftButton | Qt.RightButton
     enabled: !pointer.body.leaving && !pointer.body.swallowing && !pointer.body.scene.cardOpen
     cursorShape: pointer.body.dragging ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+    // A screen reader's button per planet (DMS DButton pattern); pressing it opens the card
+    Accessible.role: Accessible.Button
+    Accessible.name: Spoken.device(pointer.body.name, pointer.body.connected, pointer.body.paired, pointer.body.battery, pointer.body.charging)
+    Accessible.description: "Opens its card"
+    Accessible.onPressAction: if (enabled)
+        pointer.body.scene.focusOn(pointer.body)
     // The disc itself: the square's corners belong to what lies behind
     containmentMask: QtObject {
         function contains(point: point): bool {

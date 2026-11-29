@@ -44,6 +44,7 @@ Item {
 
     // Small orbit through the three
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
@@ -161,6 +162,7 @@ Item {
 
         // Soft contact shadow on the orbit plane
         Shape {
+            Accessible.ignored: true
             anchors.horizontalCenter: parent.horizontalCenter
             y: trio.cy + piece.size * 0.44
             width: piece.size * 0.9

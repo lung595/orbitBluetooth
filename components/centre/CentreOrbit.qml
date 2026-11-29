@@ -34,6 +34,7 @@ Item {
 
     Shape {
         id: ellipse
+        Accessible.ignored: true
         // Carried and scaled with the group, which is where the copies orbit
         x: orbit.centre.group.x - width / 2
         y: orbit.centre.group.y - height / 2

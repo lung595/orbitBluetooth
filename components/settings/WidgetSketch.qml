@@ -245,6 +245,7 @@ Item {
     }
     Shape {
         id: pointer
+        Accessible.ignored: true
         readonly property real k: sketch.arrive
         x: sketch.move > 0 ? sketch.lerp(sketch.first.x, sketch.second.x, sketch.move) + sketch.drag : sketch.lerp(sketch.from.x, sketch.first.x, k)
         y: sketch.move > 0 ? sketch.lerp(sketch.first.y, sketch.second.y, sketch.move) : sketch.lerp(sketch.from.y, sketch.first.y, k)

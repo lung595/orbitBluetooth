@@ -96,6 +96,7 @@ Column {
 
             Canvas {
                 id: chart
+                Accessible.ignored: true
                 width: parent.width
                 height: 64
                 renderStrategy: Canvas.Cooperative

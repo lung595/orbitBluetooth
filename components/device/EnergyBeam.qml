@@ -11,6 +11,7 @@ import "BeamMotion.js" as Motion
 // no looping QML animation, which would redraw every shell window at the display rate.
 ShaderEffect {
     id: beam
+    Accessible.ignored: true
     readonly property NightColors night: NightColors {}
 
     property bool running: true

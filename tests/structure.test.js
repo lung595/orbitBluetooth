@@ -95,4 +95,22 @@ for (const path of qmlFiles("components").concat(list(".", ".qml"))) {
 }
 eq("the repeating Timers are found", timers >= 10, true);
 
+// A screen reader skips the drawn layers: every Canvas, Shape and ShaderEffect
+// says Accessible.ignored, so only the parts that do something are read out
+let layers = 0;
+for (const path of qmlFiles("components").concat(list(".", ".qml"))) {
+    const src = code(read(path));
+    for (const m of src.matchAll(/^\s*(Canvas|Shape|ShaderEffect) \{/gm)) {
+        let depth = 0, end = m.index + m[0].length - 1;
+        for (; end < src.length; end++) {
+            depth += src[end] === "{" ? 1 : src[end] === "}" ? -1 : 0;
+            if (depth === 0)
+                break;
+        }
+        eq(path + ": its " + m[1] + " is ignored by a screen reader", /Accessible\.ignored: true/.test(src.slice(m.index, end)), true);
+        layers++;
+    }
+}
+eq("the drawn layers are found", layers >= 40, true);
+
 done();

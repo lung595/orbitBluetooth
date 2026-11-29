@@ -5,6 +5,7 @@ import "../centre/Perspective.js" as Perspective
 import "../centre/Sun.js" as Sun
 import "../device"
 import "../device/DeviceCatalog.js" as Catalog
+import "../device/Spoken.js" as Spoken
 import "../common/Hidden.js" as Hidden
 
 // The "Hidden" planet: a small black hole parked in a corner of the scene.
@@ -58,6 +59,7 @@ Item {
     }
 
     ShaderEffect {
+        Accessible.ignored: true
         anchors.fill: parent
         readonly property var source: patch
         readonly property real sizePx: hole.width
@@ -193,6 +195,10 @@ Item {
         height: width
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+        Accessible.role: Accessible.Button
+        Accessible.name: Spoken.hidden(hole.count)
+        Accessible.description: "Opens the hidden devices"
+        Accessible.onPressAction: hole.clicked()
         onClicked: hole.clicked()
         onContainsMouseChanged: hole.scene.wake()
     }

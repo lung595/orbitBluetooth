@@ -13,12 +13,22 @@ Rectangle {
     // and the reason shows under it on hover (it opens leftwards: right-hand
     // buttons only)
     property string reason: ""
+    // What a screen reader says for it; a toggle also says whether it is on
+    property string label: ""
+    property bool toggle: false
     // Armed, a danger button wears the error colour, as the menu's entry does
     readonly property color tone: danger ? Theme.error : Theme.primary
     signal clicked
 
     width: 30
     height: 30
+    Accessible.role: Accessible.Button
+    Accessible.name: label
+    Accessible.description: reason
+    Accessible.checkable: toggle
+    Accessible.checked: toggle && active
+    Accessible.onPressAction: if (reason === "")
+        clicked()
     radius: 15
     color: area.containsMouse && reason === "" ? (danger ? Theme.withAlpha(Theme.error, 0.85) : btn.paper.fg(0.12)) : active ? Theme.withAlpha(btn.tone, 0.22) : btn.paper.fg(0.05)
     Behavior on color {

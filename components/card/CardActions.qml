@@ -28,11 +28,14 @@ Item {
         CardButton {
             paper: actions.paper
             icon: "arrow_back"
+            label: "Back"
             onClicked: actions.card.scene.clearFocus()
         }
         CardButton {
             paper: actions.paper
             icon: "palette"
+            label: "Colour"
+            toggle: true
             active: actions.card.picking
             onClicked: actions.card.picking = !actions.card.picking
         }
@@ -43,6 +46,8 @@ Item {
             paper: actions.paper
             visible: !!actions.card.device && (actions.card.body?.paired ?? false)
             icon: "star"
+            label: "Favourite"
+            toggle: true
             active: on
             onClicked: actions.card.scene.setFavourite(actions.card.body, !on)
         }
@@ -57,6 +62,7 @@ Item {
             paper: actions.paper
             visible: !!actions.card.device
             icon: actions.card.body?.phase === "connecting" ? "close" : actions.card.body?.connected ? "link_off" : "link"
+            label: actions.card.body?.phase === "connecting" ? "Cancel" : actions.card.body?.connected ? "Disconnect" : "Connect"
             onClicked: {
                 if (actions.card.body.phase === "connecting")
                     actions.card.scene.cancelConnect(actions.card.body);
@@ -72,6 +78,7 @@ Item {
             paper: actions.paper
             visible: !!ringTone.sink
             icon: "notifications_active"
+            label: "Ring"
             active: ringTone.ringing
             reason: ringTone.reason
             onClicked: ringTone.play()
@@ -80,12 +87,14 @@ Item {
         CardButton {
             paper: actions.paper
             icon: "visibility_off"
+            label: "Hide"
             onClicked: actions.card.scene.hideBody(actions.card.body)
         }
         CardButton {
             paper: actions.paper
             visible: actions.card.body?.paired ?? false
             icon: actions.card.confirmForget ? "delete_forever" : "delete"
+            label: actions.card.confirmForget ? "Forget, press again to confirm" : "Forget"
             danger: true
             active: actions.card.confirmForget
             onClicked: {

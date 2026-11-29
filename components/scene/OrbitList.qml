@@ -3,6 +3,7 @@ import qs.Common
 import qs.Widgets
 import "../device"
 import "../device/Battery.js" as Battery
+import "../device/Spoken.js" as Spoken
 
 // The orbit as a plain list, when the scene is too narrow for it (listMode,
 // under 260 px wide): each device's glyph, name and battery, and one button
@@ -49,12 +50,16 @@ Item {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         model: list.rows
+        Accessible.role: Accessible.List
+        Accessible.name: "Devices"
 
         delegate: Item {
             id: row
             required property var modelData
             readonly property var body: modelData
             readonly property bool busy: body.phase === "disconnecting"
+            Accessible.role: Accessible.ListItem
+            Accessible.name: Spoken.device(body.name, body.connected, body.paired, body.battery, body.charging)
             width: ListView.view.width
             height: Math.round(Theme.fontSizeSmall * 2.8)
 
@@ -113,7 +118,12 @@ Item {
                     enabled: !row.busy
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: {
+                    Accessible.role: Accessible.Button
+                    Accessible.name: action.text + " " + row.body.name
+                    Accessible.onPressAction: if (enabled)
+                        press.act()
+                    onClicked: act()
+                    function act() {
                         const b = row.body, s = list.scene;
                         if (b.phase === "connecting")
                             s.cancelConnect(b);

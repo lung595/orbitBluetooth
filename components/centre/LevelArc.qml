@@ -7,6 +7,7 @@ import QtQuick.Shapes
 // instead (LevelGauge).
 Shape {
     id: arc
+    Accessible.ignored: true
 
     // Radius of the track in px, the level 0..1 and the stroke width
     property real radius: 20

@@ -41,6 +41,7 @@ Item {
 
     // Back: the tint, on its own so only its opacity follows the growth
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         visible: !bubble.front
         opacity: bubble.tint
@@ -62,6 +63,7 @@ Item {
     // Back: the rim (a soap bubble's edge, brighter where it is seen edge-on)
     // and the far half of the equator, behind the core and the devices
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         visible: !bubble.front
         preferredRendererType: Shape.CurveRenderer
@@ -120,6 +122,7 @@ Item {
 
     // Front: the near half of the equator, over the core and the devices
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         visible: bubble.front
         preferredRendererType: Shape.CurveRenderer

@@ -136,6 +136,7 @@ Item {
         // Connected orbit ring
         Shape {
             id: innerRing
+            Accessible.ignored: true
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
             // Pale while Bluetooth is off, and in between while the knob turns
@@ -179,6 +180,7 @@ Item {
 
                 // The gradient is round: drawn as a circle, squashed into the ring
                 Shape {
+                    Accessible.ignored: true
                     anchors.fill: parent
                     preferredRendererType: Shape.CurveRenderer
                     transform: Scale {
@@ -214,6 +216,7 @@ Item {
                     }
                 }
                 Shape {
+                    Accessible.ignored: true
                     anchors.fill: parent
                     preferredRendererType: Shape.CurveRenderer
                     ShapePath {
@@ -250,6 +253,7 @@ Item {
             // the planets seem to come round from behind. Laid out once, never
             // animated: moving an arc re-tessellates it.
             Shape {
+                Accessible.ignored: true
                 anchors.fill: parent
                 visible: innerRing.deep
                 preferredRendererType: Shape.CurveRenderer

@@ -107,6 +107,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 - **A living scene**: twinkling stars, breathing nebulae, a halo around this computer, battery arcs that fill when the view opens, and a mini-orbit of the connected devices in the bar pill. The sky moves only while you look at it and stands still with *Reduce motion*; there is no new setting ([more](docs/GUIDE.md#the-orbit)).
 - **At a glance**: the Control Center tile reads *WH-1000XM6 · 72% · ANC*, the bar pill shows the lowest battery and a middle click changes the noise-control mode. A small desktop widget turns into a still watch face, and a narrow view into a plain list with a connect button per device ([more](docs/GUIDE.md#widgets)).
 - **Light and dark themes**; the sky always stays night.
+- **Screen readers**: every device, the core, the black hole and the card's buttons have a name and a role; the drawn layers are skipped ([more](docs/GUIDE.md#screen-readers)).
 - **Lightweight and private**: no frames drawn at rest, no telemetry, no network access, nothing leaves your machine.
 
 ## Usage

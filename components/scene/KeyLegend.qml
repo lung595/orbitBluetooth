@@ -108,6 +108,11 @@ Item {
         anchors.fill: parent
         enabled: legend.shown
         hoverEnabled: true
+        Accessible.role: Accessible.Button
+        Accessible.name: "Keys and gestures"
+        Accessible.checkable: true
+        Accessible.checked: legend.open
+        Accessible.onPressAction: legend.scene.helpOpen = !legend.scene.helpOpen
         cursorShape: Qt.PointingHandCursor
         onClicked: legend.scene.helpOpen = !legend.scene.helpOpen
     }

@@ -19,6 +19,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 - [Pairing safety](#pairing-safety)
 - [Device icons](#device-icons)
 - [Light theme](#light-theme)
+- [Screen readers](#screen-readers)
 - [Settings](#settings) · [Find a setting](#find-a-setting) · [Report a problem](#report-a-problem)
 - [Privacy](#privacy)
 - [Performance](#performance)
@@ -755,6 +756,10 @@ Orbit keeps its night sky in every theme. With a light DMS theme, devices turn i
 | Orbit, light theme | Detail card, light theme |
 | --- | --- |
 | ![White devices on the night sky](../screenshots/light.png) | ![Soft off-white detail card](../screenshots/light-detail.png) |
+
+## Screen readers
+
+Each part of the orbit you can use has a name and a role for a screen reader: a device reads as a button with its name, its state and its battery (*WH-1000XM6, connected, 54 %, charging*), this computer's core as *Scan for devices* (or *Back to the center*, or *Bluetooth is off*), the black hole as *Hidden, 2 devices*. The card's buttons say what they do, and *Colour* and *Favourite* say whether they are on. The chips, the key legend and the plain list read the same way; the drawn layers (stars, arcs, beams) are skipped. This has not been tried with Orca yet.
 
 ## Settings
 A search field on top, the categories down the left (**Getting started**, **Orbit**, **Scanning**, **Headphones**, **Battery**, **Volume**, **Audio details**, **Sounds**, **Desktop**, **Look**, **Reset & help**), one open at a time, see [Find a setting](#find-a-setting).

@@ -58,6 +58,7 @@ Rectangle {
             // rotation follows the effects clock, one turn per wave
             // (ScanWave.EVERY), head at 12 o'clock as a wave leaves the core
             Shape {
+                Accessible.ignored: true
                 objectName: "scanArc"
                 anchors.fill: parent
                 visible: scene.discovering && !mark.stopping

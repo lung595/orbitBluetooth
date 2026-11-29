@@ -144,6 +144,10 @@ Item {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         enabled: BluetoothService.available && !core.scene.cardOpen && !core.scene.onOff.busy
+        Accessible.role: Accessible.Button
+        Accessible.name: core.centre.hostAway ? "Back to the center" : core.scene.btOn ? "Scan for devices" : "Bluetooth is off"
+        Accessible.description: core.connected + " connected"
+        Accessible.onPressAction: core.click()
         onPressed: mouse => {
             const inner = Math.hypot(mouse.x - width / 2, mouse.y - height / 2) < width * (core.centre.hostAway ? 0.5 : 0.35);
             const p = mapToItem(core.scene, mouse.x, mouse.y);

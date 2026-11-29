@@ -237,6 +237,7 @@ Rectangle {
 
             Canvas {
                 id: spark
+                Accessible.ignored: true
                 anchors.fill: parent
                 anchors.topMargin: 4
                 renderStrategy: Canvas.Cooperative
