@@ -96,7 +96,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 - **How long a conversation lasts** (Sony): *Short*, *Standard*, *Long* or *Never*, right in the headset's card ([more](docs/GUIDE.md#how-long-a-conversation-lasts)).
 - **Switch Bluetooth from the sky**: hold this computer's core for a second, or turn the connected ring like a radio knob from ON to OFF. Going off, the devices spiral into the core and the paired ones wait as dashed grey ghosts; coming back, they burst out to their places ([more](docs/GUIDE.md#bluetooth-is-off)).
 - **Hide what you never use**: drop a device into the black hole, or hide outputs from the group menu with an eye (or <kbd>H</kbd>) or by dragging a row onto the black hole ([more](docs/GUIDE.md#hiding-devices-the-black-hole)).
-- **Scan while you look**: a view scans for as long as it is open; the **Scan** chip counts the new devices found and stops the scan on a click ([more](docs/GUIDE.md#the-orbit)).
+- **Scan while you look**: a view scans for as long as it is open; the **Scan** chip counts the new devices found and stops the scan on a click, and a device found flies in like a comet with a "new" dot for 10 s ([more](docs/GUIDE.md#the-orbit)).
 - **28 device icons** matched by name, or your own pictures.
 - **A living scene**: twinkling stars, breathing nebulae, a halo around this computer, a scan that sends out a sphere of waves and lights up each device it reaches, battery arcs that fill when the view opens, and a mini-orbit of the connected devices in the bar pill. The sky moves only while you look at it and stands still with *Reduce motion*; there is no new setting ([more](docs/GUIDE.md#the-orbit)).
 - **Light and dark themes**; the sky always stays night.

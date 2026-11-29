@@ -12,10 +12,12 @@ import "mock/State.js" as State
 // The bar popout's scene at its real size, in a window that stays open, with
 // mock devices (the shot.qml "orbit" set) and a panel to switch Reduce motion
 // and to play the events that start the scene's effects (connect, low
-// battery, reopening the view...), to see them move 1:1 before a release.
+// battery, a new device, reopening the view...), to see them move 1:1
+// before a release.
 // Window: scripts/preview/live.sh
-// Check mode, for agents (renders once, then quits):
-//   qml-qt6 -I imports live.qml -- shot <out.png> [reduce] [pill] [after=<ms>]
+// Check mode, for agents (renders once, then quits; new=<ms> brings a new
+// device in at that time, after the view's first 3 s for its comet):
+//   qml-qt6 -I imports live.qml -- shot <out.png> [reduce] [pill] [after=<ms>] [new=<ms>]
 // pill.qml shows the bar pill at the bottom of the panel (it reads `scene` and `win`).
 Window {
     id: win
@@ -29,6 +31,7 @@ Window {
     readonly property var afterArg: args.find(a => a.startsWith("after="))
     // Without after=, the capture waits as long as shot.qml's "orbit" does
     readonly property int after: afterArg ? Number(afterArg.slice(6)) : 2650
+    readonly property var newArg: args.find(a => a.startsWith("new="))
 
     // The made-up devices the events act on (Devices.js). The keyboard stays
     // paired and out of range (asleep), the headset charges (State.js)
@@ -46,9 +49,17 @@ Window {
 
     // address -> the fields the events changed on that device
     property var changes: ({})
+    // The made-up devices found while the view scans ("Nouvel appareil")
+    property var found: []
+    function addNew() {
+        const names = ["Pulse Buds", "Studio Headset", "Pocket Speaker"];
+        const n = found.length;
+        found = found.concat([Devices.make("02:00:00:00:40:" + String(n + 1).padStart(2, "0"), names[n % names.length] + (n >= names.length ? " " + (n + 1) : ""), n % names.length === 2 ? "audio-speakers" : "audio-headset", false, false, 0)]);
+        scene.refresh();
+    }
     // Fresh objects on every change, so the scene's diff sees them; a device
     // answers connect and disconnect after a radio's delay
-    readonly property var devices: Devices.list(false, 0).map(d => Object.assign(d, changes[d.address], {
+    readonly property var devices: Devices.list(false, 0).concat(found).map(d => Object.assign(d, changes[d.address], {
                 "connect": () => radio.land(d.address, true),
                 "disconnect": () => radio.land(d.address, false),
                 "forget": () => win.change(d.address, {
@@ -111,6 +122,8 @@ Window {
         PluginService.globalVars = State.globals("orbit", t);
         if (shot)
             capture.start();
+        if (newArg)
+            arrival.start();
     }
 
     // The window's colour, also under a capture (grabToImage leaves it out)
@@ -151,6 +164,12 @@ Window {
         id: reopen
         interval: 400
         onTriggered: scene.active = true
+    }
+
+    Timer {
+        id: arrival
+        interval: win.newArg ? Number(win.newArg.slice(4)) : 0
+        onTriggered: win.addNew()
     }
 
     Timer {
@@ -223,6 +242,10 @@ Window {
                     onClicked: win.change(win.pad, {
                             "battery": low ? 0.72 : 0.09
                         })
+                }
+                EventButton {
+                    text: "Nouvel appareil"
+                    onClicked: win.addNew()
                 }
                 EventButton {
                     text: "Rouvrir la vue"

@@ -70,9 +70,19 @@ Item {
             scene.spawnFrom = next;
             b.pop();
         } else {
+            // Found while scanning (not around when the view opened): it flies
+            // in from beyond the clipped edge like a comet; with Reduce motion
+            // it starts where the others do and only wears the "new" dot.
+            // shortcut: any body first shown during a scan counts, so turning on
+            // "Show unnamed" or "More devices" while scanning sends comets too;
+            // tell them apart by the device's first sighting if anyone minds
+            const news = scene.offerPrimed && scene.discovering && !b.connected && !b.paired;
+            const far = news && scene.motion ? 2.2 : 1.25;
             const a = b.homeHash * Math.PI * 2;
-            b.px = geo.cx + Math.cos(a) * geo.rx * 1.25;
-            b.py = geo.cy + Math.sin(a) * geo.ry * 1.25;
+            b.px = geo.cx + Math.cos(a) * geo.rx * far;
+            b.py = geo.cy + Math.sin(a) * geo.ry * far;
+            if (news)
+                b.arrive();
         }
         b.spawned = true;
     }

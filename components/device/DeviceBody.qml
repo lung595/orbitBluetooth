@@ -168,6 +168,10 @@ BodyState {
             return;
         motion.pop();
     }
+    // Found while scanning: the comet's tail and the "new" dot (ArrivalFx)
+    function arrive() {
+        arrival.start();
+    }
     function celebrate() {
         if (!body.scene.motion)
             return;
@@ -239,6 +243,11 @@ BodyState {
         }
 
         ConnectingFx {
+            body: body
+        }
+
+        ArrivalFx {
+            id: arrival
             body: body
         }
 

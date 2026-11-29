@@ -351,6 +351,9 @@ OrbitState {
     function emitWave(outward) {
         worldItem.emitWave(outward);
     }
+    // Past the first seconds of the view: a device that shows up now is news
+    // (the comet in OrbitPhysics, the offer card)
+    readonly property bool offerPrimed: offer._primed
 
     // --- Physics ---------------------------------------------------------------
     OrbitPhysics {
