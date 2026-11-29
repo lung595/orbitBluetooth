@@ -4,8 +4,9 @@ import qs.Common
 import "BatterySessions.js" as Sessions
 
 // Orbit's own battery history file: sessions per device, keyed by a salted
-// hash, never an address or a name (values 11 and 12, D423 point 2). Not
-// loaded by any view yet. The file is
+// hash, never an address or a name (values 11 and 12, D423 point 2). Only
+// the daemon creates it (BatteryWatch feeds it), so there is one writer and
+// one salt; the views read what BatteryWatch publishes. The file is
 // <XDG cache>/<plugin id>/battery/history.json, mode 0600 in a 0700 folder.
 // Living in the cache folder, the uninstall sweep (UninstallSweep.qml) erases
 // it with the rest. It is read once, on first use, and written only when

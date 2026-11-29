@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.Services
+import "components/battery"
 import "components/common"
 import "components/delay"
 import "components/noise"
@@ -18,8 +19,10 @@ import "diagnostics/Log.js" as Log
 // while a supported headset is connected and being controlled (or, with
 // "Pause when you take the headset off" on, while a Sony headset with a
 // wearing sensor is connected).
-// Privacy: all data stays in memory for the current session; nothing is
-// sent anywhere, and nothing here uses the network.
+// Privacy: all data stays in memory for the current session, except the
+// battery history file (BatteryHistoryStore: sessions under a salted hash,
+// no address, no name); nothing is sent anywhere, and nothing here uses the
+// network.
 Item {
     id: root
 
@@ -176,6 +179,21 @@ Item {
 
     // Connection times, battery history and UPower facts of every device
     DeviceLog {
+        publish: (name, value) => root._publish(name, value)
+        onLinked: (device, connected, initial) => batteryWatch.linked(device, connected)
+        onReading: (device, percent, charging) => batteryWatch.reading(device, percent, charging)
+    }
+
+    // Discharge sessions kept across restarts, for the "empty around" time
+    // and the settings chart; the daemon is the file's only writer
+    BatteryHistoryStore {
+        id: batteryHistory
+        pluginId: root.pluginId
+    }
+    BatteryWatch {
+        id: batteryWatch
+        store: batteryHistory
+        dnd: SessionData.doNotDisturb
         publish: (name, value) => root._publish(name, value)
     }
 }
