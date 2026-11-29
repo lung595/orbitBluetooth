@@ -28,7 +28,7 @@ function split(derivedPath, basePath, extra) {
     eq(derivedName + ": no property declared twice", both.join(","), "");
 }
 
-split("components/scene/OrbitScene.qml", "components/scene/OrbitState.qml", ["orbitRoot", "cardOpen", "detailOpen", "awake", "canStepBack", "menuOpen"]);
+split("components/scene/OrbitScene.qml", "components/scene/OrbitState.qml", ["orbitRoot", "cardOpen", "detailOpen", "looking", "awake", "canStepBack", "menuOpen"]);
 // The body's motion writes these; its state never depends on them
 split("components/device/DeviceBody.qml", "components/device/BodyState.qml", ["focused", "focusScale", "popScale", "shakeX", "swallowScale", "hovered", "dragging"]);
 

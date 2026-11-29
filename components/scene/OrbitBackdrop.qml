@@ -112,7 +112,8 @@ Item {
         spin: backdrop.scene.holeSpin
         // Brief brightening of the ring after swallowing a shooting star
         flash: Math.max(0, 1 - (backdrop.scene.fxTime - backdrop.scene.holeFlashAt) / 0.6) * 0.8
-        visible: backdrop.scene.btOn && backdrop.scene.width > 0
+        // The list has no room for it: hidden devices stay hidden there
+        visible: backdrop.scene.btOn && backdrop.scene.width > 0 && !backdrop.scene.listMode
         onClicked: backdrop.scene.hiddenOpen ? backdrop.scene.closeHidden() : backdrop.scene.openHidden()
         Behavior on feed {
             NumberAnimation {

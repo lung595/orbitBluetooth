@@ -112,7 +112,7 @@ Item {
     Timer {
         interval: 1500
         repeat: true
-        running: devices.scene.active && devices.scene.btOn && (devices.scene.awake || devices.scene.discovering)
+        running: devices.scene.active && devices.scene.btOn && (devices.scene.looking || devices.scene.discovering)
         onTriggered: {
             devices.refresh();
             devices.scene.ancSyncViews();

@@ -56,6 +56,8 @@ Item {
     readonly property real detachNorm: Math.max(0.8, innerNorm + 0.1)   // pulling a connected device past this disconnects
     readonly property real coreSize: Math.round(Math.min(width, height) * 0.17)
     readonly property real bodySize: Math.round(Math.max(34, Math.min(width, height) * 0.135))
+    // Too narrow for the orbit (a small screen, a narrow widget): a plain list instead (OrbitList)
+    readonly property bool listMode: width > 0 && width < 260
 
     // --- Bodies, gestures and clocks ---------------------------------------------
     // The body that flew to the card: the detail card's device, or the radar's hero

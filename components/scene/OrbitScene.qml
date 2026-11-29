@@ -53,9 +53,12 @@ OrbitState {
     readonly property alias tetherLayer: worldItem.tetherLayer
     readonly property real holeHorizon: backdrop.holeHorizon
 
+    // Someone may be looking: the device list's slow poll runs then
+    readonly property bool looking: active && visible && width > 0 && !screenAsleep && (!freezeWhenIdle || interacting || (prefs.desktopAmbient && !covered) || !!dragBody || cardOpen)
     // Time-driven motion (orbits, float, twinkles) runs only while awake;
-    // otherwise the clock stops as soon as every body has settled.
-    readonly property bool awake: active && visible && width > 0 && !screenAsleep && (!freezeWhenIdle || interacting || (prefs.desktopAmbient && !covered) || !!dragBody || cardOpen)
+    // otherwise the clock stops as soon as every body has settled. The list
+    // shows no orbit, so nothing moves behind it.
+    readonly property bool awake: looking && !listMode
     readonly property Item orbitRoot: scene
 
     // --- What the daemon publishes (OrbitDaemonData) -------------------------
@@ -123,6 +126,9 @@ OrbitState {
         if (!active)
             dismiss();
     }
+    // A card or a menu has no room in the list
+    onListModeChanged: if (listMode)
+        dismiss()
 
     // --- Device list -----------------------------------------------------------
     OrbitDevices {
@@ -389,8 +395,18 @@ OrbitState {
     OrbitWorld {
         id: worldItem
         anchors.fill: parent
+        visible: !orbitRoot.listMode
         scene: orbitRoot
         model: devices.model
+    }
+
+    // The bodies stay (they hold the connection flow), hidden under the list
+    Loader {
+        anchors.fill: parent
+        active: orbitRoot.listMode
+        sourceComponent: OrbitList {
+            scene: orbitRoot
+        }
     }
 
     // --- Chrome --------------------------------------------------------------------
