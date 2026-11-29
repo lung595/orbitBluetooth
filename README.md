@@ -102,6 +102,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 - **Scan while you look**: a view scans for as long as it is open, sending out a sphere of waves that lights up each device it reaches (with a soft ping when *Sounds* are on); the **Scan** chip counts the new devices found and stops the scan on a click, and a device found flies in like a comet with a "new" dot for 10 s ([more](docs/GUIDE.md#the-orbit)).
 - **28 device icons** matched by name, or your own pictures.
 - **A living scene**: twinkling stars, breathing nebulae, a halo around this computer, battery arcs that fill when the view opens, and a mini-orbit of the connected devices in the bar pill. The sky moves only while you look at it and stands still with *Reduce motion*; there is no new setting ([more](docs/GUIDE.md#the-orbit)).
+- **At a glance**: the Control Center tile reads *WH-1000XM6 · 72% · ANC*, the bar pill shows the lowest battery and a middle click changes the noise-control mode. A small desktop widget turns into a still watch face, and a narrow view into a plain list with a connect button per device ([more](docs/GUIDE.md#widgets)).
 - **Light and dark themes**; the sky always stays night.
 - **Lightweight and private**: no frames drawn at rest, no telemetry, no network access, nothing leaves your machine.
 
@@ -134,7 +135,7 @@ Orbit's settings open on **Getting started** while no widget is placed: the same
 | Click the **Scan** chip | Stop the scan (a view scans for as long as it is open), or scan again; a click on the center scans again too |
 | <kbd>Esc</kbd> | Step back: menu, hidden list, detail card |
 
-In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow expands the orbit. In the **bar**, left click opens the orbit, right click turns Bluetooth on or off.
+In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow expands the orbit. In the **bar**, left click opens the orbit, right click turns Bluetooth on or off, middle click moves the headset to its next noise-control mode.
 
 📖 Everything else (detail card, renaming, earbuds, noise control and supported models, charging data, custom icons) is in the **[user guide](docs/GUIDE.md)**.
 
