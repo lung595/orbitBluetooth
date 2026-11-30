@@ -284,7 +284,7 @@ BodyState {
             anchors.fill: parent
             active: !!body.scene.audioRoute && body.scene.audioRoute.marked === body.address
             sourceComponent: TargetMark {
-                body: body
+                owner: body
             }
         }
 
@@ -293,7 +293,7 @@ BodyState {
             anchors.centerIn: parent
             active: body.role === "copy" && body.hovered
             sourceComponent: MemberLevel {
-                body: body
+                owner: body
             }
         }
     }

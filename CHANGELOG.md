@@ -82,6 +82,10 @@ The sky, the halo, the breathing and the dust ride the scene's one clock and sto
 - **The connection wave thrown when the core is clicked to scan**: the sphere answers the click.
 - **The struck-out Bluetooth icon** on the tile and the pill while Bluetooth is off.
 
+### Fixed
+
+- **The volume keys' dot and a copy's own level show again.** The small dot on the device the keys move took Orbit's default colours, and the thin arc of a Listen together copy's own level never showed on hover: each lost track of the device it belongs to (`TargetMark.qml`, `MemberLevel.qml`; test: `tests/qml/bodyMarks.test.qml`).
+
 ## 2.2.0 - 2026-11-28
 
 ### Added
