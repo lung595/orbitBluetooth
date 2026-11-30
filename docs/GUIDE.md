@@ -80,7 +80,7 @@ Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays 
 | Key | Result |
 | --- | --- |
 | <kbd>S</kbd> | Scan, or stop the scan |
-| <kbd>B</kbd> | Turn Bluetooth off, or on |
+| <kbd>B</kbd> | Turn Bluetooth off, or on (not while it is switching or a card is open) |
 | <kbd>H</kbd> | Open or close the list of hidden devices |
 | <kbd>Esc</kbd> during a drag | Put the device back: no connection, no disconnection, nothing hidden |
 | <kbd>?</kbd> | Show or fold the keys and gestures |

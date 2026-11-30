@@ -3,10 +3,10 @@ import QtTest
 import "components/scene"
 
 // Test of the orbit's keys (OrbitFocus): S starts and stops the scan, B
-// switches Bluetooth, H opens and closes the hidden list, ? unfolds the
-// legend; none of them while a name is typed, while the menu has the
-// keyboard or in the narrow list. Escape lets go of a drag first, and folds
-// the legend last. Real key presses (QtTest) on a stand-in scene that only
+// switches Bluetooth (not while a switch plays or a card is open), H opens
+// and closes the hidden list, ? unfolds the legend; none of them while a
+// name is typed, while the menu has the keyboard or in the narrow list.
+// Escape lets go of a drag first, and folds the legend last. Real key presses (QtTest) on a stand-in scene that only
 // counts what is asked of it. Run with tests/qml/run.sh.
 Item {
     id: h
@@ -32,6 +32,7 @@ Item {
                 "open": false
             })
         readonly property var onOff: QtObject {
+            property bool busy: false
             function turn(on) {
                 h.calls = h.calls.concat(["bt " + on]);
             }
@@ -90,6 +91,14 @@ Item {
         keys.keyClick(Qt.Key_B);
         tally.check("B switches Bluetooth off", h.calls, ["bt false"]);
         h.calls = [];
+        scene.onOff.busy = true;
+        keys.keyClick(Qt.Key_B);
+        tally.check("B waits for the implosion or the big bang to end", h.calls, []);
+        scene.onOff.busy = false;
+        scene.focusBody = {};
+        keys.keyClick(Qt.Key_B);
+        tally.check("B does nothing under an open card", h.calls, []);
+        scene.focusBody = null;
         for (const block of ["renaming", "menuOpen", "listMode", "dragBody"]) {
             scene[block] = true;
             for (const k of [Qt.Key_S, Qt.Key_H, Qt.Key_B])

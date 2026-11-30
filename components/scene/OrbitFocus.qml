@@ -109,8 +109,11 @@ Item {
             return false;
         if (k === "S")
             s.discovering ? s.stopScan() : s.startScan();
-        else if (k === "B")
-            s.onOff.turn(!s.btOn);
+        else if (k === "B") {
+            // As the core and the ring: one switch at a time, never under a card
+            if (!s.onOff.busy && !s.cardOpen)
+                s.onOff.turn(!s.btOn);
+        }
         else if (k === "H")
             s.hiddenOpen ? s.closeHidden() : s.openHidden();
         else if (k === "?")
