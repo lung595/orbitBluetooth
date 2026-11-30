@@ -6,7 +6,8 @@ import "components/scene"
 // that can also type is held back with a toast and no other note; dragging
 // it in again within the minute unblocks and connects it; letting the minute
 // pass forgets it. Then the card's star: on, BlueZ trusts the device and Orbit
-// keeps it; off, only Orbit's part goes; Forget drops it. One step every
+// keeps it; off, only Orbit's part goes; Forget drops it. A drop plays its
+// wave and sound, except as Bluetooth goes off. One step every
 // 300 ms. Run with tests/qml/run.sh.
 Item {
     id: h
@@ -30,7 +31,13 @@ Item {
         function explain(text) {
             notes = notes.concat([text]);
         }
+        property var waves: []
         function emitWave(on) {
+            waves = waves.concat([on]);
+        }
+        property bool btOn: true
+        readonly property QtObject onOff: QtObject {
+            property real offAskedAt: 0
         }
         function clearFocus() {
         }
@@ -133,6 +140,22 @@ Item {
             tally.check("star off: Orbit's part only, Trusted stays", [h.b.device.trusted, scene.saves.slice(-1)], [true, [["star", a, false]]]);
             connections.forget(h.b);
             tally.check("forget: the star goes with the icon choice", [h.b.device.forgotten, scene.saves.slice(-2)], [true, [["glyph", a, "auto"], ["star", a, false]]]);
+        }, () => {
+            // A device that drops: an inward wave and the sound
+            h.b = typingHeadset("Bose QC");
+            scene.played = [];
+            connections.onBodyConnectionChanged(h.b, false);
+            tally.check("a drop: a wave in and the sound", [scene.waves, scene.played], [[false], ["disconnect"]]);
+            // Orbit asked for Bluetooth off: BlueZ drops the links first, silently
+            scene.onOff.offAskedAt = Date.now();
+            connections.onBodyConnectionChanged(h.b, false);
+            tally.check("a drop just after Orbit's off: no wave, no sound", [scene.waves, scene.played], [[false], ["disconnect"]]);
+            // Switched off elsewhere, a drop after the adapter reads off
+            scene.onOff.offAskedAt = 0;
+            scene.btOn = false;
+            connections.onBodyConnectionChanged(h.b, false);
+            tally.check("a drop with Bluetooth off: no wave, no sound", [scene.waves, scene.played, h.b.phase], [[false], ["disconnect"], "idle"]);
+            scene.btOn = true;
         }, () => {
             tally.finish();
         }]

@@ -209,8 +209,16 @@ Item {
             connections.scene.sounds.play("connect");
         } else {
             b.release();
-            connections.scene.emitWave(false);
-            connections.scene.sounds.play("disconnect");
+            // Bluetooth going off drops every link: the implosion says it, not
+            // a wave and a sound per device (Notifier stays silent too).
+            // shortcut: a switch made outside Orbit still plays the first drops
+            // (BlueZ ends the links before Powered goes false), upgrade to the
+            // adapter's Disabling state if Quickshell exposes it reliably
+            const s = connections.scene;
+            if (s.btOn && Date.now() - s.onOff.offAskedAt > 2000) {
+                s.emitWave(false);
+                s.sounds.play("disconnect");
+            }
         }
         connections.scene.wake();
     }

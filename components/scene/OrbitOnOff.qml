@@ -65,12 +65,18 @@ Item {
         return !BluetoothService.available || Date.now() - _since < 2000;
     }
 
+    // When Orbit last asked for Bluetooth off (ms): BlueZ drops the links
+    // before the adapter reads off, and those drops are the switch, not news
+    property real offAskedAt: 0
+
     // Asks BlueZ to switch the adapter; the scene follows once it has
     function turn(on) {
         if (!BluetoothService.available || on === scene.btOn)
             return;
         // Asked from here: the answer is a switch, however new the adapter
         _since = 0;
+        if (!on)
+            offAskedAt = Date.now();
         BluetoothService.setBluetoothEnabled(on);
         if (on)
             stillOff.restart();

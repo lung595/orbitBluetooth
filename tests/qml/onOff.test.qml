@@ -63,6 +63,7 @@ Item {
             "then": 400,
             "run": () => {
                 tally.check("turn(false) asks BlueZ", BluetoothService.log.indexOf("power false") >= 0, true);
+                tally.check("...and notes when, for the drops that follow", Date.now() - scene.onOff.offAskedAt < 1000, true);
                 tally.check("...and plays nothing until the adapter changes", [scene.onOff.phase, scene.onOff.busy], ["", false]);
                 BluetoothService.enabled = false;
                 tally.check("the adapter goes off: the implosion starts", [scene.onOff.phase, scene.onOff.busy, scene.onOff.imploding, scene.onOff.banging], ["implode", true, true, false]);

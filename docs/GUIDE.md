@@ -115,7 +115,7 @@ When you pull a device out and it is **still connected** 8 seconds later, it spr
 
 ### Bluetooth is off
 
-When Bluetooth goes off, every device spirals into the center and is swallowed; the center shrinks to a point of light and comes back cold and grey, and the stars dim. The devices you paired stay on the outer field as dashed grey ghosts, waiting. The center says **Bluetooth is off**, with a **Turn on** button; holding the center or turning the ring back to **ON** turns it on too. When Bluetooth comes back, the center gathers itself and bursts: the devices are thrown back to their places with a flash, and the sky is whole again.
+When Bluetooth goes off, every device spirals into the center and is swallowed, with no disconnect sound of its own; the center shrinks to a point of light and comes back cold and grey, and the stars dim. The devices you paired stay on the outer field as dashed grey ghosts, waiting. The center says **Bluetooth is off**, with a **Turn on** button; holding the center or turning the ring back to **ON** turns it on too. When Bluetooth comes back, the center gathers itself and bursts: the devices are thrown back to their places with a flash, and the sky is whole again.
 
 While Bluetooth is off nothing scans: the waves and the **Scan** chip go with it, and nothing pings. Back on, the scan starts again (with *Scan automatically* on), and its first wave leaves once the burst is over. The devices the bang throws out, even one not seen before, are not new: no comet, no dot.
 
