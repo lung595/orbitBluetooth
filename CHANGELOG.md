@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+### Changed
+
+- **Bluetooth switches faster from the sky.** Holding this computer's core arms the switch at half a second instead of a full one (`Hold.CORE_MS`), and the connected ring is easier to grab: a press up to 22 px either side of it turns the knob, up from 12 (`Knob.BAND`).
+
 ## 3.0.0 - 2026-11-30
 
 ### Added

@@ -14,9 +14,9 @@ eq("moved: inside the threshold it is still a hold, past it a drag", [H.moved({ 
 eq("moved: either direction counts", [H.moved({ x: 0, y: 0 }, { x: -6, y: 0 }), H.moved({ x: 0, y: 0 }, { x: 0, y: -6 })], [true, true]);
 
 // The core's hold, which switches Bluetooth
-eq("the core is held a second; a click is over at 0.3 s", [H.CORE_MS, H.CLICK_MS], [1000, 300]);
-eq("the core's arc: none during a click, then it fills to the second", [H.coreArc(0), H.coreArc(300), H.coreArc(650), H.coreArc(1000), H.coreArc(1500)], [0, 0, 0.5, 1, 1]);
-eq("done: only once the full second is over", [H.done(500, H.CORE_MS), H.done(999, H.CORE_MS), H.done(1000, H.CORE_MS)], [false, false, true]);
+eq("the core is held half a second; a click is over at 0.3 s", [H.CORE_MS, H.CLICK_MS], [500, 300]);
+eq("the core's arc: none during a click, then it fills to the half second", [H.coreArc(0), H.coreArc(300), H.coreArc(400), H.coreArc(500), H.coreArc(900)], [0, 0, 0.5, 1, 1]);
+eq("done: only once the half second is over", [H.done(300, H.CORE_MS), H.done(499, H.CORE_MS), H.done(500, H.CORE_MS)], [false, false, true]);
 eq("done keeps the long press's half second by default", [H.done(499), H.done(500)], [false, true]);
 eq("the drain is a short one-shot", H.DRAIN_MS > 0 && H.DRAIN_MS < H.CLICK_MS, true);
 

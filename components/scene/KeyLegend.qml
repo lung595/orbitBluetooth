@@ -24,7 +24,7 @@ Item {
     readonly property bool narrow: scene.width < 480
 
     readonly property var keys: [["S", "Scan, or stop"], ["B", "Bluetooth off or on"], ["H", "Hidden devices"], ["Esc", "Close, or put a carried device back"], ["?", "Fold this"]]
-    readonly property var gestures: [["Drag to the center", "Connect"], ["Pull away", "Disconnect"], ["Drop on a device", "Listen together"], ["Into the black hole", "Hide"], ["Turn the ring to OFF", "Bluetooth off"], ["Hold the center 1 s", "Bluetooth off or on"], ["Wheel over the sky", "Zoom"]]
+    readonly property var gestures: [["Drag to the center", "Connect"], ["Pull away", "Disconnect"], ["Drop on a device", "Listen together"], ["Into the black hole", "Hide"], ["Turn the ring to OFF", "Bluetooth off"], ["Hold the center 0.5 s", "Bluetooth off or on"], ["Wheel over the sky", "Zoom"]]
 
     anchors.left: parent.left
     anchors.bottom: parent.bottom

@@ -123,7 +123,7 @@ orbitBluetooth/
 │   │   ├── FirstBubbles.qml, GestureHint.qml, Coach.js  # first-use tips: the three bubbles, the arrow over a device (Coach.js pure, tested)
 │   │   ├── OrbitOnOff.qml, OnOff.js, OffGhosts.qml  # Bluetooth's power: turn(), the implosion and the big bang on the effects clock (OnOff.js pure, tested), the paired devices' ghosts while off
 │   │   ├── SkyZoom.qml, WheelRoute.js  # the wheel on the sky zooms the planets and the core, over a volume it passes (WheelRoute.js pure, tested)
-│   │   ├── CoreHold.qml, Hold.js, RingKnob.qml, Knob.js  # switching Bluetooth: the core's one-second hold, the ring turned like a radio knob (Hold.js and Knob.js pure, tested)
+│   │   ├── CoreHold.qml, Hold.js, RingKnob.qml, Knob.js  # switching Bluetooth: the core's half-second hold, the ring turned like a radio knob (Hold.js and Knob.js pure, tested)
 │   │   ├── ScanPing.js          # the shell's last scan ping, shared by every view: two awake views ring one ping per wave between them (`tests/scanPing.test.js`)
 │   │   ├── ScanStop.js          # whether the user stopped the scan, shared by every view (one BlueZ client for the whole shell): another view still open takes over a scan one stops, never one the user stopped (`tests/qml/discovery.test.qml`)
 │   │   ├── OrbitMenu.qml, MenuEntries.js  # the right-click menu: the QML gathers the facts and draws, MenuEntries.js (pure, tested) decides the entries, their order and hairlines; `addDevices()` opens the group chooser on its own

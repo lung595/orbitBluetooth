@@ -54,7 +54,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 | Click the black hole | List of hidden devices, with **Show** to bring one back |
 | Click the **Scan** chip | Stop the scan, which runs for as long as the view is open; click again to scan again |
 | Click the center | Scan again after a stop, or with *Scan automatically* off; with Bluetooth off it does nothing (hold it instead) |
-| Hold the center for a second, then let go | Turn Bluetooth off, or on while it is off. From 0.3 s an arc fills around the center, red when it would turn Bluetooth off; at one second it ticks and stays full. Let go earlier, or slide off the center, and nothing happens |
+| Hold the center for half a second, then let go | Turn Bluetooth off, or on while it is off. From 0.3 s an arc fills around the center, red when it would turn Bluetooth off; at half a second it ticks and stays full. Let go earlier, or slide off the center, and nothing happens |
 | Grab the inner ring and turn it from **ON** (top) to **OFF** (bottom), then let go | Turn Bluetooth off; while it is off, turn it back to **ON** to turn it on. It turns like a radio knob: grab it anywhere, each notch ticks, and only letting go at the far end switches; anywhere else it springs back. The notches and the labels show while the pointer is on the ring. The mouse wheel never turns it; a two-finger twist on a touchpad does (not yet tried on real hardware) |
 | <kbd>Esc</kbd>, click outside, or <kbd>←</kbd> | Step back: menu, hidden list, then detail card. During a drag, <kbd>Esc</kbd> puts the device back and nothing happens |
 

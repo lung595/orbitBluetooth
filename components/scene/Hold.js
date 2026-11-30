@@ -12,10 +12,10 @@ const HOLD_MS = 500;
 const SLOP = 5;
 // A click is over before this (ms): the ring is not drawn for it, so a plain click shows nothing
 const RING_AFTER_MS = 120;
-// The core is held a full second to switch Bluetooth: long enough that nobody
+// The core is held half a second to switch Bluetooth: long enough that nobody
 // does it by accident, a click is over before CLICK_MS, and a hold let go in
 // between drains its arc back in DRAIN_MS and does nothing
-const CORE_MS = 1000;
+const CORE_MS = 500;
 const CLICK_MS = 300;
 const DRAIN_MS = 260;
 

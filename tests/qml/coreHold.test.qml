@@ -4,7 +4,7 @@ import "components/scene"
 
 // The host core's hold (CoreHold): a click under 0.3 s is the core's click (a
 // scan; nothing while Bluetooth is off; the core back from behind a group), a
-// hold let go before 1 s drains its arc and does nothing, a full second arms it
+// hold let go before 0.5 s drains its arc and does nothing, half a second arms it
 // with a tick and the release switches Bluetooth; sliding off cancels. The
 // Timer runs only until the hold is armed. Real mouse events (QtTest) on the
 // real OrbitCore, off screen, with a stand-in scene that only counts what is
@@ -94,28 +94,28 @@ Item {
         // The scan sphere answers the click: no connection wave on top of it
         tally.check("a click scans, with no wave", took(), ["scan"]);
 
-        // Let go at 0.6 s: the arc drains, nothing happens
+        // Let go at 0.4 s: the arc drains, nothing happens
         mouse.mousePress(core, c, c);
         mouse.wait(150);
         tally.check("0.15 s in: still a click, no arc", hold.sweep, 0);
-        mouse.wait(450);
-        tally.check("0.6 s in: the arc fills, not armed", [hold.sweep > 0.2 && hold.sweep < 0.8, hold.armed], [true, false]);
+        mouse.wait(250);
+        tally.check("0.4 s in: the arc fills, not armed", [hold.sweep > 0 && hold.sweep < 1, hold.armed], [true, false]);
         mouse.mouseRelease(core, c, c);
         tally.check("let go early: nothing happens, the arc drains", [took(), hold.sweep > 0], [[], true]);
         mouse.wait(400);
         tally.check("...and is gone", hold.sweep, 0);
 
-        // Held a full second: armed with a tick, the release turns it off
+        // Held half a second: armed with a tick, the release turns it off
         mouse.mousePress(core, c, c);
-        mouse.wait(1100);
-        tally.check("1 s: armed, the tick, the arc full", [hold.armed, took(), hold.sweep], [true, ["sound snap"], 1]);
+        mouse.wait(600);
+        tally.check("0.5 s: armed, the tick, the arc full", [hold.armed, took(), hold.sweep], [true, ["sound snap"], 1]);
         mouse.mouseRelease(core, c, c);
         tally.check("the release turns Bluetooth off", took(), ["turn false"]);
         tally.check("nothing is left drawn", hold.sweep, 0);
 
         // Armed, then slid off the core: nothing
         mouse.mousePress(core, c, c);
-        mouse.wait(1100);
+        mouse.wait(600);
         took();
         mouse.mouseMove(core, c + core.width, c);
         mouse.mouseRelease(core, c + core.width, c);
@@ -123,7 +123,7 @@ Item {
 
         // The rim is not the core's: the press goes through
         mouse.mousePress(core, c + core.width * 0.45, c);
-        mouse.wait(1100);
+        mouse.wait(600);
         mouse.mouseRelease(core, c + core.width * 0.45, c);
         tally.check("a press on the rim does nothing", [took(), hold.pressed], [[], false]);
 
@@ -132,14 +132,14 @@ Item {
         mouse.mouseClick(core, c, c);
         tally.check("off: a click does nothing", took(), []);
         mouse.mousePress(core, c, c);
-        mouse.wait(1100);
+        mouse.wait(600);
         mouse.mouseRelease(core, c, c);
         tally.check("off: the hold turns Bluetooth on", took(), ["sound snap", "turn true"]);
 
         // While the adapter is being switched, the core waits
         scene.onOff.busy = true;
         mouse.mousePress(core, c, c);
-        mouse.wait(1100);
+        mouse.wait(600);
         mouse.mouseRelease(core, c, c);
         tally.check("one switch at a time", took(), []);
         scene.onOff.busy = false;
@@ -154,7 +154,7 @@ Item {
         // Reduce motion: a hold let go early leaves no arc
         scene.motion = false;
         mouse.mousePress(core, c, c);
-        mouse.wait(600);
+        mouse.wait(400);
         mouse.mouseRelease(core, c, c);
         tally.check("Reduce motion: no drain, the arc is gone at once", [took(), hold.sweep], [[], 0]);
 

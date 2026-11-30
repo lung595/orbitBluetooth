@@ -6,7 +6,7 @@ import "Hold.js" as Hold
 
 // Holding the host core switches Bluetooth. The press is the core's own click
 // until 0.3 s; from there an arc fills round the core (red when the release
-// would turn Bluetooth off), and at 1 s it is armed: a tick, the arc stays full,
+// would turn Bluetooth off), and at 0.5 s it is armed: a tick, the arc stays full,
 // and letting go switches. Let go in between and the arc drains back, and
 // nothing happens; slide off the core and it is cancelled the same way. The
 // core's pointer calls begin(), release() and cancel(). A 30 Hz Timer runs
@@ -16,7 +16,7 @@ Item {
     id: hold
 
     required property var scene
-    // True from the full second until the press ends
+    // True from the half second until the press ends
     readonly property bool armed: hold._armed
     readonly property bool pressed: hold._pressed
     readonly property double elapsed: hold._elapsed

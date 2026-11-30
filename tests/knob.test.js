@@ -16,6 +16,8 @@ eq("the dial reads the ellipse's frame: half way round the flat ring is 45",
 
 eq("on the band at the top, the side and the bottom (OFF is reachable)",
    [K.onBand(geo, 200, 100, K.BAND), K.onBand(geo, 350, 150, K.BAND), K.onBand(geo, 200, 200, K.BAND), K.onBand(geo, 200, 208, K.BAND)], [true, true, true, true]);
+eq("the band is wide enough to grab: 20 px over the top, 20 px past the side, 20 px inside the bottom",
+   [K.onBand(geo, 200, 80, K.BAND), K.onBand(geo, 370, 150, K.BAND), K.onBand(geo, 200, 180, K.BAND)], [true, true, true]);
 eq("off the band: the centre, the core, 30 px out",
    [K.onBand(geo, 200, 150, K.BAND), K.onBand(geo, 230, 150, K.BAND), K.onBand(geo, 380, 150, K.BAND), K.onBand(geo, 200, 70, K.BAND)], [false, false, false, false]);
 

@@ -14,7 +14,7 @@ var OFF = 180;
 var STEP = 30;          // degrees between two detents: 7 from ON to OFF
 var MAX_MOVE = 40;      // most one pointer move may turn it: a pointer that cuts across the middle does not jump
 var ARM = 2;            // degrees short of the far end that still count as there
-var BAND = 12;          // px either side of the ring where a press grabs it
+var BAND = 22;          // px either side of the ring where a press grabs it: a 44 px wide target, as a finger needs
 // Gauge.turn counts from its arc's start (bottom left): the top is 135 degrees on
 var TOP_TURN = 135;
 
