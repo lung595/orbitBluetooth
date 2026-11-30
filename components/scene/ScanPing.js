@@ -9,10 +9,12 @@
 var GAP_MS = 1000;
 var lastAt = -Infinity;
 
-// Whether a ping at `now` (ms) is heard; if it is, it becomes the last one
-function due(now) {
-    if (now - lastAt < GAP_MS)
+// Whether a ping at `at` (ms, the wall clock when left out) is heard; if it
+// is, it becomes the last one
+function due(at) {
+    var t = at === undefined ? Date.now() : at;
+    if (t - lastAt < GAP_MS)
         return false;
-    lastAt = now;
+    lastAt = t;
     return true;
 }

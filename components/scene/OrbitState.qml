@@ -102,7 +102,7 @@ Item {
         if (born > scanPingAt && (!freezeWhenIdle || interacting)) {
             scanPingAt = born;
             // Another view awake at the same time may have rung this wave
-            if (ScanPing.due(Date.now()))
+            if (ScanPing.due())
                 sounds.play("ping");
         }
     }
