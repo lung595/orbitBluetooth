@@ -20,7 +20,7 @@ function connectNote(why, name) {
         return { "title": who + " was not paired", "hint": "Its services could not be checked", "anchor": "pairing-safety" };
     if (why === "connect")
         return { "title": who + " did not connect", "hint": "Is it on, and close by?", "anchor": "if-it-does-not-connect" };
-    return { "title": "Could not pair " + (name || "this device"), "hint": "Put it in pairing mode, then drag it in again", "anchor": "if-it-does-not-connect" };
+    return { "title": "Could not pair " + (name || "this device"), "hint": "Put it in pairing mode, then try again", "anchor": "if-it-does-not-connect" };
 }
 
 // "Turn on" was pressed but Bluetooth stayed off: something blocks it
@@ -73,11 +73,11 @@ function levelNote(why) {
 function wiredNote(why, name) {
     var who = name || "This output";
     var notes = {
-        "not-connected": { "title": who + " is not plugged in", "hint": "Plug it in and let it show in the sound settings, then add it again", "anchor": "wired-outputs" },
+        "not-connected": { "title": who + " is not plugged in", "hint": "Plug it in, then add it again", "anchor": "wired-outputs" },
         "no-latency": { "title": who + " reports no delay", "hint": "Hold the early output back by hand if you hear an echo", "anchor": "limits" },
         "member-out": { "title": who + " was unplugged", "hint": "The others keep listening together", "anchor": "wired-outputs" },
         "member-left": { "title": who + " was unplugged", "hint": "Listening together ended with it", "anchor": "wired-outputs" },
-        "source": { "title": who + " is where the sound comes from", "hint": "Orbit sets its wait; nudge it with Wired delay in the settings", "anchor": "wired-delay" }
+        "source": { "title": who + " is where the sound comes from", "hint": "Orbit sets its wait: nudge it with Wired delay", "anchor": "wired-delay" }
     };
     return notes[why] || null;
 }
@@ -96,27 +96,27 @@ function togetherNote(why, name, member) {
     var who = name || "This device";
     var notes = {
         "same": { "title": "Pick different devices", "hint": "Drag one device onto another" },
-        "bad-address": { "title": "Not a Bluetooth or wired output", "hint": "Use an address like AA:BB:CC:DD:EE:FF, or the name of a wired output (alsa_output.…)" },
+        "bad-address": { "title": "Not a Bluetooth or wired output", "hint": "Use AA:BB:CC:DD:EE:FF or a wired output's name (alsa_output.…)" },
         "too-few": { "title": "Listening together needs two devices", "hint": "Drag one device onto another" },
-        "too-many": { "title": "Up to " + Together.MAX_MEMBERS + " devices listen together", "hint": "Let one leave first: drag it out, or right-click it, then Remove from group" },
-        "outside": { "title": "Drop it onto a device that listens together", "hint": "Only one group listens together: drag it onto a member, or stop the group first" },
+        "too-many": { "title": "Up to " + Together.MAX_MEMBERS + " devices listen together", "hint": "Let one leave first: drag it out, or Remove from group" },
+        "outside": { "title": "Drop it onto a device that listens together", "hint": "Only one group at a time: drop it on a member" },
         "already": { "title": who + " already listens together", "hint": "Drag another device onto it to add that one" },
-        "in-group": { "title": who + " listens together", "hint": "Pull it out of the group first (drag it out, or right-click, Remove from group), then hide it", "anchor": "hiding-devices-the-black-hole" },
+        "in-group": { "title": who + " listens together", "hint": "Pull it out of the group first, then hide it", "anchor": "hiding-devices-the-black-hole" },
         "hidden-full": { "title": "Too many hidden devices", "hint": "Bring one back first: click the black hole, then Show", "anchor": "hiding-devices-the-black-hole" },
         "not-member": { "title": who + " is not listening together", "hint": "Only a device in the session can leave it" },
         "no-session": { "title": "Nobody listens together yet", "hint": "Drag one connected device onto another first" },
-        "not-connected": { "title": who + " is not connected", "hint": "Connect it (or plug it in, for a wired output) first, then drag it onto a device that listens" },
-        "no-audio": { "title": who + " has no sound output yet", "hint": "It does not play sound, or its audio is not ready: try again in a moment", "anchor": "works-with-multipoint-headsets" },
-        "in-call": { "title": who + " is in call mode", "hint": "A headset on its call profile plays mono: switch it back to music first" },
-        "source": { "title": who + " is where the sound comes from", "hint": "Only the other outputs can be held back by hand: make another one the output you hear, or hold the early one back", "anchor": "limits" },
+        "not-connected": { "title": who + " is not connected", "hint": "Connect it, or plug it in, then try again" },
+        "no-audio": { "title": who + " has no sound output yet", "hint": "Its audio is not ready: try again in a moment", "anchor": "works-with-multipoint-headsets" },
+        "in-call": { "title": who + " is in call mode", "hint": "Calls play mono: switch it back to music first" },
+        "source": { "title": who + " is where the sound comes from", "hint": "Only the other outputs can be held back by hand", "anchor": "limits" },
         "no-latency": { "title": who + " reports no delay", "hint": "Hold the early output back by hand if you hear an echo", "anchor": "limits" },
         "member-out": { "title": who + " disconnected", "hint": "The others keep listening together" },
         "member-left": { "title": who + " disconnected", "hint": "Listening together ended with it" },
-        "link-stopped": { "title": "Listening together stopped", "hint": "The copy of the sound ended: drag a device onto another to start again" },
+        "link-stopped": { "title": "Listening together stopped", "hint": "Drag a device onto another to start again" },
         "none": { "title": "Nothing is shared", "hint": "Drag a connected device onto another to listen together" },
         // The group chooser (GroupChooser): too little ticked, or no room left in the group
-        "pick-more": { "title": "Tick another output", "hint": "Tick the outputs that should play together, then press the button" },
-        "full": { "title": "The group is full", "hint": "Up to " + Together.MAX_MEMBERS + " devices listen together: untick one, or let a member leave" }
+        "pick-more": { "title": "Tick another output", "hint": "Tick the outputs to play together, then press the button" },
+        "full": { "title": "The group is full", "hint": "Up to " + Together.MAX_MEMBERS + " listen together: untick one first" }
     };
     var n = notes[why] || notes["link-stopped"];
     return { "title": n.title, "hint": n.hint, "anchor": n.anchor || "listen-together" };

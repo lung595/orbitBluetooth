@@ -28,7 +28,7 @@ function split(derivedPath, basePath, extra) {
     eq(derivedName + ": no property declared twice", both.join(","), "");
 }
 
-split("components/scene/OrbitScene.qml", "components/scene/OrbitState.qml", ["orbitRoot", "cardOpen", "detailOpen", "awake", "canStepBack", "menuOpen"]);
+split("components/scene/OrbitScene.qml", "components/scene/OrbitState.qml", ["orbitRoot", "cardOpen", "detailOpen", "looking", "awake", "canStepBack", "menuOpen"]);
 // The body's motion writes these; its state never depends on them
 split("components/device/DeviceBody.qml", "components/device/BodyState.qml", ["focused", "focusScale", "popScale", "shakeX", "swallowScale", "hovered", "dragging"]);
 
@@ -56,5 +56,61 @@ for (const file of list("components/device", ".qml")) {
 }
 // The pattern still finds them: a format change would pass with zero checks
 eq("the device Behaviors are found", gated >= 15, true);
+
+// Perf guard (alive but light: ~2 % of a core while open, nothing when hidden).
+// One frame clock (OrbitPhysics' FrameAnimation drives scene.fxTime), no QML
+// animation that loops for ever, and every repeating Timer either binds its
+// `running:` (so hiding the view stops it) or stops itself.
+let timers = 0;
+function qmlFiles(dir) {
+    const out = [];
+    for (const name of list(dir, ""))
+        out.push(...(name.endsWith(".qml") ? [dir + "/" + name] : name.includes(".") ? [] : qmlFiles(dir + "/" + name)));
+    return out;
+}
+for (const path of qmlFiles("components").concat(list(".", ".qml"))) {
+    const src = code(read(path));
+    if (!path.endsWith("/OrbitPhysics.qml"))
+        eq(path + " has no FrameAnimation (one clock: OrbitPhysics)", /\bFrameAnimation\s*\{/.test(src), false);
+    eq(path + " loops no animation for ever", /Animation\.Infinite/.test(src), false);
+    for (const m of src.matchAll(/^\s*Timer \{/gm)) {
+        let depth = 0, end = m.index + m[0].length - 1;
+        for (; end < src.length; end++) {
+            depth += src[end] === "{" ? 1 : src[end] === "}" ? -1 : 0;
+            if (depth === 0)
+                break;
+        }
+        let own = src.slice(m.index + m[0].length, end);
+        if (!/repeat:\s*true/.test(own))
+            continue;
+        const id = (own.match(/^\s*id: (\w+)$/m) || [])[1];
+        while (/\{[^{}]*\}/.test(own))
+            own = own.replace(/\{[^{}]*\}/g, "");
+        const bound = /^\s*running:\s*(?!true\s*$)\S/m.test(own);
+        const stops = !!id && new RegExp("\\b" + id + "\\.stop\\(\\)").test(src) || /\bstop\(\)/.test(src.slice(m.index, end));
+        const line = src.slice(0, m.index + m[0].search(/\S/)).split("\n").length;
+        eq(path + ":" + line + " repeating Timer binds running or stops itself", bound || stops, true);
+        timers++;
+    }
+}
+eq("the repeating Timers are found", timers >= 10, true);
+
+// A screen reader skips the drawn layers: every Canvas, Shape and ShaderEffect
+// says Accessible.ignored, so only the parts that do something are read out
+let layers = 0;
+for (const path of qmlFiles("components").concat(list(".", ".qml"))) {
+    const src = code(read(path));
+    for (const m of src.matchAll(/^\s*(Canvas|Shape|ShaderEffect) \{/gm)) {
+        let depth = 0, end = m.index + m[0].length - 1;
+        for (; end < src.length; end++) {
+            depth += src[end] === "{" ? 1 : src[end] === "}" ? -1 : 0;
+            if (depth === 0)
+                break;
+        }
+        eq(path + ": its " + m[1] + " is ignored by a screen reader", /Accessible\.ignored: true/.test(src.slice(m.index, end)), true);
+        layers++;
+    }
+}
+eq("the drawn layers are found", layers >= 40, true);
 
 done();

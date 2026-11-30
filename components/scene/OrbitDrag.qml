@@ -62,7 +62,6 @@ Item {
 
     function end() {
         const b = scene.dragBody;
-        scene.dragBody = null;
         if (!b)
             return;
         // The gesture's state is cleared before its outcome runs: leaving the
@@ -70,12 +69,7 @@ Item {
         // another member, bodies come and go), and nothing of the drag may be
         // left behind if that goes wrong
         const mate = scene.togetherDrop, hide = b.hideArmed, armed = b.armed;
-        b.dragging = false;
-        b.armed = false;
-        b.hideArmed = false;
-        scene.holeFeed = 0;
-        scene.togetherDrop = null;
-        scene.wake();
+        cancel();
         if (mate && !hide) {
             scene.together.drop(b, mate);
         } else if (hide) {
@@ -91,5 +85,19 @@ Item {
             else
                 scene.startConnect(b);
         }
+    }
+
+    // The gesture ends with no outcome (Escape): the body springs back to its slot
+    function cancel() {
+        const b = scene.dragBody;
+        scene.dragBody = null;
+        if (!b)
+            return;
+        b.dragging = false;
+        b.armed = false;
+        b.hideArmed = false;
+        scene.holeFeed = 0;
+        scene.togetherDrop = null;
+        scene.wake();
     }
 }

@@ -35,12 +35,17 @@ function ringSlot(g, i, n, phase) {
 // Slot i of n in the outer belt at radius r (normalised), skewed by the
 // body's own hash and floating by `amp` px on the time-driven clock
 function beltSlot(g, i, n, phase, hash, r, clock, amp) {
-    const a = phase + ((i + 0.5) / Math.max(1, n)) * Math.PI * 2 + (hash - 0.5) * 0.35;
+    const a = beltAngle(i, n, phase, hash);
     const ph = hash * 40;
     return {
         "x": g.cx + Math.cos(a) * g.rx * r + Math.sin(clock * 0.8 + ph) * amp,
         "y": g.cy + Math.sin(a) * g.ry * r + Math.cos(clock * 0.63 + ph) * amp * 0.8
     };
+}
+
+// The angle of that slot on the belt's ellipse, its float aside
+function beltAngle(i, n, phase, hash) {
+    return phase + ((i + 0.5) / Math.max(1, n)) * Math.PI * 2 + (hash - 0.5) * 0.35;
 }
 
 // Belt radius for a signal strength (0..1): the stronger, the closer
@@ -102,11 +107,14 @@ function dragArm(g, holding, x, y) {
 
 // A body is caught within a disc of at least HIT_MIN px however small it is
 // drawn, so a planet far away in the profile view is as easy to click as a near
-// one (D297); wider when it is drawn wider (the source of a group)
-var HIT_MIN = 28;
+// one (D297); a little wider than its slot, up to the spacing separate() keeps
+// between neighbours (HIT_GROW) so their zones barely overlap, and wider still
+// when it is drawn wider (the source of a group)
+var HIT_MIN = 44;
+var HIT_GROW = 1.05;
 
 function hitDiameter(o) {
-    return Math.max(HIT_MIN, o.diameter * Math.max(1, o.baseScale));
+    return Math.max(HIT_MIN, o.diameter * Math.max(HIT_GROW, o.baseScale));
 }
 
 // A drop lands within twice a disc's radius of its centre, and never closer

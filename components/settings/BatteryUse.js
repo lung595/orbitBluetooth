@@ -11,7 +11,7 @@ var LEVELS = {
 };
 
 var USES = {
-    "scanSeconds": { level: "medium", why: "The radio stays on for the whole scan" },
+    "autoScan": { level: "medium", why: "The radio scans for as long as a view is open" },
     "ancEngine": { level: "medium", why: "Always connected keeps a link open to the headset" },
     "scopeFps": { level: "low", why: "Only while a card shows; Smooth draws twice as often" },
     "desktopAmbient": { level: "medium", why: "Keeps moving while uncovered; frozen when hidden" }

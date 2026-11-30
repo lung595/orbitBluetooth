@@ -51,9 +51,9 @@ Item {
         tally.check("it wraps onto centred lines", [hint.lineCount > 1, hint.horizontalAlignment === Text.AlignHCenter], [true, true]);
         fake.dragBody = null;
         hint.bodyCount = 0;
-        tally.check("a short hint keeps its own width", [hint.text, hint.width === hint.implicitWidth, hint.lineCount], ["Tap the center to scan", true, 1]);
+        tally.check("a short hint keeps its own width", [hint.text, hint.width === hint.implicitWidth, hint.lineCount], ["Click the center to scan", true, 1]);
         hint.bodyCount = 2;
-        tally.check("a hint that goes away keeps its words while it fades", [hint.text, hint.opacity < 0.6], ["Tap the center to scan", true]);
+        tally.check("a hint that goes away keeps its words while it fades", [hint.text, hint.opacity < 0.6], ["Click the center to scan", true]);
         tally.finish();
     }
 }

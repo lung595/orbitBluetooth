@@ -45,6 +45,33 @@ function thread(a, aR, b, bR) {
     };
 }
 
+// Once the pointer is over a device it could join, one halo wraps both
+// bodies: a capsule from `a` to `b` with `pad` of room, by its centre,
+// length, thickness and angle (degrees)
+function pairHalo(a, aR, b, bR, pad) {
+    const dx = b.px - a.px, dy = b.py - a.py;
+    const r = Math.max(aR, bR) + pad;
+    return {
+        "x": (a.px + b.px) / 2,
+        "y": (a.py + b.py) / 2,
+        "length": Math.hypot(dx, dy) + 2 * r,
+        "thickness": 2 * r,
+        "angle": Math.atan2(dy, dx) * 180 / Math.PI
+    };
+}
+
+// Where "Drop to listen together" sits: centred on the target, `gap` above
+// the higher of the two bodies, so the carried one never covers it; null
+// until the pointer is over the target (`locked`)
+function dropLabel(locked, a, aR, b, bR, gap) {
+    if (!locked)
+        return null;
+    return {
+        "x": b.px,
+        "y": Math.min(a.py - aR, b.py - bR) - gap
+    };
+}
+
 // The index of the target nearest to body `a`, or -1 when there is none
 function nearest(a, targets) {
     let best = -1, bestD = Infinity;

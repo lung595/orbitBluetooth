@@ -1,7 +1,7 @@
 // The detail card's wording: kind line, status icon, status and detail lines (CardStatus.js).
 // Run from the plugin root: gjs tests/card.test.js (or every file: sh tests/run.sh)
 imports.searchPath.unshift(imports.system.programPath ? imports.system.programPath.replace(/\/[^\/]*$/, "") : "tests");
-const { load, eq, done } = imports.lib;
+const { load, eq, read, list, done } = imports.lib;
 
 const Charge = load("Charge.js");
 const CardStatus = load("CardStatus.js");
@@ -34,5 +34,14 @@ eq("detail: connected, no battery", CardStatus.detailText(body({ connected: true
 eq("detail: signal", CardStatus.detailText(body({ rawSignal: 0.456 }), null, -1), "Signal 46%");
 eq("detail: out of range", CardStatus.detailText(body({ rawSignal: 0 }), null, -1), "Out of range");
 eq("detail: no body", CardStatus.detailText(null, null, -1), "");
+
+// The tech details start folded and are never saved (a save rewrites
+// plugin_settings.json and reloads every surface)
+eq("tech details folded by default", /property bool detailsUnfolded: false\b/.test(read("components/scene/OrbitState.qml")), true);
+eq("the fold is not a preference", /detailsUnfolded/.test(read("components/common/Prefs.qml")), false);
+eq("the card's stats wait for the fold", [read("components/card/CardBattery.qml"), read("components/card/FocusCard.qml")].every(t => /detailsOpen \? card\.statItems|!card\.detailsOpen \? \[\] : card\.statItems/.test(t)), true);
+
+// The "make it ring" sound is generated with the others (scripts/gen_sounds.py)
+eq("the ring sound ships", list("sounds", ".wav").includes("ring.wav") && /"ring\.wav"/.test(read("scripts/gen_sounds.py")), true);
 
 done();

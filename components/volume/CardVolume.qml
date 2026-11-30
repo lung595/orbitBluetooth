@@ -20,6 +20,13 @@ TwoLevels {
     listening: live && ready
     looking: seen && ready
 
+    // The facts' rows follow the card's Details fold (FocusCard), kept for
+    // the session, not the visit the pop-up's scope keeps
+    property bool detailsOpen: false
+    unfolded: detailsOpen
+    function scopeShown(on) {
+    }
+
     // No level of its own: say why, with the guide's link (value 10)
     readonly property var note: ready && !split && !deviceAudio ? {
         "text": "Its volume follows this PC",

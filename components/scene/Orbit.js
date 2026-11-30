@@ -82,3 +82,9 @@ function idle(step, previous, list, before) {
 function signature(list) {
     return list.map(d => d.address + (d.connected ? "+" : "-") + (d.paired || d.bonded ? "p" : "")).join(" ");
 }
+
+// How many of the picked devices are strangers: neither connected nor paired.
+// The scan chip shows it while scanning.
+function found(list) {
+    return list.filter(d => !d.connected && !d.paired && !d.bonded).length;
+}

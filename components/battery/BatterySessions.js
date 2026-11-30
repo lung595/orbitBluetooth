@@ -6,14 +6,19 @@
 // (value 6). BatteryHistoryStore.qml is the only code that touches the disk.
 
 var THRESHOLDS = [10, 15, 20, 30];
-var DEFAULT_THRESHOLD = 20;
+var DEFAULT_THRESHOLD = 15;
 // Fewer usable sessions than this and the answer is "unknown", never a guess
 var MIN_SESSIONS = 3;
 // Only the latest sessions count: a worn battery drains faster than an old one
 var RECENT_SESSIONS = 10;
 var KEEP_MS = 365 * 24 * 3600 * 1000;
-// A discharge with no reading for this long is cut, since what happened in between is unknown
-var MAX_GAP_MS = 2 * 3600 * 1000;
+// A discharge with no reading for this long is cut, since what happened in
+// between is unknown. Levels arrive only when they change: a headset in 10 %
+// steps that lasts 30 h, or a mouse in 1 % steps that lasts 300 h, is silent
+// for 3 h at a time, so the gap is two days, not two hours.
+// shortcut: a device silent for more than 2 days per step (a keyboard in 10 %
+// steps lasting months) never records a session; upgrade if one shows up.
+var MAX_GAP_MS = 48 * 3600 * 1000;
 // A session is usable for the estimate only if it lasted and dropped enough to measure a rate
 var MIN_USABLE_MS = 30 * 60 * 1000;
 var MIN_USABLE_DROP = 5;
@@ -22,11 +27,14 @@ var MAX_SESSIONS_PER_DEVICE = 200;
 var MAX_DEVICES = 64;
 // A clock set slightly ahead is tolerated; further than this a time is not believed
 var FUTURE_SLACK_MS = 24 * 3600 * 1000;
+// The settings chart shows this much of the history
+var WEEK_MS = 7 * 24 * 3600 * 1000;
 
 // ---- Sessions ------------------------------------------------------------
 
+// `peak`: the level a charge left the device at, -1 when none; see feed()
 function newTracker() {
-    return { open: null };
+    return { open: null, peak: -1 };
 }
 
 function _close(open) {
@@ -42,7 +50,10 @@ function _begin(r) {
 // Returns { tracker, ended } where `ended` is a finished session or null.
 // A session is one stretch of discharge: it ends on charging, on a gap with no
 // reading, on a level that went up while not charging, on a clock that went
-// backwards, or on disconnect().
+// backwards, or on disconnect(). After a charge (reported, or seen as a rise)
+// the next one starts at the first level below the one the charge reached: a
+// device may sit full on its charger for hours, and levels come only when they
+// change, so the top reading's time is not when the discharge began.
 function feed(tracker, reading) {
     var open = tracker.open;
     var at = reading.at;
@@ -54,23 +65,26 @@ function feed(tracker, reading) {
         return { tracker: tracker, ended: null };
 
     var ended = null;
+    var peak = tracker.peak >= 0 ? tracker.peak : -1;
     if (open) {
-        var cut = reading.charging || at < open.lastAt || at - open.lastAt > MAX_GAP_MS || level > open.lastLevel;
-        if (cut) {
+        var rose = level > open.lastLevel;
+        if (reading.charging || rose || at < open.lastAt || at - open.lastAt > MAX_GAP_MS) {
             ended = _close(open);
             open = null;
+            if (rose)
+                peak = level;
         }
     }
-    if (reading.charging)
-        return { tracker: { open: null }, ended: ended };
+    if (reading.charging || (!open && peak >= 0 && level >= peak))
+        return { tracker: { open: null, peak: level }, ended: ended };
     if (!open)
-        return { tracker: { open: _begin(reading) }, ended: ended };
-    return { tracker: { open: { start: open.start, from: open.from, lastAt: at, lastLevel: level } }, ended: ended };
+        return { tracker: { open: _begin(reading), peak: -1 }, ended: ended };
+    return { tracker: { open: { start: open.start, from: open.from, lastAt: at, lastLevel: level }, peak: -1 }, ended: ended };
 }
 
 // The device went away: its session ends at the last reading
 function disconnect(tracker) {
-    return { tracker: { open: null }, ended: tracker.open ? _close(tracker.open) : null };
+    return { tracker: newTracker(), ended: tracker.open ? _close(tracker.open) : null };
 }
 
 function usable(s) {
@@ -94,13 +108,63 @@ function estimate(sessions, level) {
     return { known: true, minutes: Math.round(level / perHour * 60), sessions: good.length };
 }
 
+// What the views show of a device's history (the daemon publishes it): the
+// hours a full charge lasts, 0 until MIN_SESSIONS usable sessions; how many
+// usable sessions there are; the sessions of the last 7 days for the chart.
+function summary(sessions, now) {
+    var all = sessions || [];
+    var full = estimate(all, 100);
+    return {
+        hours: full.known ? full.minutes / 60 : 0,
+        usable: all.filter(usable).length,
+        week: all.filter(function (s) {
+            return s.end >= now - WEEK_MS && s.start <= now;
+        })
+    };
+}
+
+// The chart's day columns from t0 to now (ms), newest first: the local
+// midnight each one starts at, the last one at or before t0. Calendar days,
+// not 24 h steps: the days around a clock change last 23 or 25 h.
+function midnights(now, t0) {
+    var out = [];
+    for (var k = 0; ; k++) {
+        var d = new Date(now);
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - k);
+        out.push(d.getTime());
+        if (d.getTime() <= t0)
+            return out;
+    }
+}
+
+// A discharge as the chart draws it from t0 on: null once it ended before
+// t0 (the published week is as old as the daemon's last publish), cut at t0
+// with the level on its line there when it began before.
+function clip(s, t0) {
+    if (s.end < t0)
+        return null;
+    if (s.start >= t0)
+        return s;
+    return {
+        start: t0,
+        end: s.end,
+        from: s.from + (s.to - s.from) * (t0 - s.start) / (s.end - s.start),
+        to: s.to
+    };
+}
+
 // ---- Low battery ---------------------------------------------------------
 
 // Percent above the threshold at which a discharge counts as over
 var REARM_MARGIN = 5;
 
+// The setting's value ("off", "10", ... or a number) as a percent; 0 is off
 function thresholdOf(value) {
-    return THRESHOLDS.indexOf(value) >= 0 ? value : DEFAULT_THRESHOLD;
+    if (value === "off" || value === 0)
+        return 0;
+    var n = Number(value);
+    return THRESHOLDS.indexOf(n) >= 0 ? n : DEFAULT_THRESHOLD;
 }
 
 function newAlert() {
@@ -114,8 +178,11 @@ function newAlert() {
 // while a 19 -> 22 -> 18 jitter around the threshold stays one alert). With Do not disturb on
 // it neither fires nor disarms, so the warning still comes once DND is off.
 // The notification itself is silent (the caller sends it without a sound).
+// A threshold of "off" never fires.
 function lowBattery(alert, level, charging, threshold, dnd) {
     var limit = thresholdOf(threshold);
+    if (!limit)
+        return { alert: alert, fire: false };
     if (charging || (typeof level === "number" && level >= limit + REARM_MARGIN))
         return { alert: { armed: true }, fire: false };
     if (typeof level !== "number" || !alert.armed || level > limit || dnd)

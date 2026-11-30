@@ -75,6 +75,7 @@ Item {
                     "y": o.py
                 });
                 tally.check("over a device it could join, the thread is whole", [scene.togetherDrop === o, h.invitation.item.locked], [true, true]);
+                tally.check("one halo wraps both, and the label says the drop", [!!h.invitation.item.pair, !!h.invitation.item.label], [true, true]);
             }
         },
         {

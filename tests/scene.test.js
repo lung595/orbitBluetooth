@@ -71,6 +71,9 @@ eq("a window without layout yet does not count", Cover.covered(spaces, [{ worksp
     eq("not idle: a body to add", Orbit.idle(Orbit.plan([], { a: a }, {}), {}, [a], ""), false);
     eq("not idle: the first refresh", Orbit.idle(same, { a: a }, [a], "\u0000"), false);
     eq("an unknown leaving entry is not resolved", Object.keys(Orbit.plan([{ address: "z", leaving: true }], {}, {}).devices), []);
+    // The scan chip counts strangers only: a paired or connected device was found long ago
+    eq("found: only devices neither connected nor paired", Orbit.found([{ connected: true }, { paired: true }, { bonded: true }, {}, { connected: false, paired: false }]), 2);
+    eq("found: nothing picked, nothing found", Orbit.found([]), 0);
 }
 
 // Orbit physics: a 200x100 scene, ring at 0.5, black hole far away
@@ -85,6 +88,7 @@ eq("a window without layout yet does not count", Cover.covered(spaces, [{ worksp
     eq("belt radius: stronger signal, closer (clamped)", [Physics.beltRadius(g, 0), Physics.beltRadius(g, 1), Physics.beltRadius(g, 5)].map(r), [1, 0.8, 0.8]);
     eq("belt slot without float: on the ellipse", (s => [r(s.x), r(s.y)])(Physics.beltSlot(g, 0, 2, 0, 0.5, 1, 0, 0)), [100, 90]);
     eq("float stays within its amplitude", Math.abs(Physics.beltSlot(g, 0, 2, 0, 0.5, 1, 3.7, 4).x - 100) <= 4, true);
+    eq("belt angle: the slot's own (the comet comes in along it)", r(Physics.beltAngle(0, 2, 0, 0.5)), r(Math.PI / 2));
 
     const b = { px: 0, py: 0, vx: 0, vy: 0 };
     for (let i = 0; i < 300; i++)
@@ -170,8 +174,10 @@ eq("a window without layout yet does not count", Cover.covered(spaces, [{ worksp
     eq("drop: a smaller body (far in the ring) has a smaller zone", [Physics.dropOnto(mover, [big], 240, 50) === big, Physics.dropOnto(mover, [Object.assign({}, big, { baseScale: 0.5 })], 240, 50)], [true, null]);
     eq("drop: a tiny planet keeps the 60 px floor", [Physics.dropRadius(Object.assign({}, mate, { diameter: 10 })), Physics.dropRadius(Object.assign({}, mate, { diameter: 10, baseScale: 0.2 }))], [60, 60]);
     // The zone a click lands in (D297)
-    eq("hit: at least 28 px, however small the disc is drawn", [Physics.HIT_MIN, Physics.hitDiameter({ diameter: 51, baseScale: 0.2 }), Physics.hitDiameter({ diameter: 20, baseScale: 0.3 })], [28, 51, 28]);
-    eq("hit: as wide as the disc when it is drawn wider than the body", [Physics.hitDiameter({ diameter: 51, baseScale: 1.2 }), Physics.hitDiameter({ diameter: 51, baseScale: 1 })], [51 * 1.2, 51]);
+    eq("hit: at least 44 px, however small the disc is drawn", [Physics.HIT_MIN, Physics.hitDiameter({ diameter: 51, baseScale: 0.2 }), Physics.hitDiameter({ diameter: 20, baseScale: 0.3 })], [44, 51 * 1.05, 44]);
+    eq("hit: as wide as the disc when it is drawn wider than its slot, else 5 % wider", [Physics.hitDiameter({ diameter: 51, baseScale: 1.2 }), Physics.hitDiameter({ diameter: 51, baseScale: 1 })], [51 * 1.2, 51 * 1.05]);
+    // Two neighbours at the spacing separate() keeps (1.05 slots apart) touch, no more
+    eq("hit: neighbours' zones do not overlap at their spacing", Physics.hitDiameter({ diameter: 51, baseScale: 1 }) <= 51 * 1.05, true);
 }
 
 // --- keepInside: the menus and chooser stay off the scene's edge -------------------------

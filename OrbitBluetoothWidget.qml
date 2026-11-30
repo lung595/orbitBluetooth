@@ -6,7 +6,8 @@ import qs.Modules.Plugins
 import "components/device"
 import "components/scene"
 import "components/common/Hidden.js" as Hidden
-import "components/device/DeviceCatalog.js" as Catalog
+import "components/device/Battery.js" as Battery
+import "components/device/TileText.js" as TileText
 import "diagnostics/Log.js" as Log
 
 // Bar pill + bar popout + Control Center tile. The Control Center detail is a
@@ -33,28 +34,17 @@ PluginComponent {
         return all.filter(d => d && d.connected && !Hidden.isHidden(hiddenDevices, d.address));
     }
     readonly property var overrides: pluginData.glyphOverrides ?? ({})
+    // What the daemon publishes: UPower's battery readings, the headsets' noise control
+    readonly property var globals: PluginService.globalVars[pluginId] ?? ({})
     // The bar icon's colour, one rule for the horizontal and vertical pills
     readonly property color iconColor: BluetoothService.enabled ? (connectedDevices.length ? Theme.primary : Theme.widgetIconColor ?? Theme.surfaceText) : Theme.surfaceVariantText
 
     // --- Control Center -------------------------------------------------------
-    ccWidgetIcon: !BluetoothService.enabled ? "bluetooth_disabled" : connectedDevices.length > 0 ? "bluetooth_connected" : "bluetooth"
+    // Off keeps the plain rune, as DMS's own Bluetooth tile does: the struck-out
+    // one read as broken, and the tile's unfilled look already says off
+    ccWidgetIcon: !BluetoothService.enabled ? "bluetooth" : TileText.icon(connectedDevices, overrides)
     ccWidgetPrimaryText: "OrbitBluetooth"
-    // The tile is narrow and cannot elide: long device names would spill out
-    function short(name) {
-        return name.length > 12 ? name.slice(0, 11).trimEnd() + "…" : name;
-    }
-    ccWidgetSecondaryText: {
-        if (!BluetoothService.available)
-            return "Unavailable";
-        if (!BluetoothService.enabled)
-            return "Off";
-        const n = connectedDevices.length;
-        if (n === 0)
-            return "No devices";
-        if (n === 1)
-            return short(Catalog.deviceName(connectedDevices[0]));
-        return n + " devices";
-    }
+    ccWidgetSecondaryText: TileText.subtitle(BluetoothService.available, BluetoothService.enabled, connectedDevices, overrides, globals, pluginData.ancEnabled ?? true)
     ccWidgetIsActive: BluetoothService.enabled
     // Compact orbit (440 / 1.4) when the Control Center opens; grows while a
     // detail card is open so the card fits without scrolling
@@ -81,64 +71,70 @@ PluginComponent {
     }
 
     // --- Bar ------------------------------------------------------------------
-    component ConnectedStack: Row {
-        spacing: -4
-        Repeater {
-            model: root.connectedDevices.slice(0, 3)
-            Rectangle {
-                width: root.iconSize + 2
-                height: width
-                radius: width / 2
-                color: Theme.surfaceContainerHigh
-                border.width: 1
-                border.color: Theme.withAlpha(Theme.primary, 0.5)
-                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-
-                DeviceGlyph {
-                    anchors.centerIn: parent
-                    width: parent.width * 0.64
-                    height: width
-                    kind: Catalog.resolve(modelData, root.overrides)
-                    color: Theme.primary
-                    stroke: 1.8
-                }
-            }
-        }
+    // A middle click on the pill steps the first headset to its next noise
+    // control mode (the daemon's session, as DMS's media pill pauses on one).
+    // Nothing happens without a headset Orbit can talk to.
+    function cycleAnc() {
+        const anc = PluginService.pluginDaemonInstances[pluginId]?.anc;
+        const address = anc?.primary("") ?? "";
+        if (address)
+            anc.cycle(address);
     }
 
     horizontalBarPill: Component {
-        Row {
-            spacing: Theme.spacingXS
+        PillOrbit {
+            devices: root.connectedDevices
+            overrides: root.overrides
+            power: root.globals.power ?? ({})
+            bluetoothOn: BluetoothService.enabled
+            iconColor: root.iconColor
+            iconSize: root.iconSize
 
-            DankIcon {
-                name: root.ccWidgetIcon
-                size: root.iconSize
-                color: root.iconColor
-                anchors.verticalCenter: parent.verticalCenter
-                visible: root.connectedDevices.length === 0
-            }
-            ConnectedStack {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: root.connectedDevices.length > 0
+            // The pill's own area takes the left and right buttons only
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.MiddleButton
+                onClicked: root.cycleAnc()
             }
         }
     }
 
     verticalBarPill: Component {
-        Column {
-            spacing: 2
-            DankIcon {
-                name: root.ccWidgetIcon
-                size: root.iconSize
-                color: root.iconColor
-                anchors.horizontalCenter: parent.horizontalCenter
+        Item {
+            id: vertical
+            implicitWidth: column.implicitWidth
+            implicitHeight: column.implicitHeight
+            // The lowest battery of the connected devices, -1 when none tells
+            readonly property int percent: TileText.lowest(root.connectedDevices, root.globals.power)
+
+            Column {
+                id: column
+                spacing: 2
+                DankIcon {
+                    name: BluetoothService.enabled && root.connectedDevices.length > 0 ? "bluetooth_connected" : "bluetooth"
+                    size: root.iconSize
+                    color: root.iconColor
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+                StyledText {
+                    visible: root.connectedDevices.length > 0
+                    text: root.connectedDevices.length
+                    color: Theme.primary
+                    font.pixelSize: Theme.fontSizeSmall
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+                StyledText {
+                    visible: vertical.percent >= 0
+                    text: vertical.percent + "%"
+                    color: vertical.percent <= Battery.CRITICAL_MAX ? Theme.error : Theme.primary
+                    font.pixelSize: Theme.fontSizeSmall
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
             }
-            StyledText {
-                visible: root.connectedDevices.length > 0
-                text: root.connectedDevices.length
-                color: Theme.primary
-                font.pixelSize: Theme.fontSizeSmall
-                anchors.horizontalCenter: parent.horizontalCenter
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.MiddleButton
+                onClicked: root.cycleAnc()
             }
         }
     }

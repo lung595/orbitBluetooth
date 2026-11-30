@@ -20,6 +20,8 @@ Item {
     property real depth: scene.centre.away
     // The black hole's event horizon radius, which the drag gestures measure from
     readonly property real holeHorizon: blackHole.horizon
+    // Its "Hidden · N", which the devices' names keep off
+    readonly property Item holeLabel: blackHole.visible ? blackHole.label : null
 
     // Desktop glass: a theme-tinted smoky veil that dissolves into the wallpaper
     // (stronger with the depth: blurring a smooth gradient would show nothing)
@@ -29,13 +31,21 @@ Item {
         strength: Depth.veilStrength(backdrop.scene.prefs.desktopBackdrop, skyDepth.shown)
     }
 
+    // px of lean per px the dragged device is from the middle
+    readonly property real leanRate: 0.025
+
     Starfield {
         id: stars
-        x: -12 + backdrop.scene.centre.shift.x + (backdrop.scene.dragBody && backdrop.scene.motion ? -(backdrop.scene.dragX - backdrop.scene.cx) * 0.025 : 0)
-        y: -12 + backdrop.scene.centre.shift.y + (backdrop.scene.dragBody && backdrop.scene.motion ? -(backdrop.scene.dragY - backdrop.scene.cy) * 0.025 : 0)
+        lean: backdrop.scene.dragBody && backdrop.scene.motion ? Qt.point(-(backdrop.scene.dragX - backdrop.scene.cx) * backdrop.leanRate, -(backdrop.scene.dragY - backdrop.scene.cy) * backdrop.leanRate) : Qt.point(0, 0)
+        // A device dragged to a corner of the scene
+        reach: backdrop.leanRate * Math.hypot(backdrop.scene.width, backdrop.scene.height) / 2
+        x: -12 + backdrop.scene.centre.shift.x + lean.x
+        y: -12 + backdrop.scene.centre.shift.y + lean.y
         width: backdrop.scene.width + 24
         height: backdrop.scene.height + 24
         clock: backdrop.scene.clock
+        // The sky dims to 55 % while Bluetooth is off (OnOff.js)
+        opacity: backdrop.scene.onOff.stars
         // Nothing twinkles or flies behind the blurred copy: it is a still texture
         animate: backdrop.scene.motion && backdrop.scene.active && !skyDepth.frozen
         shootingStars: backdrop.scene.prefs.shootingStars && backdrop.scene.awake && !skyDepth.frozen
@@ -104,7 +114,8 @@ Item {
         spin: backdrop.scene.holeSpin
         // Brief brightening of the ring after swallowing a shooting star
         flash: Math.max(0, 1 - (backdrop.scene.fxTime - backdrop.scene.holeFlashAt) / 0.6) * 0.8
-        visible: backdrop.scene.btOn && backdrop.scene.width > 0
+        // The list has no room for it: hidden devices stay hidden there
+        visible: backdrop.scene.btOn && backdrop.scene.width > 0 && !backdrop.scene.listMode
         onClicked: backdrop.scene.hiddenOpen ? backdrop.scene.closeHidden() : backdrop.scene.openHidden()
         Behavior on feed {
             NumberAnimation {
@@ -120,7 +131,7 @@ Item {
         depth: backdrop.depth
         motion: backdrop.scene.motion
         hold: blackHole.hovered || backdrop.scene.holeFeed > 0 || backdrop.scene.hiddenOpen
-        token: [blackHole.count, backdrop.scene.glass, backdrop.scene.prefs.holeStyle, backdrop.scene.prefs.showLabels]
+        token: [blackHole.count, backdrop.scene.glass, backdrop.scene.prefs.holeStyle]
     }
 
     // Dims the backdrop in focus mode (elliptical on glass: no hard edge)

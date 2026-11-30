@@ -10,6 +10,7 @@ import QtQuick.Shapes
 // even drawn while the copy is whole.
 Shape {
     id: outline
+    Accessible.ignored: true
 
     // How whole the copy is, 0..1: the outline shows as it falls to 0
     required property real solid

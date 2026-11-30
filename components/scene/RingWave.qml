@@ -6,6 +6,7 @@ import QtQuick.Shapes
 // animation is fine here (rule 23 only bans durable ones).
 Shape {
     id: wave
+    Accessible.ignored: true
     required property var scene
     // The orbit's geometry (the scene's, or the profile view's, flatter)
     property var geo: wave.scene

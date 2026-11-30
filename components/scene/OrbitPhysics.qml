@@ -1,6 +1,8 @@
 import QtQuick
 import "Physics.js" as Physics
 import "../centre/Perspective.js" as Perspective
+import "OnOff.js" as OnOff
+import "../device/LabelSpread.js" as LabelSpread
 
 // Drives the orbit scene: one step() moves every body and the black hole,
 // advances the clocks, then decides how often the next step comes.
@@ -43,17 +45,30 @@ Item {
             "homeHash": 0.62
         })
 
+    // Addresses that already had a body in this view: BlueZ forgets an
+    // unpaired device 30 s after a scan stops, and one found again is not news
+    property var _shown: ({})
+
     function kick() {
         _lively = true;
         _calmFor = 0;
         scene.settled = false;
     }
 
-    // Places a body for its first frame: spat out of the black hole, or at
-    // its own spot just outside the belt
-    function _spawn(b, geo) {
+    // Places a body for its first frame: thrown out of the core by the big
+    // bang, spat out of the black hole, or at its own spot just outside the belt
+    // (`slotAngle`: where its belt slot is)
+    function _spawn(b, geo, slotAngle) {
         const from = scene.spawnFrom[b.address];
-        if (from) {
+        if (scene.onOff.banging) {
+            // It waits, unseen, for the burst; then its spring to its place
+            // overshoots, which is the burst
+            if (scene.onOff.t < OnOff.BURST)
+                return;
+            b.px = centre.host.x;
+            b.py = centre.host.y;
+            b.pop();
+        } else if (from) {
             b.px = from.x;
             b.py = from.y;
             const next = Object.assign({}, scene.spawnFrom);
@@ -61,10 +76,24 @@ Item {
             scene.spawnFrom = next;
             b.pop();
         } else {
-            const a = b.homeHash * Math.PI * 2;
-            b.px = geo.cx + Math.cos(a) * geo.rx * 1.25;
-            b.py = geo.cy + Math.sin(a) * geo.ry * 1.25;
+            // Found while scanning (not around when the view opened, never
+            // shown in it before): it flies in from beyond the clipped edge
+            // like a comet; with Reduce motion it starts where the others do
+            // and only wears the "new" dot.
+            // shortcut: any body first shown during a scan counts, so turning on
+            // "Show unnamed" or "More devices" while scanning sends comets too;
+            // tell them apart by the device's first sighting if anyone minds
+            const news = scene.offerPrimed && scene.discovering && !b.connected && !b.paired && !_shown[b.address];
+            const far = news && scene.motion ? 2.2 : 1.25;
+            // A comet comes in on the ray of its own slot, so it falls straight
+            // onto it instead of crossing the view
+            const a = news ? slotAngle : b.homeHash * Math.PI * 2;
+            b.px = geo.cx + Math.cos(a) * geo.rx * far;
+            b.py = geo.cy + Math.sin(a) * geo.ry * far;
+            if (news)
+                b.arrive();
         }
+        _shown[b.address] = true;
         b.spawned = true;
     }
 
@@ -111,17 +140,100 @@ Item {
                 "k": 260,
                 "zeta": 0.9
             };
+        } else if (b.imploding) {
+            // Bluetooth went off: a point a little round and nearer the core,
+            // from wherever it is now, which the spring winds into a spiral
+            // (the core itself, so it works behind a group too)
+            const h = centre.host;
+            const p = OnOff.spiral(b.px - h.x, b.py - h.y, geo.rx, geo.ry);
+            t = {
+                "x": h.x + p.x,
+                "y": h.y + p.y,
+                "k": 50,
+                "zeta": 0.9
+            };
         } else if (b.leaving) {
             const a = Math.atan2(b.py - geo.cy, b.px - geo.cx);
             t.x = geo.cx + Math.cos(a) * geo.rx * 1.3;
             t.y = geo.cy + Math.sin(a) * geo.ry * 1.3;
             t.k = 30;
         }
-        if (!b.dragging && !b.focused && !b.swallowing && !held)
+        // Not while it falls in: separate keeps bodies off the core
+        if (!b.dragging && !b.focused && !b.swallowing && !held && !b.imploding)
             Physics.separate(geo, b, t, all, !!s.focusBody, centre.core);
         if (!s.motion && !b.dragging)
             t.zeta = 1;
         return t;
+    }
+
+    // The place each name took on the last step (LabelSpread.spread's `last`)
+    property var _labelPlaces: ({})
+    // Whose name wins a crowded spot: the one in hand, then the one looked at
+    function _labelRank(b) {
+        return b.focused ? 0 : b.dragging ? 1 : b.hovered ? 2 : b.connected ? 3 : 4;
+    }
+    // Spreads the shown names so that none covers another (LabelSpread.js), and
+    // glides each to its new place; true while one is still on its way
+    function _spreadLabels(all, dt) {
+        const s = scene;
+        const shown = [];
+        for (const b of all) {
+            if (b.caption.shown)
+                shown.push(b);
+            else if (b.labelDx || b.labelDy || b.labelFlip) {
+                b.labelDx = 0;
+                b.labelDy = 0;
+                b.labelFlip = false;
+            }
+        }
+        if (!shown.length)
+            return false;
+        shown.sort((a, b) => _labelRank(a) - _labelRank(b) || (a.address < b.address ? -1 : 1));
+        const boxes = shown.map(b => {
+            const c = b.caption;
+            const below = b.py + c.gap, over = b.py - c.gap - c.height;
+            return {
+                "key": b.address,
+                "x": b.px - c.width / 2,
+                "y": c.natural ? over : below,
+                "w": c.width,
+                "h": c.height,
+                "alt": c.natural ? below : over
+            };
+        });
+        const others = [];
+        const host = s.world.hostLabel;
+        if (host.text !== "" && host.opacity > 0.05)
+            others.push({ "x": host.x, "y": host.y, "w": host.width, "h": host.height });
+        const hole = s.holeLabel;
+        if (hole) {
+            const p = hole.mapToItem(s.world, 0, 0);
+            others.push({ "x": p.x, "y": p.y, "w": hole.width, "h": hole.height });
+        }
+        const out = LabelSpread.spread(boxes, others, { "x": 0, "y": 0, "w": s.width, "h": s.height }, _labelPlaces);
+        const places = {};
+        const k = s.motion ? Math.min(1, dt * 12) : 1;
+        let gliding = false;
+        out.forEach((o, i) => {
+            const b = shown[i];
+            places[o.key] = o.place;
+            // A change of side is a jump: the glide is for a move on the same side
+            if (b.labelFlip !== o.flip) {
+                b.labelFlip = o.flip;
+                b.labelDx = o.dx;
+                b.labelDy = o.dy;
+                return;
+            }
+            const dx = Math.abs(o.dx - b.labelDx) < 0.5 ? o.dx : b.labelDx + (o.dx - b.labelDx) * k;
+            const dy = Math.abs(o.dy - b.labelDy) < 0.5 ? o.dy : b.labelDy + (o.dy - b.labelDy) * k;
+            if (dx !== b.labelDx)
+                b.labelDx = dx;
+            if (dy !== b.labelDy)
+                b.labelDy = dy;
+            gliding = gliding || dx !== o.dx || dy !== o.dy;
+        });
+        _labelPlaces = places;
+        return gliding;
     }
 
     function step(dt) {
@@ -174,8 +286,11 @@ Item {
         let moving = !!s.dragBody || centre.travelling || ghost.fading;
         let maxLag = 0;     // px, farthest any body is from where it should be
         for (const b of all) {
-            if (!b.spawned)
-                _spawn(b, geo);
+            if (!b.spawned) {
+                _spawn(b, geo, Physics.beltAngle(outer.indexOf(b), outer.length, outerPhase, b.homeHash));
+                if (!b.spawned)
+                    continue;
+            }
             // The signal glides to its new value (about 0.9 s, as the old
             // Behavior did); with Reduce motion it is put there at once
             const ds = b.signalTarget - b.signal;
@@ -213,6 +328,7 @@ Item {
         s.holeX = h.px;
         s.holeY = h.py;
         moving = moving || Physics.moving(h, slot.x, slot.y);
+        moving = _spreadLabels(all, dt) || moving;
 
         // A body far from its place (released, snapping, flying to a card)
         // switches to display-synced frames; back to the timer after 0.25 s
@@ -241,13 +357,20 @@ Item {
         }
         // The comet is checked whenever the scene can be seen, not only while
         // awake: on the desktop, awake follows the pointer, and a connect
-        // pending for up to 25 s froze mid-comet once the pointer left
-        if (s.active && s.visible && s.width > 0 && !s.screenAsleep && !s.covered)
+        // pending for up to 25 s froze mid-comet once the pointer left. The
+        // list hides the orbit: its row says "Cancel", no frame is drawn for it
+        if (s.active && s.visible && s.width > 0 && !s.screenAsleep && !s.covered && !s.listMode) {
             for (const b of all)
                 if (b.phase === "connecting")
                     comet = true;
-        fx = fx || comet;
-        const fast = comet || s.detailOpen || centre.travelling || ghost.fading;
+            // After a stop, the scan waves in flight finish their trip, awake
+            // or not (a stop while not awake leaves none, OrbitScene)
+            fx = fx || (s.scanBusy && !s.discovering && s.motion);
+        }
+        // Bluetooth turned off or on: its one-shot plays to the end (OrbitOnOff
+        // stops it itself if the scene is hidden meanwhile)
+        fx = fx || comet || s.onOff.busy;
+        const fast = comet || s.detailOpen || centre.travelling || ghost.fading || s.onOff.busy;
         _fxFast = fast;
         // Ambient's slow drift on the desktop with nobody around: bodies move
         // a few px per second, more frames would not show (P123)

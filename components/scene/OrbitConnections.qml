@@ -76,8 +76,14 @@ Item {
     function failConnect(b, why) {
         if (!b || b.phase !== "connecting")
             return;
+        // Retry starts the same connection again, from where the device is
         if (why)
-            connections.scene.explain(Guide.connectNote(why, Catalog.deviceName(b.device)));
+            connections.scene.explain(Object.assign(Guide.connectNote(why, Catalog.deviceName(b.device)), {
+                "action": {
+                    "label": "Retry",
+                    "run": () => connections.startConnect(b)
+                }
+            }));
         b.phase = "idle";
         b.shake();
         connections.scene.sounds.play("error");
@@ -167,13 +173,25 @@ Item {
     }
 
     // Unpairs the device, and drops what Orbit kept about it (its icon
-    // choice), so it comes back as new
+    // choice, its star), so it comes back as new
     function forget(b) {
         if (!b || !b.device)
             return;
         connections.scene.clearFocus();
         connections.scene.prefs.setGlyphOverride(b.address, "auto");
+        connections.scene.prefs.setFavourite(b.address, false);
         b.device.forget();
+    }
+
+    // The card's star. On: BlueZ trusts it (it may connect to this PC) and
+    // Orbit connects it when Bluetooth turns on. Off: only Orbit's part;
+    // Trusted stays, or the device would have to ask before each connection
+    function setFavourite(b, on) {
+        if (!b || !b.device)
+            return;
+        if (on)
+            b.device.trusted = true;
+        connections.scene.prefs.setFavourite(b.address, on);
     }
 
     // Any connection edge, including ones made elsewhere (auto-reconnect)
@@ -191,8 +209,16 @@ Item {
             connections.scene.sounds.play("connect");
         } else {
             b.release();
-            connections.scene.emitWave(false);
-            connections.scene.sounds.play("disconnect");
+            // Bluetooth going off drops every link: the implosion says it, not
+            // a wave and a sound per device (Notifier stays silent too).
+            // shortcut: a switch made outside Orbit still plays the first drops
+            // (BlueZ ends the links before Powered goes false), upgrade to the
+            // adapter's Disabling state if Quickshell exposes it reliably
+            const s = connections.scene;
+            if (s.btOn && Date.now() - s.onOff.offAskedAt > 2000) {
+                s.emitWave(false);
+                s.sounds.play("disconnect");
+            }
         }
         connections.scene.wake();
     }

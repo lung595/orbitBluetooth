@@ -13,6 +13,8 @@ QtObject {
 
     readonly property var categories: Index.CATEGORIES
     property string pluginId: "orbitBluetooth"
+    // The PluginSettings the pages write through (a page's reset)
+    property var settings: null
     // Where Orbit's widget is placed in DMS's layout (read only, see Placement.js)
     readonly property var placed: Placement.where(SettingsData.barConfigs, SettingsData.controlCenterWidgets, SettingsData.desktopWidgetInstances, pluginId)
     // Opens on "Getting started" while the widget is placed nowhere, on the

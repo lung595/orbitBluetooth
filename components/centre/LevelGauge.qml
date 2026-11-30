@@ -9,6 +9,7 @@ import "Gauge.js" as Gauge
 // colour changes, and nothing in it animates.
 Shape {
     id: gauge
+    Accessible.ignored: true
 
     // Radius of the arc's centre line in px, the level 0..1 and the band's width
     property real radius: 56

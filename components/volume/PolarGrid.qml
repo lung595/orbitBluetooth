@@ -6,6 +6,7 @@ import qs.Common
 // Painted once per size or color change, never per frame
 Canvas {
     id: gridCanvas
+    Accessible.ignored: true
 
     // The scope (PolarScope.qml): its geometry, ink and grid switch
     required property var scope

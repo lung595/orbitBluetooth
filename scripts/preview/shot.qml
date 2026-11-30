@@ -78,6 +78,8 @@ Window {
     readonly property bool fold: parts.indexOf("fold") > 0 || unfold
     readonly property bool unfold: parts.indexOf("unfold") > 0
     readonly property bool facts: parts.indexOf("facts") > 0
+    // "-star": the headset of the focus shots is a favourite
+    readonly property bool star: parts.indexOf("star") > 0
     readonly property string mode: parts[0]
     readonly property string out: args[args.length - 1]
     readonly property bool glass: mode.startsWith("desktop") || parts.indexOf("glass") > 0
@@ -111,7 +113,10 @@ Window {
                 },
                 "holeStyle": mode === "holetess" ? "tesseract" : "blackhole",
                 "chargeBeamStyle": win.beam,
-                "desktopBackdrop": bright ? 50 : 72
+                "desktopBackdrop": bright ? 50 : 72,
+                "favouriteDevices": star ? {
+                    "02:00:00:00:10:06": true
+                } : {}
             });
         SettingsData.reduceMotion = reduce;
         Pipewire.playing = !silent;
@@ -145,12 +150,17 @@ Window {
             autoScan: false
             previewDevices: win.devices
             audioRoute: fakeRoute
+            codecs: fakeCodecs
             foldVolume: win.fold
             volumeUnfolded: win.unfold
             cornerRadius: win.glass ? 0 : 16
         }
     }
 
+    FakeCodecs {
+        id: fakeCodecs
+        route: fakeRoute
+    }
     FakeRoute {
         id: fakeRoute
         focusDevice: scene.focusBody ? scene.focusBody.device : null
@@ -332,7 +342,9 @@ Window {
             if (facts)
                 facts._all = State.fakeSinks;
             const line = win.findNamed(win.contentItem, "factsLine");
-            if (line)
+            // The card's Details (its own fold), or the pop-up's info button
+            scene.detailsUnfolded = win.facts;
+            if (line && line.foldable)
                 line.source.unfolded = win.facts;
             graphTimer.start();
         }

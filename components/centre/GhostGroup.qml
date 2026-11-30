@@ -53,6 +53,7 @@ Item {
             color: Theme.withAlpha(view.night.primary, view.hovered ? 0.16 : 0.07)
         }
         Shape {
+            Accessible.ignored: true
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
             ShapePath {

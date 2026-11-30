@@ -66,6 +66,7 @@ Item {
     visible: linked
 
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
 

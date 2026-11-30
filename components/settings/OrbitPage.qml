@@ -10,6 +10,10 @@ CategoryPage {
 
     // --- Orbit -----------------------------------------------------------------
 
+    SettingsPreview {
+        visible: !page.view.filtering
+    }
+
     SelectionSetting {
         settingKey: "maxDevices"
         visible: page.shown("maxDevices")
@@ -28,10 +32,26 @@ CategoryPage {
     }
 
     ToggleSetting {
-        settingKey: "showUnnamed"
-        visible: page.shown("showUnnamed")
-        label: page.label("showUnnamed")
-        description: page.help("showUnnamed")
+        settingKey: "labelBattery"
+        visible: page.shown("labelBattery")
+        label: page.label("labelBattery")
+        description: page.help("labelBattery")
+        defaultValue: true
+    }
+
+    ToggleSetting {
+        settingKey: "labelAnc"
+        visible: page.shown("labelAnc")
+        label: page.label("labelAnc")
+        description: page.help("labelAnc")
+        defaultValue: true
+    }
+
+    ToggleSetting {
+        settingKey: "labelCodec"
+        visible: page.shown("labelCodec")
+        label: page.label("labelCodec")
+        description: page.help("labelCodec")
         defaultValue: false
     }
 
@@ -68,14 +88,24 @@ CategoryPage {
         defaultValue: true
     }
 
-    FineDelayRow {
-        visible: page.shown("togetherFineDelay")
-        owner: page
-        settings: page.settings
-    }
-
     HabitsRow {
         owner: page
         settings: page.settings
     }
+
+    // Folded under "Advanced"
+    advanced: [
+        ToggleSetting {
+            settingKey: "showUnnamed"
+            visible: page.shown("showUnnamed")
+            label: page.label("showUnnamed")
+            description: page.help("showUnnamed")
+            defaultValue: false
+        },
+        FineDelayRow {
+            visible: page.shown("togetherFineDelay")
+            owner: page
+            settings: page.settings
+        }
+    ]
 }

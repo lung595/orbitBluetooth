@@ -5,6 +5,7 @@ import "../scene"
 import "DeviceCatalog.js" as Catalog
 import "../centre/Centre.js" as Centre
 import "../centre/Perspective.js" as Perspective
+import "../scene/OnOff.js" as OnOff
 
 // One orbiting device: its place, size and fade on the orbit, and its parts.
 // What it knows about the device lives in its base type BodyState, its
@@ -70,6 +71,12 @@ BodyState {
     property real roleDiameter: 0
     property real popScale: 1
     property real shakeX: 0
+    // Where the label spread (OrbitPhysics, LabelSpread.js) put its name: on
+    // the other side, moved by dx, dy from there, so that no name covers another
+    property real labelDx: 0
+    property real labelDy: 0
+    property bool labelFlip: false
+    readonly property Item caption: bodyLabel.column
 
     // Focus mode: the glyph flies to the card and grows (BodyMotion)
     readonly property bool focused: scene.focusBody === body
@@ -117,6 +124,14 @@ BodyState {
     readonly property real ringScale: (slotMix * depthScale + (1 - slotMix) * (0.66 + 0.34 * signal) * Perspective.lean(depth, profile)) * connectedMix * (scene.glass ? 0.75 : 1) * scene.centre.system.k
     readonly property real baseScale: focused ? 1 : ringScale + (roleDiameter / diameter - ringScale) * roleMix
     readonly property bool hovered: mouse.containsMouse && !scene.cardOpen
+    // Told to the scene for the first-use arrow (GestureHint): no overlay
+    // over the sky may take the bodies' hover
+    onHoveredChanged: {
+        if (hovered)
+            scene.pointedBody = body;
+        else if (scene.pointedBody === body)
+            scene.pointedBody = null;
+    }
     // How whole it is drawn: a copy behind the source of a group is drawn over it, so
     // it keeps only a dashed outline there (whole again when it is picked: the
     // focus card shows it big)
@@ -131,7 +146,15 @@ BodyState {
     // Bodies on the far side of the ring pass behind the host core (z 50); in
     // the profile view everything sorts by height (Centre.bodyZ)
     z: focused ? 20000 : dragging ? 10000 : Centre.bodyZ(body, scene.centre.grouped, scene.centre.groupZ)
-    opacity: leaving ? 0 : (spawned ? 1 : 0) * ((scene.cardOpen && !focused) ? 0.1 : 1) * (inSlot ? 1 : dormant ? 0.75 : 0.8 + 0.2 * signal)
+    // Bluetooth went off: it spirals into the core (OrbitPhysics) and is
+    // swallowed there, shrinking on its visual (not on the opacity: its
+    // Behavior would restart every frame)
+    readonly property bool imploding: leaving && scene.onOff.imploding
+    // Gone with Bluetooth: swallowed, and still nothing once the implosion is
+    // over and until the body is removed (or at once, when it snapped)
+    readonly property bool fallen: leaving && !scene.btOn
+    readonly property real implode: fallen ? OnOff.shrink(scene.onOff.t, homeHash) : 1
+    opacity: leaving && !imploding ? 0 : (spawned ? 1 : 0) * ((scene.cardOpen && !focused) ? 0.1 : 1) * (inSlot ? 1 : dormant ? 0.75 : 0.8 + 0.2 * signal) * (quiet ? 0.55 : 1)
 
     Behavior on opacity {
         enabled: body.scene.motion
@@ -141,8 +164,11 @@ BodyState {
         }
     }
 
-    onLeavingChanged: if (leaving)
-        removeTimer.start()
+    // An imploding body stays until the implosion is over
+    onLeavingChanged: if (leaving) {
+        removeTimer.interval = scene.onOff.imploding ? OnOff.IMPLODE_MS : 420;
+        removeTimer.start();
+    }
     Timer {
         id: removeTimer
         interval: 420
@@ -156,16 +182,21 @@ BodyState {
             return;
         motion.pop();
     }
+    // Found while scanning: the comet's tail and the "new" dot (ArrivalFx)
+    function arrive() {
+        arrival.start();
+    }
     function celebrate() {
         if (!body.scene.motion)
             return;
-        lockRing.lock();
-        motion.pulseTether();
+        // The tether draws out first: the ring and the pulse come as it lands
+        motion.drawTether();
     }
     function release() {
         if (!body.scene.motion)
             return;
         lockRing.release();
+        motion.retractTether();
     }
     function shake() {
         if (!body.scene.motion)
@@ -183,6 +214,7 @@ BodyState {
         body: body
         visual: visual
         tether: tetherRoot
+        lockRing: lockRing
     }
 
     // --- Tether to the host core (lives in the scene's tether layer) ---------
@@ -202,7 +234,7 @@ BodyState {
     Item {
         id: visual
         anchors.fill: parent
-        scale: body.baseScale * body.popScale * body.focusScale * body.hoverScale * body.hideMix * body.swallowScale
+        scale: body.baseScale * body.popScale * body.focusScale * body.hoverScale * body.hideMix * body.swallowScale * body.implode
         // Slightly dimmer on the far side (as dark as it is small in the profile
         // view). Changes every frame, so it lives here and not in the body's
         // opacity (whose Behavior would restart endlessly and never finish
@@ -228,9 +260,23 @@ BodyState {
             body: body
         }
 
+        ArrivalFx {
+            id: arrival
+            body: body
+        }
+
         LockRing {
             id: lockRing
             body: body
+        }
+
+        // Its radar echo while the scan sphere shows (not for a group's member or a body on its card)
+        Loader {
+            anchors.fill: parent
+            active: body.scene.scanBusy && body.scene.active && body.scene.motion && !body.focused && body.role === "" && !body.leaving && !body.swallowing
+            sourceComponent: ScanEcho {
+                owner: body
+            }
         }
 
         // The device the volume keys move, while it is not the output you hear
@@ -238,7 +284,7 @@ BodyState {
             anchors.fill: parent
             active: !!body.scene.audioRoute && body.scene.audioRoute.marked === body.address
             sourceComponent: TargetMark {
-                body: body
+                owner: body
             }
         }
 
@@ -247,14 +293,18 @@ BodyState {
             anchors.centerIn: parent
             active: body.role === "copy" && body.hovered
             sourceComponent: MemberLevel {
-                body: body
+                owner: body
             }
         }
     }
 
     BodyLabel {
+        id: bodyLabel
         anchors.fill: parent
         body: body
+        // Falling into the core, its name goes first: it must not trail the
+        // spiral; thrown out by the big bang, it comes once the body is out
+        opacity: body.fallen ? OnOff.nameFade(body.scene.onOff.t) : body.scene.onOff.banging ? OnOff.nameRise(body.scene.onOff.t) : 1
     }
 
     QuickDisconnect {

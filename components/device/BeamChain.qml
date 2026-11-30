@@ -28,6 +28,7 @@ Item {
 
     // The unlit dots: a dash as short as the cap is round is a dot
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
         ShapePath {

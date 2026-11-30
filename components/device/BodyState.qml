@@ -23,6 +23,8 @@ Item {
     readonly property string kind: Catalog.resolve(device, scene.prefs.glyphOverrides)
     readonly property bool connected: device?.connected ?? false
     readonly property bool paired: (device?.paired || device?.bonded) ?? false
+    // Not offered for now (closed lately, or a neighbour's): drawn paler
+    readonly property bool quiet: !connected && !paired && scene.offerQuiet(address)
     // The headset's own battery report (noise-control helper), trusted while
     // its session is live or for ten minutes after: UPower often has no
     // charging state for headphones, and waiting for the level to rise is slow
@@ -52,7 +54,7 @@ Item {
     readonly property int battery: device?.batteryAvailable ? Math.round(device.battery * 100) : connected ? (power?.percentage ?? ancLevel) : -1
     // Rated life depends only on the model and mode: looked up once, not on every clock tick
     readonly property real ratedHours: Endurance.ratedHours(model, kind, ancMode)
-    readonly property var charge: connected && battery >= 0 ? Charge.analyze(scene.batteryLogFor(address), battery, power, scene.now, ratedHours) : null
+    readonly property var charge: connected && battery >= 0 ? Charge.analyze(scene.batteryLogFor(address), battery, power, scene.now, ratedHours, scene.learnedLifeFor(address)) : null
     // Time until empty, when discharging and known ("≈" unless the system says it)
     readonly property real minutesLeft: charge && !charging ? charge.minutesLeft : 0
     readonly property bool charging: charge?.state === "charging"

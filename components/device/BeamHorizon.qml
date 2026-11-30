@@ -41,6 +41,7 @@ Item {
 
     // The arc, in two halves so that it shifts from the host's colour to the device's
     Shape {
+        Accessible.ignored: true
         y: horizon.height / 2
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
@@ -99,6 +100,7 @@ Item {
         rotation: Geo.RING_ROTATION * 180 / Math.PI - horizon.heading
 
         Shape {
+            Accessible.ignored: true
             preferredRendererType: Shape.CurveRenderer
             ShapePath {
                 strokeColor: Theme.withAlpha(horizon.railColor, 0.3)

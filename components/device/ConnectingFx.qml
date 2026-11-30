@@ -35,6 +35,7 @@ Item {
 
             // Tail: a crescent that thins to nothing, brightest at the head
             Shape {
+                Accessible.ignored: true
                 anchors.fill: parent
                 preferredRendererType: Shape.CurveRenderer
 

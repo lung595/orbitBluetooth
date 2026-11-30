@@ -67,6 +67,7 @@ Item {
         property bool hiddenOpen: false
         property bool renaming: false
         property bool menuOpen: false
+        property bool helpOpen: false
         // A card is up over the sky (what the bodies read)
         readonly property bool cardOpen: !!focusBody || hiddenOpen || radar.open
         // The volume radar: stepBack closes it before anything else. Closed in these parts (its own test opens a real one)
@@ -235,9 +236,10 @@ Item {
         name: "views"
         when: false
     }
-    // An empty corner of the sky: no planet, card or chip lies there
+    // An empty corner of the sky: no planet, card or chip lies there (the
+    // bottom left holds the keys' line)
     function clickSky() {
-        mouse.mouseClick(scene, 12, scene.height - 12);
+        mouse.mouseClick(scene, scene.width - 12, scene.height - 12);
     }
 
     // Each step runs, then waits `then` ms before the next

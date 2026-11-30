@@ -10,6 +10,8 @@ import orbit_uninstall as U
 ID = "orbitBluetooth"
 # What the ghost group learned (D299): hashed members, a use count and a day
 HABIT_TAGS = "1a2b3c4d,9f8e7d6c"
+# A device the new-device offer remembers (Offers.js)
+OFFER_TAG = "5e6f7a8b"
 
 
 def write(path, data):
@@ -42,7 +44,8 @@ class Shell:
         self.session = os.path.join(root, "session.json")
         write(self.plugin_settings, {
             ID: {"enabled": True, "pcLevels": {}, "learnHabits": True,
-                 "togetherHabits": {HABIT_TAGS: {"n": 3, "d": 20000}}},
+                 "togetherHabits": {HABIT_TAGS: {"n": 3, "d": 20000}},
+                 "offerMemory": {OFFER_TAG: {"t": 20000, "s": 3, "i": 1, "u": 20007}}},
             "abyss": {"enabled": True},
         })
         write(self.settings, {
@@ -118,6 +121,8 @@ class SweepTest(unittest.TestCase):
                 text = f.read()
             self.assertNotIn(HABIT_TAGS, text)
             self.assertNotIn("togetherHabits", text)
+            self.assertNotIn(OFFER_TAG, text)
+            self.assertNotIn("offerMemory", text)
 
     def test_untouched_files_are_not_rewritten(self):
         os.remove(self.shell.manifest)
@@ -192,6 +197,19 @@ class SweepTest(unittest.TestCase):
         self.assertTrue(self.shell.run())
         with open(self.shell.settings) as f:
             self.assertEqual(f.read(), "{ not json")
+
+    def test_uninstall_removes_the_state_file_only(self):
+        # The first-use tips seen, in DMS's plugin state file beside session.json
+        folder = os.path.join(os.path.dirname(self.shell.session), "plugins")
+        os.makedirs(folder, exist_ok=True)
+        mine, other = os.path.join(folder, ID + "_state.json"), os.path.join(folder, "abyss_state.json")
+        write(mine, {"tipsSeen": 31})
+        write(other, {"x": 1})
+        self.assertFalse(self.shell.run())
+        self.assertTrue(os.path.exists(mine))
+        os.remove(self.shell.manifest)
+        self.assertTrue(self.shell.run())
+        self.assertEqual([os.path.exists(mine), read(other)], [False, {"x": 1}])
 
     def test_uninstall_removes_the_loopback_link(self):
         os.remove(self.shell.manifest)

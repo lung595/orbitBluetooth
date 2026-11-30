@@ -8,7 +8,8 @@ import "Address.js" as Address
 // What BlueZ does not keep, recorded as it happens: when each device
 // connected, its battery samples for the current connection, and what UPower
 // knows about it (charging state, discharge rate, health). Event-driven, no
-// timer. Every change is handed to `publish(name, value)`.
+// timer. Every change is handed to `publish(name, value)`; the battery
+// history and the notifications (BatteryWatch, Notifier) listen to the signals.
 Item {
     id: root
 
@@ -24,7 +25,20 @@ Item {
 
     readonly property int maxSamples: 64
 
-    function onConnection(device, connected) {
+    // A connection change; `initial` for a device already connected when the
+    // list was read (Orbit starting), which is no news
+    signal linked(var device, bool connected, bool initial)
+    // A new level of a connected device, and whether it sits on its charger
+    signal reading(var device, int percent, bool charging)
+
+    // UPower charging, fully charged or pending charge: on its charger, so
+    // not a discharge (a device with no UPower record shows it by a rising level)
+    function onPower(addr) {
+        const state = power[addr]?.state;
+        return state === 1 || state === 4 || state === 5;
+    }
+
+    function onConnection(device, connected, initial) {
         const addr = device.address;
         const next = Object.assign({}, since);
         const log = Object.assign({}, batteryLog);
@@ -39,6 +53,7 @@ Item {
         batteryLog = log;
         publish("since", since);
         publish("batteryLog", batteryLog);
+        linked(device, connected, initial === true);
     }
 
     function onBattery(device, percent) {
@@ -54,6 +69,7 @@ Item {
         log[addr] = samples;
         batteryLog = log;
         publish("batteryLog", batteryLog);
+        reading(device, percent, onPower(addr));
     }
 
     function setPower(addr, info) {
@@ -115,12 +131,17 @@ Item {
             // BlueZ battery, or the kernel/UPower one for HID-only devices
             readonly property int percent: modelData?.batteryAvailable ? Math.round(modelData.battery * 100) : (root.power[modelData?.address]?.percentage ?? -1)
 
-            onConnectedChanged: root.onConnection(modelData, connected)
+            // The level read again after a connection: it may have come
+            // before `connected` did, and the new log starts empty
+            onConnectedChanged: {
+                root.onConnection(modelData, connected, false);
+                root.onBattery(modelData, percent);
+            }
             onPercentChanged: root.onBattery(modelData, percent)
 
             Component.onCompleted: {
                 if (connected)
-                    root.onConnection(modelData, true);
+                    root.onConnection(modelData, true, true);
                 root.onBattery(modelData, percent);
             }
         }

@@ -33,6 +33,7 @@ PluginSettings {
         SettingsView {
             id: view
             pluginId: root.pluginId
+            settings: root
             compact: page.width < root.narrowWidth
         }
 
@@ -106,16 +107,19 @@ PluginSettings {
                             view: view
                             settings: root
                         }
+                        LookPage {
+                            view: view
+                        }
                         ScanningPage {
                             view: view
                         }
                         HeadphonesPage {
                             view: view
                         }
-                        VolumePage {
+                        BatteryPage {
                             view: view
                         }
-                        AudioPage {
+                        VolumePage {
                             view: view
                         }
                         SoundsPage {
@@ -125,7 +129,7 @@ PluginSettings {
                             view: view
                             pluginId: root.pluginId
                         }
-                        LookPage {
+                        AudioPage {
                             view: view
                         }
                         ResetPage {

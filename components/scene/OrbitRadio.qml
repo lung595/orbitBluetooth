@@ -8,7 +8,7 @@ import "../radio/Radio.js" as Radio
 // Tells, once per pair of outputs and per session, that two Bluetooth
 // outputs playing at once share one radio and may lose quality or cut (D293,
 // P170): never a silent limit (value 10), and never a quality traded away
-// (Orbit does not touch any device's codec). Said under the core while the
+// (Orbit changes a codec only when asked from the card). Said under the core while the
 // orbit is open, with the GitHub mark to the guide; nothing is stored.
 // The watch exists only while two outputs of the adapter do.
 Item {

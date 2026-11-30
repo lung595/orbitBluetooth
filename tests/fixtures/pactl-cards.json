@@ -1,0 +1,204 @@
+[
+  {
+    "index": 50,
+    "name": "alsa_card.pci-0000_00_1f.3",
+    "driver": "alsa",
+    "owner_module": "n/a",
+    "properties": {
+      "device.api": "alsa",
+      "device.description": "Built-in Audio"
+    },
+    "profiles": {
+      "off": {
+        "description": "Off",
+        "sinks": 0,
+        "sources": 0,
+        "priority": 0,
+        "available": true
+      },
+      "output:analog-stereo": {
+        "description": "Analog Stereo Output",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 6500,
+        "available": true
+      }
+    },
+    "active_profile": "output:analog-stereo",
+    "ports": {}
+  },
+  {
+    "index": 71,
+    "name": "bluez_card.AA_BB_CC_DD_EE_01",
+    "driver": "module-bluez5-device.c",
+    "owner_module": "n/a",
+    "properties": {
+      "device.api": "bluez5",
+      "device.bus": "bluetooth",
+      "device.description": "Acme Buds",
+      "api.bluez5.address": "AA:BB:CC:DD:EE:01"
+    },
+    "profiles": {
+      "off": {
+        "description": "Off",
+        "sinks": 0,
+        "sources": 0,
+        "priority": 0,
+        "available": true
+      },
+      "a2dp-sink": {
+        "description": "High Fidelity Playback (A2DP Sink)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 196608,
+        "available": true
+      },
+      "a2dp-sink-sbc": {
+        "description": "High Fidelity Playback (A2DP Sink, codec SBC)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 131072,
+        "available": true
+      },
+      "a2dp-sink-sbc_xq": {
+        "description": "High Fidelity Playback (A2DP Sink, codec SBC-XQ)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 131073,
+        "available": true
+      },
+      "a2dp-sink-aac": {
+        "description": "High Fidelity Playback (A2DP Sink, codec AAC)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 131077,
+        "available": true
+      },
+      "a2dp-sink-ldac": {
+        "description": "High Fidelity Playback (A2DP Sink, codec LDAC)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 131079,
+        "available": false
+      },
+      "a2dp-sink-faststream_duplex": {
+        "description": "High Fidelity Duplex (A2DP Source/Sink, codec FastStream)",
+        "sinks": 1,
+        "sources": 1,
+        "priority": 131074,
+        "available": true
+      },
+      "headset-head-unit": {
+        "description": "Headset Head Unit (HSP/HFP)",
+        "sinks": 1,
+        "sources": 1,
+        "priority": 65537,
+        "available": true
+      },
+      "headset-head-unit-cvsd": {
+        "description": "Headset Head Unit (HSP/HFP, codec CVSD)",
+        "sinks": 1,
+        "sources": 1,
+        "priority": 1,
+        "available": true
+      },
+      "headset-head-unit-msbc": {
+        "description": "Headset Head Unit (HSP/HFP, codec mSBC)",
+        "sinks": 1,
+        "sources": 1,
+        "priority": 2,
+        "available": true
+      }
+    },
+    "active_profile": "a2dp-sink-aac",
+    "ports": {}
+  },
+  {
+    "index": 72,
+    "name": "bluez_card.AA_BB_CC_DD_EE_02",
+    "driver": "module-bluez5-device.c",
+    "owner_module": "n/a",
+    "properties": {
+      "device.api": "bluez5",
+      "device.bus": "bluetooth",
+      "device.description": "Acme Headset",
+      "api.bluez5.address": "AA:BB:CC:DD:EE:02"
+    },
+    "profiles": {
+      "off": {
+        "description": "Off",
+        "sinks": 0,
+        "sources": 0,
+        "priority": 0,
+        "available": true
+      },
+      "a2dp-sink": {
+        "description": "High Fidelity Playback (A2DP Sink)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 196608,
+        "available": true
+      },
+      "a2dp-sink-sbc": {
+        "description": "High Fidelity Playback (A2DP Sink, codec SBC)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 131072,
+        "available": true
+      },
+      "a2dp-sink-aac": {
+        "description": "High Fidelity Playback (A2DP Sink, codec AAC)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 131077,
+        "available": true
+      },
+      "headset-head-unit": {
+        "description": "Headset Head Unit (HSP/HFP)",
+        "sinks": 1,
+        "sources": 1,
+        "priority": 65537,
+        "available": true
+      }
+    },
+    "active_profile": "headset-head-unit",
+    "ports": {}
+  },
+  {
+    "index": 73,
+    "name": "bluez_card.AA_BB_CC_DD_EE_03",
+    "driver": "module-bluez5-device.c",
+    "owner_module": "n/a",
+    "properties": {
+      "device.api": "bluez5",
+      "device.bus": "bluetooth",
+      "device.description": "Acme Speaker",
+      "api.bluez5.address": "AA:BB:CC:DD:EE:03"
+    },
+    "profiles": {
+      "off": {
+        "description": "Off",
+        "sinks": 0,
+        "sources": 0,
+        "priority": 0,
+        "available": true
+      },
+      "a2dp-sink": {
+        "description": "High Fidelity Playback (A2DP Sink)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 196608,
+        "available": true
+      },
+      "a2dp-sink-sbc": {
+        "description": "High Fidelity Playback (A2DP Sink, codec SBC)",
+        "sinks": 1,
+        "sources": 0,
+        "priority": 131072,
+        "available": true
+      }
+    },
+    "active_profile": "a2dp-sink",
+    "ports": {}
+  }
+]

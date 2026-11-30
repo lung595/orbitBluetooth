@@ -74,6 +74,12 @@ QtObject {
         return Qt.tint(connectedInk, Theme.withAlpha(behindInk, 1 - solid));
     }
 
+    // The host core while Bluetooth is off: a cold grey disc, darker than a
+    // device's on the night sky, a white one gone grey with a light theme
+    readonly property color coldTop: whiteBodies ? "#d3d6da" : "#26282c"
+    readonly property color coldBottom: whiteBodies ? "#b4b8be" : "#121316"
+    readonly property color coldEdge: ink(0.16)
+
     // The sky itself and the ink drawn on it. The sky is night in every theme
     // on purpose, so these are the one place its constants live; everything
     // else (sizes, radii, spacing) comes from Theme.

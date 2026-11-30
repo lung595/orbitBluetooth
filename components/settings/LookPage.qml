@@ -7,6 +7,10 @@ CategoryPage {
     id: page
     category: "look"
 
+    SettingsPreview {
+        visible: !page.view.filtering
+    }
+
     SelectionSetting {
         settingKey: "holeStyle"
         visible: page.shown("holeStyle")
@@ -82,12 +86,15 @@ CategoryPage {
         defaultValue: "normal"
     }
 
-    StringSetting {
-        settingKey: "imageFolder"
-        visible: page.shown("imageFolder")
-        label: page.label("imageFolder")
-        description: page.help("imageFolder")
-        placeholder: "~/Pictures/bluetooth"
-        defaultValue: ""
-    }
+    // Folded under "Advanced"
+    advanced: [
+        StringSetting {
+            settingKey: "imageFolder"
+            visible: page.shown("imageFolder")
+            label: page.label("imageFolder")
+            description: page.help("imageFolder")
+            placeholder: "~/Pictures/bluetooth"
+            defaultValue: ""
+        }
+    ]
 }

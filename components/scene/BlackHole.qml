@@ -4,10 +4,14 @@ import qs.Widgets
 import "../centre/Perspective.js" as Perspective
 import "../centre/Sun.js" as Sun
 import "../device"
+import "../device/DeviceCatalog.js" as Catalog
+import "../device/Spoken.js" as Spoken
+import "../common/Hidden.js" as Hidden
 
 // The "Hidden" planet: a small black hole parked in a corner of the scene.
 // Devices dragged into it disappear from the orbit (they stay connected);
-// clicking it lists them so they can be brought back.
+// clicking it lists them so they can be brought back. Its "Hidden · N" always
+// shows, and on hover the icons of what it holds orbit in its disk.
 //
 // The look is one fragment shader that lenses the starfield behind it, in
 // one of two styles picked in the settings: shaders/gargantua.frag
@@ -55,6 +59,7 @@ Item {
     }
 
     ShaderEffect {
+        Accessible.ignored: true
         anchors.fill: parent
         readonly property var source: patch
         readonly property real sizePx: hole.width
@@ -79,6 +84,26 @@ Item {
         }
     }
 
+    // Dust falling in while it holds devices: three grains placed from spin
+    // alone, which step() only advances while awake, so they cost a binding
+    // and stop with the scene; no model at all when off
+    Repeater {
+        model: hole.scene.motion && hole.count > 0 ? 3 : 0
+        Rectangle {
+            required property int index
+            readonly property real u: (hole.spin * 0.08 + index / 3) % 1
+            readonly property real angle: hole.spin * 1.2 + index * 2.1 + 4 * u * u
+            readonly property real dist: hole.lensRadius * (1 - u)
+            x: hole.width / 2 + Math.cos(angle) * dist - width / 2
+            y: hole.height / 2 + Math.sin(angle) * dist - height / 2
+            width: 1.2
+            height: 1.2
+            radius: 0.6
+            color: hole.night.tertiary
+            opacity: 0.35 * u * (1 - u) * 4
+        }
+    }
+
     // Name + how many devices it holds
     LabelGlow {
         x: holeName.x + holeName.width / 2 - width / 2
@@ -87,9 +112,12 @@ Item {
         spanY: holeName.height + 12
         color: hole.night.primary
         strength: 0.14
-        visible: holeName.visible
+        // Only on the glass desktop, like the devices' names
+        visible: hole.scene.glass
     }
 
+    // The label spread keeps the devices' names off it (OrbitPhysics)
+    readonly property alias label: holeName
     StyledText {
         id: holeName
         anchors.horizontalCenter: parent.horizontalCenter
@@ -98,10 +126,47 @@ Item {
         color: Qt.rgba(1, 1, 1, hole.hovered || hole.feed > 0.3 ? 0.88 : 0.7)
         font.pixelSize: Math.max(9, Math.round(hole.scene.bodySize * 0.2 * hole.lean))
         font.letterSpacing: 0.4
-        visible: hole.scene.prefs.showLabels || hole.hovered || hole.feed > 0
         Behavior on color {
             ColorAnimation {
                 duration: 160
+            }
+        }
+    }
+
+    // On hover, what it holds: up to six icons orbiting in the disk, placed from
+    // spin alone like the dust (it only turns while awake, and the hover wakes
+    // the scene), dimmer and smaller on the far side. Not behind the shader:
+    // the lensed sky it draws is opaque and would hide that half
+    Item {
+        id: preview
+        anchors.fill: parent
+        opacity: hole.hovered ? 1 : 0
+        visible: opacity > 0.01
+        Behavior on opacity {
+            enabled: hole.scene.motion
+            NumberAnimation {
+                duration: 180
+            }
+        }
+
+        Repeater {
+            id: held
+            model: preview.visible && hole.count > 0 ? Hidden.preview(hole.scene.prefs.hiddenDevices, hole.scene.deviceMap, 6) : []
+            DeviceGlyph {
+                required property var modelData
+                required property int index
+                readonly property real angle: hole.spin * 0.9 + index * 2 * Math.PI / held.count
+                // -1 far (up) .. 1 near (down)
+                readonly property real near: Math.sin(angle)
+                x: hole.width / 2 + Math.cos(angle) * hole.horizon * 2.3 - width / 2
+                y: hole.height / 2 + near * hole.horizon * 0.7 - height / 2
+                width: hole.scene.bodySize * 0.32 * hole.lean * (0.85 + 0.15 * near)
+                height: width
+                z: near
+                kind: Catalog.resolve(modelData.device ?? { "name": modelData.name }, hole.scene.prefs.glyphOverrides)
+                color: Qt.rgba(1, 1, 1, 0.9)
+                stroke: 1.4
+                opacity: 0.7 + 0.3 * near
             }
         }
     }
@@ -126,10 +191,14 @@ Item {
         id: area
         anchors.centerIn: parent
         // Comfortable target even though the hole itself is tiny
-        width: Math.max(hole.horizon * 2.6, hole.scene.bodySize * 0.8)
+        width: Math.max(hole.horizon * 3.2, hole.scene.bodySize)
         height: width
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+        Accessible.role: Accessible.Button
+        Accessible.name: Spoken.hidden(hole.count)
+        Accessible.description: "Opens the hidden devices"
+        Accessible.onPressAction: hole.clicked()
         onClicked: hole.clicked()
         onContainsMouseChanged: hole.scene.wake()
     }

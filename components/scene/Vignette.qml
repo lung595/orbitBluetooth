@@ -6,6 +6,7 @@ import QtQuick.Shapes
 // square radial gradient squashed to the parent's aspect), no layers/effects.
 Shape {
     id: v
+    Accessible.ignored: true
 
     property color color: "black"
     property real strength: 1

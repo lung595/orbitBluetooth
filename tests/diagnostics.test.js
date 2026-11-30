@@ -344,14 +344,15 @@ for (const code of Object.keys(Codes.CODES)) {
 }
 eq("every code with every hostile value gives a plain line", dirty, []);
 
-eq("a numeric setting is reported, not shown as ?", Allow.pick(Codes.SETTINGS, { "scanSeconds": 45 }), ["scanSeconds=45"]);
+eq("a numeric setting is reported, not shown as ?", Allow.pick(Codes.SETTINGS, { "maxDevices": 8 }), ["maxDevices=8"]);
 
 // --- Codes.js against the settings pages: B cannot drift from what the user can pick ---
 // Every settingKey of the pages is either listed in Codes.SETTINGS with exactly the
 // words (or number kind) of its choices, or left out on purpose.
 // Three behaviour flags live in Prefs.qml without a settings control of their own
 const KEPT_PREFS = ["keysOrbit", "keysReturned", "learnHabits"];
-const OMITTED = ["imageFolder", "factCard_", "factMore_"];
+// batteryHistory is a chart, not a choice: it has no value to report
+const OMITTED = ["imageFolder", "factCard_", "factMore_", "batteryHistory"];
 const keysFound = {};
 for (const n of list("components/settings", ".qml")) {
     const qml = read("components/settings/" + n);

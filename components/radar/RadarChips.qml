@@ -32,6 +32,9 @@ Column {
                     id: chip
                     required property var modelData
                     readonly property color ink: modelData.danger ? Theme.error : chips.paper.ink
+                    Accessible.role: Accessible.Button
+                    Accessible.name: modelData.label
+                    Accessible.onPressAction: chips.chosen(modelData.id)
 
                     width: row.implicitWidth + 22
                     height: Radar.PILL

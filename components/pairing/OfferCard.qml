@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import "../device"
 import "../device/DeviceCatalog.js" as Catalog
 
 // Offer card for a newly found, unpaired device
@@ -14,8 +15,24 @@ Rectangle {
     property string lastText: ""
     onOfferTextChanged: if (offerText)
         lastText = offerText
-    Component.onCompleted: if (offerText)
-        lastText = offerText
+    Component.onCompleted: {
+        if (offerText)
+            lastText = offerText;
+        _keepIcon();
+    }
+    // The icon Orbit guesses for it (or its picture), kept the same way
+    readonly property string kind: device ? Catalog.resolve(device, scene.prefs.glyphOverrides) : ""
+    readonly property string image: device ? scene.prefs.imageFor(device) : ""
+    property string lastKind: "bluetooth"
+    property string lastImage: ""
+    function _keepIcon() {
+        if (kind) {
+            lastKind = kind;
+            lastImage = image;
+        }
+    }
+    onKindChanged: _keepIcon()
+    onImageChanged: _keepIcon()
     readonly property bool shown: !!device && !device.connected && !(device.paired || device.bonded) && !scene.cardOpen && !scene.dragBody
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
@@ -40,6 +57,15 @@ Rectangle {
         id: offerRow
         anchors.centerIn: parent
         spacing: Theme.spacingS
+        DeviceGlyph {
+            objectName: "offerGlyph"
+            anchors.verticalCenter: parent.verticalCenter
+            width: Theme.fontSizeSmall + 4
+            height: width
+            kind: offer.lastKind
+            imageSource: offer.lastImage
+            color: offer.scene.night.ink(0.85)
+        }
         StyledText {
             anchors.verticalCenter: parent.verticalCenter
             text: offer.offerText || offer.lastText

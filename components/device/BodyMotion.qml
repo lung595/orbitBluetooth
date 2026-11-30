@@ -1,15 +1,17 @@
 import QtQuick
 
 // A body's one-shot motions: the focus grow and shrink, the pop, the shake, the
-// swallow into the black hole and the tether pulse. Each one writes a value
-// DeviceBody declares (focusScale, popScale, shakeX, swallowScale) and its
-// bindings multiply; nothing here runs between two motions.
+// swallow into the black hole, the tether pulse and its draw and retract. Each
+// one writes a value DeviceBody declares (focusScale, popScale, shakeX,
+// swallowScale) or the tether's (thickness, reach) and its bindings multiply;
+// nothing here runs between two motions.
 Item {
     id: motion
 
     required property var body
     required property Item visual       // turned by the swallow
     required property Item tether       // thickened by the pulse
+    required property Item lockRing     // closed once a drawn tether lands
 
     function pop() {
         popAnim.restart();
@@ -20,8 +22,13 @@ Item {
     function swallow() {
         swallowAnim.restart();
     }
-    function pulseTether() {
-        tetherPulse.restart();
+    function drawTether() {
+        retractAnim.stop();
+        drawAnim.restart();
+    }
+    function retractTether() {
+        drawAnim.stop();
+        retractAnim.restart();
     }
 
     // Focus mode: the glyph flies to the card and grows, breaking out of its
@@ -136,6 +143,42 @@ Item {
             to: 1.5
             duration: 600
             easing.type: Easing.OutCubic
+        }
+    }
+
+    // The tether draws out from the core; the ring and the pulse wait for it to land
+    SequentialAnimation {
+        id: drawAnim
+        NumberAnimation {
+            target: motion.tether
+            property: "reach"
+            from: 0
+            to: 1
+            duration: 350
+            easing.type: Easing.OutQuad
+        }
+        ScriptAction {
+            script: {
+                motion.lockRing.lock();
+                tetherPulse.restart();
+            }
+        }
+    }
+    // It pulls back into the core while it fades, then is whole again (unseen
+    // by then) so a line shown without a draw (connecting, Reduce motion) has its length
+    SequentialAnimation {
+        id: retractAnim
+        NumberAnimation {
+            target: motion.tether
+            property: "reach"
+            to: 0
+            duration: 350
+            easing.type: Easing.OutCubic
+        }
+        PropertyAction {
+            target: motion.tether
+            property: "reach"
+            value: 1
         }
     }
 }

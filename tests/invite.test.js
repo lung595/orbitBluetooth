@@ -29,6 +29,12 @@ eq("thread from edge to edge", Invite.thread(a, 20, b, 30), { x: 100, y: 120, an
 eq("overlapping edges leave no thread", Invite.thread(a, 60, b, 60).length, 0);
 eq("two bodies at one point do not divide by zero", Number.isFinite(Invite.thread(a, 10, a, 10).x), true);
 
+// Over a target: one capsule wraps both, the label sits above the higher body
+eq("the shared halo wraps both bodies", Invite.pairHalo(a, 20, b, 30, 6), { x: 100, y: 150, length: 172, thickness: 72, angle: 90 });
+eq("one on the other, it is a circle", Invite.pairHalo(a, 20, a, 30, 6).length, 72);
+eq("no label until the pointer is over the target", Invite.dropLabel(false, a, 20, b, 30, 8), null);
+eq("the label is centred on the target, above both", Invite.dropLabel(true, a, 20, b, 30, 8), { x: 100, y: 72 });
+
 // The nearest target, or none
 eq("nearest of several", Invite.nearest(a, [{ px: 300, py: 100 }, { px: 100, py: 150 }, { px: 100, py: 400 }]), 1);
 eq("none when there are no targets", Invite.nearest(a, []), -1);

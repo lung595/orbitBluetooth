@@ -12,6 +12,8 @@ memory with "python3 -c" and depends on nothing in it:
     python3 -c <this file> <plugin id> <plugin.json> <cache dir>
             <settings.json> <plugin_settings.json> <session.json>
 
+DMS's plugin state file for Orbit (<state>/plugins/<id>_state.json, beside
+session.json: the first-use tips already seen) goes too.
 The link the loopbacks read their config through
 ($XDG_RUNTIME_DIR/orbit-loopback.conf -> /dev/fd/3, no data) goes too.
 It waits a few seconds and checks again, because an update may delete the
@@ -225,6 +227,17 @@ def forget_loopback_link(runtime):
         pass
 
 
+def forget_state(plugin_id, session):
+    """Removes DMS's state file of the plugin (savePluginState), which sits
+    in the plugins folder beside session.json. Only that exact file name."""
+    path = os.path.join(os.path.dirname(session), "plugins", plugin_id + "_state.json")
+    try:
+        if os.path.isfile(path) and not os.path.islink(path):
+            os.remove(path)
+    except OSError:
+        pass
+
+
 def sweep(plugin_id, manifest, cache, settings, plugin_settings, session, grace=GRACE_SECONDS, run=run_dms, runtime=None):
     """Returns True when the plugin was found uninstalled and swept.
     `runtime` is $XDG_RUNTIME_DIR unless given (the tests give their own)."""
@@ -235,6 +248,7 @@ def sweep(plugin_id, manifest, cache, settings, plugin_settings, session, grace=
         return False
     shutil.rmtree(cache, ignore_errors=True)
     forget_loopback_link(os.environ.get("XDG_RUNTIME_DIR") if runtime is None else runtime)
+    forget_state(plugin_id, session)
     edit(plugin_settings, lambda d: drop_plugin_settings(plugin_id, d))
     result = edit(settings, lambda d: drop_widgets(plugin_id, d))
     removed = result[1] if isinstance(result, tuple) else []

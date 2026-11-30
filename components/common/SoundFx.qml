@@ -26,7 +26,8 @@ Item {
                     "connect": connectFx,
                     "disconnect": disconnectFx,
                     "snap": snapFx,
-                    "error": errorFx
+                    "error": errorFx,
+                    "ping": pingFx
                 }[name];
                 if (fx)
                     fx.play();
@@ -51,6 +52,12 @@ Item {
                 id: errorFx
                 source: Qt.resolvedUrl("../../sounds/error.wav")
                 volume: root.volume
+            }
+            // The scan's ping comes back every 1.3 s: kept under the rest
+            SoundEffect {
+                id: pingFx
+                source: Qt.resolvedUrl("../../sounds/ping.wav")
+                volume: root.volume * 0.7
             }
         }
     }

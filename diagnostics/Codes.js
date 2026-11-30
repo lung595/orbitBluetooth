@@ -51,11 +51,13 @@ var SURFACES = FIELDS.surface;
 var SETTINGS = {
     "showUnnamed": "bool",
     "showLabels": "bool",
+    "labelBattery": "bool",
+    "labelAnc": "bool",
+    "labelCodec": "bool",
     "maxDevices": "int",
     "offerNew": "bool",
     "autoScan": "bool",
     "quickDisconnect": "bool",
-    "scanSeconds": "int",
     "sounds": "bool",
     "shootingStars": "bool",
     "starDensity": ["low", "normal", "high"],
@@ -80,7 +82,9 @@ var SETTINGS = {
     "hostGlyph": ["auto", "headphonesSlim", "headphones", "headphonesPremium", "headset", "earbudsStem", "earbudsRound", "earbudsCase", "speaker", "speakerTall", "soundbar", "mouse", "mouseErgo", "mouseGaming", "trackpad", "keyboard", "gamepad", "pen", "phone", "tablet", "watch", "watchRound", "glasses", "vr", "tv", "car", "laptop", "desktop", "bluetooth"],
     "soundVolume": "int",
     "togetherFineDelay": "int",
-    "volumeStep": "int"
+    "volumeStep": "int",
+    "lowBattery": ["off", "10", "15", "20", "30"],
+    "notifyConnections": "bool"
 };
 
 // What the plugin reports about itself at the moment of the report (counts of

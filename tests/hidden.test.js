@@ -39,6 +39,16 @@ eq("entries: by name without regard to case, then by id", Hidden.entries({ [XM]:
 eq("entries: a key that is no output is left out, a spelling is made the one", Hidden.entries({ "junk": "x", [XM.toLowerCase()]: "Low" }), [{ "id": XM, "name": "Low" }]);
 eq("entries: no name falls back to the id, no store to nothing", [Hidden.entries({ [XM]: 5 }), Hidden.entries(null), Hidden.entries("x"), Hidden.entries([XM])], [[{ "id": XM, "name": "" }], [], [], []]);
 
+// --- What the black hole shows on hover ----------------------------------------------------
+const eight = {};
+for (let i = 1; i <= 8; i++)
+    eight["AA:BB:CC:DD:EE:0" + i] = "Device " + (9 - i);
+const known = { [XM]: { "address": XM, "name": "Studio Headphones", "icon": "audio-headphones" } };
+eq("preview: by name, as the list is", Hidden.preview({ [XM]: "beta", [W1]: "Alpha" }, known, 6).map(e => e.name), ["Alpha", "beta"]);
+eq("preview: six at most", Hidden.preview(eight, {}, 6).map(e => e.name), ["Device 1", "Device 2", "Device 3", "Device 4", "Device 5", "Device 6"]);
+eq("preview: a device around comes with what Orbit knows of it, one away or wired with nothing", Hidden.preview({ [XM]: "Studio", [AV]: "Gone", [W1]: "Pulse Headset" }, known, 6).map(e => [e.id, e.device ? e.device.icon : null]), [[AV, null], [W1, null], [XM, "audio-headphones"]]);
+eq("preview: no store, no map or no room gives nothing", [Hidden.preview(null, known, 6), Hidden.preview({ [XM]: "x" }, null, 6).length, Hidden.preview(eight, {}, 0)], [[], 1, []]);
+
 // --- The Hidden section of the chooser: opens by itself once (D368) ----------------------
 eq("sectionOpen: only a choice to open it opens it", [true, false, null, undefined, "yes", 1].map(Hidden.sectionOpen), [true, false, false, false, false, false]);
 eq("opensAfterHide: never chosen, something got hidden: it opens", [null, undefined].map(p => Hidden.opensAfterHide(p, 0, 1)), [true, true]);

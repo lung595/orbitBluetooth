@@ -25,6 +25,10 @@ Item {
     function powerFor(address) {
         return globals.power?.[address] || null;
     }
+    // Hours a full charge lasted in the device's past discharges, 0 until known
+    function learnedLifeFor(address) {
+        return globals.batteryHistory?.[address]?.hours || 0;
+    }
 
     // Connection timers tick once per second, only while the scene is awake:
     // an idle desktop orbit stays frozen (zero frames) and catches up on wake.

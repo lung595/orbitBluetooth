@@ -5,7 +5,7 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 ## Contents
 
 - [Widgets](#widgets)
-- [The orbit](#the-orbit) · [If it does not connect](#if-it-does-not-connect) · [If it does not disconnect](#if-it-does-not-disconnect) · [Bluetooth is off](#bluetooth-is-off)
+- [The orbit](#the-orbit) · [Keys and zoom](#keys-and-zoom) · [First steps](#first-steps) · [If it does not connect](#if-it-does-not-connect) · [If it does not disconnect](#if-it-does-not-disconnect) · [Bluetooth is off](#bluetooth-is-off)
 - [The detail card](#the-detail-card)
 - [Long press](#long-press)
 - [The two volumes](#the-two-volumes) · [Separate PC volume](#separate-pc-volume) · [Visualizer](#visualizer) · [Smart volume steps](#smart-volume-steps) · [Volume keys](#volume-keys) · [Volume keys with a group](#volume-keys-with-a-group) · [What really plays](#what-really-plays)
@@ -13,22 +13,28 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 - [Earbuds: the trio](#earbuds-the-trio)
 - [Hiding devices: the black hole](#hiding-devices-the-black-hole)
 - [Noise control](#noise-control) · [Pause when you take the headset off](#pause-when-you-take-the-headset-off) · [How long a conversation lasts](#how-long-a-conversation-lasts)
-- [Charging and battery](#charging-and-battery) · [Battery arc colours](#battery-arc-colours) · [Charging beam](#charging-beam)
+- [Charging and battery](#charging-and-battery) · [When it runs out](#when-it-runs-out) · [Battery history](#battery-history) · [Battery arc colours](#battery-arc-colours) · [Charging beam](#charging-beam)
+- [Notifications](#notifications)
 - [New devices](#new-devices)
 - [Pairing safety](#pairing-safety)
 - [Device icons](#device-icons)
 - [Light theme](#light-theme)
+- [Screen readers](#screen-readers)
 - [Settings](#settings) · [Find a setting](#find-a-setting) · [Report a problem](#report-a-problem)
 - [Privacy](#privacy)
 - [Performance](#performance)
 
 ## Widgets
 
-**Control Center.** Click the tile icon to turn Bluetooth on or off, the arrow to expand the orbit inline. The view stays compact and grows while a detail card is open, so the whole card fits.
+**Control Center.** Click the tile icon to turn Bluetooth on or off, the arrow to expand the orbit inline. The view stays compact and grows while a detail card is open, so the whole card fits. The tile's line puts what matters first: the main audio device, its battery and its noise-control mode, then how many others are connected (*WH-1000XM6 · 72% · ANC · +1*); its icon shows what kind of device that is. Off, the tile keeps the plain Bluetooth icon, unfilled, as DMS's own Bluetooth tile does; the bar pill keeps it too, in grey.
 
-**Bar.** Left click opens the orbit in a popout, right click turns Bluetooth on or off. Connected devices appear as tiny glyphs in the pill.
+**Bar.** Left click opens the orbit in a popout, right click turns Bluetooth on or off. In a horizontal bar the pill is a mini-orbit: the connected devices' glyphs (three at most) sit on a small ring around the Bluetooth icon, red when a battery is critical. A device that connects glides in as the ring turns, one that leaves sinks into the icon; the move lasts two seconds, then nothing runs, and with *Reduce motion* it is instant. The lowest battery among them shows next to the ring, red when critical. A middle click on the pill moves the headset to its next noise-control mode, without opening anything (with *Noise control* on). A vertical bar shows the icon, how many devices are connected and the lowest battery.
 
-**Desktop.** A frameless orbit (default 440 × 380): a smoky veil tinted with your theme accent fades into the wallpaper. It stays frozen until the pointer is over it, and the detail card closes by itself when the pointer leaves. With *Ambient motion* on, the orbit keeps drifting, except behind windows: when they fill the screen (fullscreen, maximized or side by side), it freezes and costs nothing until the desktop shows again (niri).
+**Desktop.** A frameless orbit (default 440 × 380): a smoky veil tinted with your theme accent fades into the wallpaper. It stays frozen until the pointer is over it, and the detail card closes by itself when the pointer leaves. With *Ambient motion* on, the orbit keeps drifting, except behind windows: when they fill the screen (fullscreen, maximized or side by side), it freezes and costs nothing until the desktop shows again (niri). The *Veil opacity* setting sets how dark the veil is.
+
+**Watch face.** Shrink the desktop widget under 240 px on its smaller side (it goes down to 140 × 140) and it becomes a watch face: this computer with the connected devices (three at most) on a small ring around it, each circled by its battery. It does not react to clicks, and like the bar pill it only moves for two seconds after a device comes or goes.
+
+**List.** Under 260 px wide, in any view, the orbit gives way to a plain list: each device's icon, name and battery, connected first, and a button to connect, disconnect or cancel. It is automatic. Hidden devices stay hidden, and the cards and menus are only in the orbit.
 
 | Desktop widget | Desktop widget, detail card |
 | --- | --- |
@@ -46,25 +52,56 @@ Everything Orbit Bluetooth can do, in detail. To install it and add a widget, se
 | In a device's menu: <kbd>↑</kbd> / <kbd>↓</kbd>, then <kbd>Enter</kbd> or <kbd>Space</kbd> | Move the highlight along the entries, then choose the highlighted one |
 | Drag a device into the black hole | It is swallowed and hidden (it stays connected) |
 | Click the black hole | List of hidden devices, with **Show** to bring one back |
-| Click the center, or the **Scan** chip | Start discovery |
-| <kbd>Esc</kbd>, click outside, or <kbd>←</kbd> | Step back: menu, hidden list, then detail card |
+| Click the **Scan** chip | Stop the scan, which runs for as long as the view is open; click again to scan again |
+| Click the center | Scan again after a stop, or with *Scan automatically* off; with Bluetooth off it does nothing (hold it instead) |
+| Hold the center for a second, then let go | Turn Bluetooth off, or on while it is off. From 0.3 s an arc fills around the center, red when it would turn Bluetooth off; at one second it ticks and stays full. Let go earlier, or slide off the center, and nothing happens |
+| Grab the inner ring and turn it from **ON** (top) to **OFF** (bottom), then let go | Turn Bluetooth off; while it is off, turn it back to **ON** to turn it on. It turns like a radio knob: grab it anywhere, each notch ticks, and only letting go at the far end switches; anywhere else it springs back. The notches and the labels show while the pointer is on the ring. The mouse wheel never turns it; a two-finger twist on a touchpad does (not yet tried on real hardware) |
+| <kbd>Esc</kbd>, click outside, or <kbd>←</kbd> | Step back: menu, hidden list, then detail card. During a drag, <kbd>Esc</kbd> puts the device back and nothing happens |
 
 On the desktop widget the keyboard is on demand: <kbd>Esc</kbd> works while the pointer is over the widget or while a menu, a card or the hidden list is open, and the keyboard goes back to your window when the pointer leaves.
 
-Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays airy; the others float in the outer field. While a connection is being made, a small comet circles the device and sonar rings leave it. Named devices are ranked before devices that only expose a MAC address.
+Connected devices orbit on the inner ring, drawn 15 % smaller so the ring stays airy; the others float in the outer field. While a connection is being made, a small comet circles the device and sonar rings leave it. Named devices are ranked before devices that only expose a MAC address. Names never cover one another, this computer's name or the black hole's: when two would meet, one moves to the other side of its device or a little away, and comes back once there is room; no name leaves the view. Under a name, a short line says what you pick in **Orbit** settings: the battery in percent and the noise-control mode (both on by default), and the codec (off by default), for example *72% · Silence · LDAC*.
+
+**Scanning.** A scan runs for as long as the view is open (on the desktop widget, while the pointer is on it). A soap bubble leaves this computer every 1.3 s and grows until it wraps the farthest devices. Its equator lies on the inner ring: the far half passes behind the devices, the near half in front of them. The inner ring glows faintly. Each device a wave reaches answers like a radar echo, with a soft halo and a thin ring that opens out as it fades; its name and icon keep their colors. When the scan stops, the waves already out finish their trip (not when Bluetooth goes off: they go with it). With *Sounds* on, each wave pings once, when it finds its first device, even with two Orbit views open at once; with nothing around, the scan stays silent. Meanwhile the **Scan** chip at the top turns a small arc, once per wave leaving the center, and counts the devices around that are neither paired nor connected (*Scanning · 3*); under the pointer the arc becomes a stop square, and a click stops the scan. With *Reduce motion*, one still, pale sphere sits just past the ring while it scans, with no echo and no ping, and the chip's arc stands still. A device that shows up during the scan, neither paired nor connected, flies in from beyond the edge like a comet and wears a small dot at its top right for 10 s (until it is paired or connected); with *Reduce motion* it appears in place, dot included.
+
+**The living sky.** While you look at the orbit, the biggest stars twinkle, the nebulae breathe and drift over a minute or more, and a nearer plane of stars drifts slowly; when you drag a device it leans twice as far as the rest. With *Shooting stars* on, a satellite crosses now and then. A soft halo breathes around this computer, a notch brighter for each connected device (up to four), and the inner ring is brighter on its near half. A paired device out of range breathes slowly, and dust falls into the black hole while it holds hidden devices. When the view opens, the battery arcs fill from empty one after the other; a level in the red beats twice, then stays red. The sky, the halo, the breathing and the dust ride the scene's one clock, so they stop when nobody sees the orbit; the arcs play once when the view opens and the tether once per connection. With *Reduce motion* none of it moves. On the opaque sky the names have no glow behind them; on the desktop widget's glass a soft one lifts them off the wallpaper.
 
 **Example: connecting new headphones.**
 
 1. Put the headphones in pairing mode.
 2. Open the orbit. Discovery starts on its own (click **Scan** if *Scan automatically* is off).
 3. The headphones appear in the outer field. Drag them toward the center: the ring lights up and pulls them in.
-4. Release. They pair, connect and settle on the inner ring with their battery arc.
+4. Release. They pair and connect: the tether draws out from the center, the lock ring closes as it lands, and they settle on the inner ring with their battery arc. A disconnection pulls the tether back in.
 
 ![Dragging earbuds toward the center: magnet snap, connecting, connected](../screenshots/connect.gif)
 
+### Keys and zoom
+
+| Key | Result |
+| --- | --- |
+| <kbd>S</kbd> | Scan, or stop the scan |
+| <kbd>B</kbd> | Turn Bluetooth off, or on (not while it is switching or a card is open) |
+| <kbd>H</kbd> | Open or close the list of hidden devices |
+| <kbd>Esc</kbd> during a drag | Put the device back: no connection, no disconnection, nothing hidden |
+| <kbd>?</kbd> | Show or fold the keys and gestures |
+
+The keys work whenever the orbit is open, except while you type a new name, while a device's menu is open (it has its own keys), while you carry a device and in the narrow list. On the desktop widget they work while the pointer is over it.
+
+**The keys' line.** A faint line at the bottom left names them (*S scan · B Bluetooth · H hidden · ? help*; in a narrow view only *? keys*). <kbd>?</kbd> or a click on it unfolds a card with every key and gesture; <kbd>?</kbd>, <kbd>Esc</kbd> or a click folds it. The line steps aside for the hint, a note, a card or a carried device, and on the desktop widget's glass it shows only while the pointer is over it.
+
+**Zoom.** Scroll over the sky to make the devices and this computer bigger or smaller (from 0.8 to 1.5 times); the orbits make room so nothing leaves the view. The zoom is not saved: the orbit opens at its normal size. Over a member of a Listen together group, over the gauge around the center, or with a card or a menu open, the wheel moves a volume as before. A scroll keeps doing what it started with until you pause for 0.3 s, so a zoom that passes over a planet never changes its volume.
+
+### First steps
+
+The first time the orbit opens, three bubbles show one after the other: drag a device to the center to connect it, turn the ring to OFF to switch Bluetooth off, drop a device in the black hole to hide it. A click on a bubble shows the next one; a bubble clicked never comes back, in any view. None shows while you carry a device, while a card, a menu or the keys' card is open, while Bluetooth is off, or on the desktop widget's glass while the pointer is away.
+
+**The arrow.** After the bubbles, the first time the pointer is on a device, an arrow draws itself out once: toward the center for a device to connect, outward for a connected one (pull it away to disconnect). Each arrow plays once. Later, a pale one shows only once the pointer has stayed 2 s on a device. With *Reduce motion* the arrow shows whole at once.
+
+What was seen is one number in DMS's state file for Orbit, not in the settings; uninstalling Orbit erases it.
+
 ### If it does not connect
 
-When a device you dragged in does not connect, it springs back out and a short note under the center says what happened, with the GitHub mark linking here:
+When a device you dragged in does not connect, it springs back out and a short note under the center says what happened, with **Retry** to start the same connection again and **Why?** linking here:
 
 - **Could not pair…** — the device did not answer or declined. Put it back in pairing mode (often a long press on its button, until a light blinks), keep it close, and drag it in again. If it was paired with another computer or phone, turn that one's Bluetooth off first.
 - **…did not connect** — it is paired, but did not answer in 25 s (each device has its own 25 s, so dragging in a second one does not push back the first one's). Check that it is on, charged and nearby; some earbuds only connect once out of their case.
@@ -78,7 +115,11 @@ When you pull a device out and it is **still connected** 8 seconds later, it spr
 
 ### Bluetooth is off
 
-When Bluetooth is off, the orbit is empty and the center says **Bluetooth is off**, with a **Turn on** button.
+When Bluetooth goes off, every device spirals into the center and is swallowed, with no disconnect sound of its own; the center shrinks to a point of light and comes back cold and grey, and the stars dim. The devices you paired stay on the outer field as dashed grey ghosts, waiting. The center says **Bluetooth is off**, with a **Turn on** button; holding the center or turning the ring back to **ON** turns it on too. When Bluetooth comes back, the center gathers itself and bursts: the devices are thrown back to their places with a flash, and the sky is whole again.
+
+While Bluetooth is off nothing scans: the waves and the **Scan** chip go with it, and nothing pings. Back on, the scan starts again (with *Scan automatically* on), and its first wave leaves once the burst is over. The devices the bang throws out, even one not seen before, are not new: no comet, no dot.
+
+It plays whoever switched Bluetooth (Orbit, the bar, a key, `bluetoothctl`), once, when the adapter really changes, and only while the orbit is on screen. With *Reduce motion* the orbit switches at once.
 
 ![Bluetooth is off, with the note shown when Turn on had no effect](../screenshots/bluetooth-off.png)
 
@@ -87,16 +128,18 @@ When Bluetooth is off, the orbit is empty and the center says **Bluetooth is off
 
 ## The detail card
 
-Click any device to open it: its glyph flies onto the card.
+Click any device to open it: its glyph flies onto the card. To close it, click the sky, press <kbd>Esc</kbd>, or pull the card down by its top (around the glyph) or by the name: past 72 px, or with a quick flick, it closes; short of that it springs back. The scrolling part and the hidden-devices card do not pull.
 
 ![A device flying onto its detail card](../screenshots/focus.gif)
 
 - **Name, type and state** (connected, paired, available).
-- **Rename**: click the name of a paired device. <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels, an empty name restores the device's own name. The new name is the Bluetooth alias, so every app shows it; icon, noise control and battery estimates still follow the device's own name.
+- **Rename**: click the name of a paired device (a pencil shows next to it when you point at it). <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels, an empty name restores the device's own name. The new name is the Bluetooth alias, so every app shows it; icon, noise control and battery estimates still follow the device's own name.
 - **Connection time and battery level.**
 - **Volume** of connected audio devices: the device's own level and this PC's, see [The two volumes](#the-two-volumes).
-- **Actions**: on the left, back and change icon (the card); on the right, connect or disconnect, hide, forget (asks twice) (the device).
-- **Forget** unpairs the device (BlueZ removes it) and clears what Orbit kept about it (its icon choice), so it can be offered as new next time. Also in the right-click menu: **Forget**, then click again to confirm.
+- **Actions**: on the left, back, change icon (the card) and the star; on the right, connect or disconnect, ring, hide, forget (asks twice) (the device).
+- **Favourite** (the star, paired devices): Orbit connects a starred device by itself when Bluetooth turns on, and when the shell starts with Bluetooth on (2 seconds later, so BlueZ is ready), and BlueZ trusts it, so it may also connect to this PC on its own. Orbit asks once per Bluetooth-on period, at the first sight of each favourite, and never again: a device that is off then is not retried (most headsets reconnect themselves when switched on), and one you disconnect stays disconnected until Bluetooth turns off and on again or the shell restarts. Unstarring stops Orbit's part only; the device stays trusted, as DMS and Orbit leave every device they pair.
+- **Ring** (the bell, while the device's sound output exists) plays a short two-note chime in the headset only, at the [sounds' volume](#settings), to find it by ear. It never plays on the speakers, even if the headset goes away meanwhile. While the headset's level or this PC's level for it is muted or under 10 %, the bell is dimmed and says why when you point at it. It needs `pw-play`, which comes with pipewire-utils; without it the bell says so. One short process per click, nothing at rest.
+- **Forget** unpairs the device (BlueZ removes it) and clears what Orbit kept about it (its icon choice, its star), so it can be offered as new next time. Also in the right-click menu: **Forget**, then click again to confirm.
 - **Battery gauge, session chart and stats** (see [Charging and battery](#charging-and-battery)).
 - The **earbuds trio** and **noise control** when the device supports them.
 
@@ -109,6 +152,8 @@ A press held for half a second does what a right click does, so everything in th
 - the dotted **ghost planet** of a suggested group: it is turned down, as with a right click ([Suggested groups](#suggested-groups)).
 
 A ring fills around the thing under your finger or pointer while you hold. Let go early and it is a plain click. Move more than 5 px and the hold is cancelled: a device is picked up for a drag as usual, so carrying one onto another to listen together is unchanged. When the menu opens, the release that follows is not a click. While a menu is open, any press closes it, as a right click does. It works in the bar's popout and in the Control Center, wherever right click does.
+
+The center has its own, longer hold, which turns Bluetooth off or on (see [The orbit](#the-orbit)); a press under 0.3 s there is still a plain click.
 
 Nothing runs until you press: a 30 Hz timer lives only for the half second of the hold. Measured offscreen, holding in a loop costs +0.07 % of a core over no hold (within noise), far under the 2 % per-action budget.
 
@@ -215,10 +260,11 @@ Under the device's name on its card, one short line says what the sound is:
 - **Connection**: *Bluetooth*, *USB*, *HDMI*, *S/PDIF* (optical or coaxial) or *Analog*.
 - **Codec**: for Bluetooth, the one in use (SBC, SBC-XQ, AAC, aptX, aptX HD, aptX Adaptive, LDAC, LC3...). Wired outputs have none.
 - **Sample rate and bit depth**: what PipeWire plays. For Bluetooth the depth is the codec's (24 bit for LDAC, 16 for SBC); for a wired output it is the format PipeWire sends to the card.
-- **The info button** next to the line unfolds the details: the same facts with their names, the **profile**, **bit rate**, **channels**, **latency**, **quantum**, and **PC to device**, a note such as *Resampled 48 kHz to 96 kHz* when this PC mixes at one rate and the device plays at another (it appears only for a device with the [separate PC volume](#separate-pc-volume)).
+- **Details** under the line unfolds the details (on the volume pop-up, the info button next to the line does): the same facts with their names, the **profile**, **bit rate**, **channels**, **latency**, **quantum**, and **PC to device**, a note such as *Resampled 48 kHz to 96 kHz* when this PC mixes at one rate and the device plays at another (it appears only for a device with the [separate PC volume](#separate-pc-volume)). On the card, Details also unfolds the charge figures, starts folded and stays as you left it until the shell restarts; it is never saved.
+- **Codec switch**: a headset that offers two codecs or more on A2DP shows them on its card, the one in use lit. *Auto* lets the headset and PipeWire pick (the codec they picked shows beside it). Click another one to switch: the headset's sound stops for a second while PipeWire rebuilds its output, and the players that were playing start again once it is back (a paused one stays paused). Only the codecs the headset and your PipeWire offer are shown; nothing shows during a call (*HSP/HFP*) or while disconnected. It runs `pactl set-card-profile` only when you click, and lists the codecs with `pactl list cards` when the card shows a headset. If the headset does not come back within 5 seconds, a short note says so and nothing is resumed: press play.
 - **Choose what shows**: **Settings → Audio details** has two switches per fact, *on the line* and *more info*. Turn every one off and Orbit reads nothing.
 
-It is read from PipeWire (`pactl list sinks`) once when the card appears, and again when you click the info button; the graph facts (bit rate, latency, quantum) are read only while the details are unfolded, or while their *on the line* switch is on. Nothing runs while they are closed, and nothing is sent anywhere. If the line is missing, the output is not known to PipeWire yet (a headset takes a second to appear after it connects) or `pactl` is not installed (it comes with `pipewire-pulse`).
+It is read from PipeWire (`pactl list sinks`) once when the card appears, and again when you click Details or the info button; the graph facts (bit rate, latency, quantum) are read only while the details are unfolded, or while their *on the line* switch is on. Nothing runs while they are closed, and nothing is sent anywhere. If the line is missing, the output is not known to PipeWire yet (a headset takes a second to appear after it connects) or `pactl` is not installed (it comes with `pipewire-pulse`).
 
 ### Profile
 
@@ -248,7 +294,7 @@ Latency and quality are read through WirePlumber's `wpexec` (a fixed, read-only 
 
 The same sound on **two, three or four** outputs at once, Bluetooth or [wired](#wired-outputs): the headset **and** the receiver, two speakers, two pairs of headphones for one film, a Bluetooth headset next to a USB audio interface.
 
-- **Start**: in the orbit, **drag one connected audio device onto another** (or [create a group from the menu](#create-a-group-from-the-menu), or click a [suggested group](#suggested-groups)). As soon as you carry it, a soft halo breathes around each device it could join and a thread of light runs toward the nearest, brighter as they come closer, so you can see it can be done. The zone that takes the drop is **twice the target's radius** around its center (60 px at least), so a small planet far in the ring is as easy to hit as a big one. While it is over that zone, the thread is whole and the hint under the orbit reads *Release to listen together*; let go and both play the same sound. Pulled away from the ring, the invitation fades (that is the gesture to disconnect). With *Reduce motion* the halos and the light dots stand still. The dragged device springs back to its place, so you can see nothing moved.
+- **Start**: in the orbit, **drag one connected audio device onto another** (or [create a group from the menu](#create-a-group-from-the-menu), or click a [suggested group](#suggested-groups)). As soon as you carry it, a soft halo breathes around each device it could join and a thread of light runs toward the nearest, brighter as they come closer, so you can see it can be done. The zone that takes the drop is **twice the target's radius** around its center (60 px at least), so a small planet far in the ring is as easy to hit as a big one. While it is over that zone, the thread is whole, one halo wraps both devices, a label above them reads *Drop to listen together* (*Drop to join* over a device already in the group) and the hint under the orbit says it in full; let go and both play the same sound. Pulled away from the ring, the invitation fades (that is the gesture to disconnect). With *Reduce motion* the halos and the light dots stand still. The dragged device springs back to its place, so you can see nothing moved.
 - **Add one more**: drag another connected device onto **any** device that already listens together. Up to **4** outputs; at the fourth, a short note says so and links here.
 - **One leaves**: right-click a device that listens together and choose **Remove from group** (a wired member reads **Disconnect**: it leaves the group and stays plugged in); the others keep playing. Dragging it outward, away from the group, does the same without disconnecting it (the hint reads *Release to leave the group*); a wired member can be dragged out too, see [Pull a wired output out of the group](#pull-a-wired-output-out-of-the-group). Turning it off ends its part too. With only two, removing one ends the session, since one device is not a group.
 - **Stop it all**: **Stop group** in the group's [radar](#the-volume-radar), or `dms ipc call orbitBluetooth separate`. A member's menu is short on purpose: it leaves the group or hides, the group itself is stopped from its radar. A session also ends **by itself** when fewer than two outputs remain, and when the shell ends (a crash included).
@@ -327,7 +373,7 @@ While a group listens, the **source** (the output you hear, the first one of the
 - **Names around the sun** fade while a group has the center, so they do not crowd it; point at a device or drag it and its name shows.
 - **Dragging** a device stops the sun in a moment, so you aim at something that holds still; it sets off again when you let go.
 - **Bring this computer back**: click it. It returns to the middle and the group steps back, smaller, to its place on the ring. Click any device of the group to bring the group back to the center. A click on a device of the group at the center opens its card, as before.
-- **Far devices are still easy to hit**: every device has an invisible click zone of at least 28 px, even when its disc is drawn smaller.
+- **Far devices are still easy to hit**: every device has an invisible click zone of at least 44 px, a little wider than its disc, even when the disc is drawn smaller.
 - **A new source** (the output you hear changes) grows into its size and the old one shrinks, instead of jumping.
 - **Add one more**: drop a connected audio device on the center planet (or on any other device of the group); the drop zone is twice the size of the disc you see, at least 60 px, and the invitation lights up as soon as you enter it. A device that is not connected gets a short note, with a link to [Listen together](#listen-together), telling you to connect it first; the other refusals are in [Limits](#limits).
 - **Reduce motion**: no trip. The group is put in place at once, this computer stays at its resting place (up on the left, behind the group), nothing orbits and nothing pulses; a recall is a short fade.
@@ -459,8 +505,8 @@ A headset connected to this PC **and** to your phone gives the sound to whicheve
 
 Your computer's Bluetooth adapter has **one radio**. When two outputs play at the same time (a Listen together, or two devices fed by different apps), each stream takes its share of the airtime. A heavy codec such as **LDAC** (up to 990 kbps) is the first to suffer: on *Auto* it lowers its own quality, and when the link cannot keep up the sound **cuts or turns harsh**, as if the signal were lost.
 
-- **What Orbit does**: the first time two outputs of your adapter play together in a session, a short note says *Two outputs share one Bluetooth radio*, with the GitHub mark that opens this section. It appears once per pair, only while the orbit is open, and goes away by itself. Nothing is stored.
-- **What Orbit does not do**: it never lowers a device's quality, codec or bit rate to make two fit. Both keep the best the device offers.
+- **What Orbit does**: the first time two outputs of your adapter play together in a session, a short note says *Two outputs share one Bluetooth radio*, with **Why?** that opens this section. It appears once per pair, only while the orbit is open, and goes away by itself. Nothing is stored.
+- **What Orbit does not do**: it never lowers a device's quality, codec or bit rate on its own to make two fit; it changes a codec only when you pick one on the card ([Codec switch](#what-really-plays)). Both keep the best the device offers.
 - **What helps**: a **second Bluetooth adapter** (a small USB one) gives each device its own radio. Orbit reads the adapter chosen in Dank Material Shell, so for now it only shows that adapter's devices.
 - **Also worth trying**: keep the adapter away from USB 3 ports and busy cables, and turn off an output you are not listening to.
 - **Not proven**: the note appears whenever two outputs play, whatever their codecs: Orbit cannot know whether your radio copes. Two light streams (SBC or AAC) often do, an LDAC stream next to another one often does not.
@@ -477,7 +523,7 @@ The drawings are chosen by name (stem or pebble buds; tall, wide or pebble case;
 
 ## Hiding devices: the black hole
 
-A small black hole drifts in the outer field (while a [group](#listen-together) has the center it is as small as the rest of your devices, which keep away, and it grows back with them). Drag a device you never use into it (or right-click it and pick **Hide**): it disappears from the orbit and the bar, but **stays connected**. Click the black hole to list what it holds and **Show** to bring a device back. A device that [listens together](#listen-together) cannot be hidden while it is in the group: it would go on playing out of sight, so a short note says to pull it out first (right-click, **Remove from group**). A wired output in the group has no *Hide* in its menu for the same reason. In *Create a group…* the *Hidden* section opens by itself the first time something is hidden, then stays as you left it, open or folded.
+A small black hole drifts in the outer field (while a [group](#listen-together) has the center it is as small as the rest of your devices, which keep away, and it grows back with them). Drag a device you never use into it (or right-click it and pick **Hide**): it disappears from the orbit and the bar, but **stays connected**. Click the black hole to list what it holds and **Show** to bring a device back. Its label, *Hidden · N*, always shows, even with **Always show names** off; point at it and the icons of what it holds (six at most) orbit in its disk, and leave with the pointer. A device that [listens together](#listen-together) cannot be hidden while it is in the group: it would go on playing out of sight, so a short note says to pull it out first (right-click, **Remove from group**). A wired output in the group has no *Hide* in its menu for the same reason. In *Create a group…* the *Hidden* section opens by itself the first time something is hidden, then stays as you left it, open or folded.
 
 **From the group chooser.** In **Create a group…** every row shows an eye when you point at it or move the keyboard cursor onto it (press `H` for the same): the output leaves the Wired / Bluetooth lists and waits in a *Hidden* section at the bottom, which opens by itself the first time and then stays as you left it (click its heading, or press Right to open and Left to fold). The eye of a hidden row brings it back. You can also drag a row onto the black hole: a small chip with the output's picture and an eye badge follows the pointer, the hole lights up and shows an eye, and letting go over it hides the output. A wired output is hidden the same way as a Bluetooth device and counts in the hole's *Hidden · N*. An output that plays in the running group cannot be hidden (it would keep playing out of sight): Orbit says so under the orbit; pull it out of the group first (right-click, **Remove from group**).
 
@@ -589,6 +635,20 @@ When not charging, the readout shows the time left and the tiles switch to **EMP
 1. **Reported by the device.** Headsets with noise control report their charging state through the helper. Devices with a kernel battery driver (game controllers, Logitech peripherals…) publish it through UPower, matched to their Bluetooth address via `HID_UNIQ` in sysfs.
 2. **Estimated from level changes.** Otherwise charging is inferred from a rising level, accounting for the usual slowdown past 80 %. Estimates are shown with `≈`, appear after a few minutes and refine over time.
 
+### When it runs out
+
+Off the charger, the card tells when the battery should be empty, for example `60%  •  Empty around 18:40`, and its tile reads **TIME LEFT**. The clock time comes from the device's own past: once Orbit has measured three of its discharges (each one at least 30 minutes long and 5 points deep), it divides by how long they lasted, and the footnote says *From how long its last charges lasted*. Only a time the device reports itself (through UPower) comes first. A device that lasts for days gets the day too (`Empty around Tue 18:40`), and from 6 days on the count of days (`Empty in about 10 days`).
+
+Until then the card falls back on what it had: the drop measured during this connection, or the usual battery life of that kind of device, both shown with `≈`.
+
+### Battery history
+
+Orbit remembers each device's discharges. A discharge starts at the first level read while the device runs on its battery, and ends when it charges, disconnects, or gives no level for 48 hours. After a charge it starts at the first level below the one the charge reached, so the hours a full device sits on its charger are not counted. **Settings → Battery → Battery history** draws the last 7 days of each device: one line from the level each discharge started at to the level it ended at, with *Lasts about 30 h on a full charge* once three are measured (*Learning: 1 of 3 discharges measured* before).
+
+- **One writer.** Only the shell's background part (the daemon) keeps the history, and it writes once per finished discharge, with no timer. The settings and the cards only read what it publishes.
+- **What is kept** is in [Privacy](#privacy): no name, no address.
+- **Earbuds whose level only the noise-control helper reads** (BlueZ and UPower give none) get no history, no *Empty around* and no low-battery warning.
+
 ### Battery arc colours
 
 The arc around a connected device's disc tells the level at a glance by its color, which drifts with the level between three colors of your theme, and never takes the color of the group's [volume gauge](#the-volume-at-the-center) (your theme's primary):
@@ -640,12 +700,29 @@ Each clip shows the style moving, as its still frame under Reduce motion, and wi
 - **A value Orbit does not know** (a typo, a style from a newer version) is Filament.
 - **From the command line**: `dms ipc call orbitBluetooth beamStyle pulse` (or `filament`, `chain`, `horizon`) tries a style until the shell restarts, in memory only, nothing is saved; `beamStyle reset` gives the setting back.
 
+## Notifications
+
+Orbit tells a few things through DMS's own notifications, always without a sound:
+
+| Notice | When | In the notification center |
+| --- | --- | --- |
+| *WH-1000XM6*: Connected / Disconnected | A device's link changed, then held still 2 seconds | No: it shows, then goes |
+| *WH-1000XM6*: Battery low: 15 % left | A device that runs on its battery reaches the warning level | Yes, so you still see it after a break |
+
+- **Settings → Battery**: **Connection popups** (on by default) turns the first kind off; **Low battery warning** is *Off*, 10, 15 (default), 20 or 30 %.
+- **Once per discharge.** The warning comes once, however the level wavers around the threshold. A charge gives it back, and so does a level 5 points above the threshold (earbuds charged in their case never say they charge). A shell restart in the middle of a discharge may warn once more.
+- **Do not disturb** drops the connection notices and holds the warning: it comes when Do not disturb ends, if the device is still low.
+- **No notice** for a hidden device, for the devices already connected when the shell starts, for every device leaving when you turn Bluetooth off, or for a link that flaps: it is told once it settles, and only if it ended in another state.
+- **One of each**, whatever surfaces are open: only the daemon sends them, through `dms notify`. The device name is in the title only. Orbit needs DMS 2.0 or newer for this.
+
 ## New devices
 
-Put new headphones, earbuds or a speaker in pairing mode while an Orbit view is open and scanning: when it shows up, a small card at the bottom of the view says *… can be paired* with a **Connect** button. **Connect** pairs and connects it, with the same checks as dragging it into the orbit (see [Pairing safety](#pairing-safety)). The card goes away by itself after 12 s, or as soon as you open a detail card or drag a device.
+Put new headphones, earbuds or a speaker in pairing mode while an Orbit view is open and scanning: when it shows up, a small card at the bottom of the view shows the icon Orbit guesses for it and says *… can be paired* with a **Connect** button. **Connect** pairs and connects it, with the same checks as dragging it into the orbit (see [Pairing safety](#pairing-safety)). The card goes away by itself after 12 s, or as soon as you open a detail card or drag a device.
 
-- **What is offered**: a named device that is neither paired nor connected and appears during the scan. Devices already around when the view opens are not news: they are marked as seen during the first 3 s.
-- **Nothing runs while the view is closed**: Orbit only finds devices while a view is open. Nothing is remembered between sessions.
+- **What is offered**: named headphones, earbuds or a speaker that are neither paired nor connected and appear during the scan; other devices (a mouse, a phone, a TV) are never offered, drag them in. Devices already around when the view opens are not news: they are marked as seen during the first 3 s. When two show up together, the second card comes once the first is gone.
+- **It learns what you leave alone**: close the card with its **×**, or leave it until it goes away by itself while the view stays open, and that device is not offered again for 7 days, then 30 days after the next time. A device seen on 3 different days that you never connected is a neighbour's: it is no longer offered. Either way it is drawn paler in the orbit; you can still drag it in, and connecting it clears what was counted. Closing the view, opening a card, dragging a device or Bluetooth going off while the card shows counts for nothing. There is nothing to set.
+- **What is kept**: in DMS's state file for Orbit, not the settings, for at most 64 devices, a short hash of the device (no name, no address), the days it was seen, how many times you closed its card and until when it stays quiet; a device unseen for 90 days is forgotten. It never leaves your computer and uninstalling Orbit erases it; **Forget what Orbit learned** erases the learned groups only, not this.
+- **Nothing runs while the view is closed**: Orbit only finds devices while a view is open.
 - Turn it off with **Scanning → Offer new devices**; you can still drag any device into the orbit.
 
 ## Pairing safety
@@ -680,8 +757,12 @@ Orbit keeps its night sky in every theme. With a light DMS theme, devices turn i
 | --- | --- |
 | ![White devices on the night sky](../screenshots/light.png) | ![Soft off-white detail card](../screenshots/light-detail.png) |
 
+## Screen readers
+
+Each part of the orbit you can use has a name and a role for a screen reader: a device reads as a button with its name, its state and its battery (*WH-1000XM6, connected, 54 %, charging*), this computer's core as *Scan for devices* (or *Back to the center*, or *Bluetooth is off*), the black hole as *Hidden, 2 devices*. The card's buttons say what they do, and *Colour* and *Favourite* say whether they are on. The chips, the key legend and the plain list read the same way; the drawn layers (stars, arcs, beams) are skipped. This has not been tried with Orca yet.
+
 ## Settings
-A search field on top, the categories down the left (**Getting started**, **Orbit**, **Scanning**, **Headphones**, **Volume**, **Audio details**, **Sounds**, **Desktop**, **Look**, **Reset & help**), one open at a time, see [Find a setting](#find-a-setting).
+A search field on top, the categories down the left (**Getting started**, **Orbit**, **Look**, **Scanning**, **Headphones**, **Battery**, **Volume**, **Sounds**, **Desktop**, **Audio details**, **Reset & help**), one open at a time, see [Find a setting](#find-a-setting). What you change most comes first. **Orbit** and **Look** open on a small live orbit of three made-up devices that shows each change at once; it runs only while its page is open. On a page, the rare settings wait under **Advanced** at the bottom (a search looks inside it too). **Reset this page**, at the bottom of a page, puts that page's settings back to their defaults: click it, then click *Click again to reset* within four seconds.
 
 ### Getting started
 
@@ -708,15 +789,17 @@ Nothing runs while the page is still: no timer, no animation after the short fad
 | --- | --- | --- | --- |
 | Orbit | Devices in orbit | 8 | Connected devices always show; the rest are ranked by pairing and name |
 | | Always show names | On | Otherwise names appear on hover |
+| | Battery under the name | On | The level in percent |
+| | Noise control under the name | On | *Silence*, *Ambient* or *Adaptive*, for a headset Orbit can talk to (nothing when it is off) |
+| | Codec under the name | Off | *SBC*, *AAC*, *LDAC*... of a connected audio device, read from what PipeWire already tells Orbit |
 | | Show unnamed devices | Off | Devices that only expose a MAC address |
 | | Quick disconnect button | Off | An × on connected devices, on hover |
 | | Center device | Automatic | Icon of this machine (laptop or desktop is detected) |
 | | The listening source takes the center | On | While Listen together plays, the source sits in the middle and the other outputs orbit it, see [The source at the center](#the-source-at-the-center) |
 | | Learn my groups | On | Remember which outputs you listen to together, as short hashes, to suggest your usual group, see [Learn my groups](#learn-my-groups) |
 | | Forget what Orbit learned | | Erases the learned groups at once (shown with how many are remembered), see [Forget what Orbit learned](#forget-what-orbit-learned) |
-| Scanning | Scan automatically | On | Start discovery when a view opens; otherwise click the center |
+| Scanning | Scan automatically | On | Scan for as long as a view is open ⚡ (the **Scan** chip stops it); otherwise click the center or **Scan** |
 | | Offer new devices | On | A card with *Connect* inside the Orbit view, see [New devices](#new-devices) |
-| | Scan duration | 45 s | 20 s, 45 s, 90 s or *While open* ⚡ |
 | Headphones | Noise control | On | Supported headphones (needs Python 3) |
 | | Turn off conversation awareness on disconnect | On | Turns *Conversation* off before Orbit disconnects a headset, and after it reconnects |
 | | Pause when you take the headset off | On | Sony headsets with a wearing sensor, see [Pause when you take the headset off](#pause-when-you-take-the-headset-off); keeps one control connection open |
@@ -729,14 +812,14 @@ Nothing runs while the page is still: no timer, no animation after the short fad
 | | Visualizer | Points | Points, Rays, Waves or None |
 | | Visualizer motion | Light | Light (30 images/s) or Smooth (60) |
 | Audio details | Audio details | Line: connection, codec, sample rate, bit depth; unfolded: all | Two switches per fact, *on the line* and *more info*, see [What really plays](#what-really-plays) |
-| Sounds | Sounds | Off | Short cues on snap, connect and disconnect |
+| Sounds | Sounds | Off | Short cues on snap, connect and disconnect, and a soft ping when a scan wave finds a device |
 | | Volume | 60 % | Of the short cues |
 | Desktop | Displays | All | Which displays show the desktop widget |
-| | Backdrop | 72 % | Depth of the veil behind the orbit |
+| | Veil opacity | 72 % | How dark the veil behind the widget is |
 | | Ambient motion | Off | Keep orbits moving when the pointer is away ⚡ (paused while windows hide the desktop) |
 | Look | Black hole | Black hole | Realistic, or the tesseract |
 | | Charging beam | Filament | Pulse, Filament, Chain or Horizon: how power flows to charging devices |
-| | Shooting stars | On | A rare meteor (every 12–32 s), bent or swallowed by the black hole |
+| | Shooting stars | On | A rare meteor (every 12–32 s), bent or swallowed by the black hole; a satellite now and then |
 | | Stars | Normal | Low, Normal or High |
 | | Custom images folder | — | PNG files that replace built-in icons |
 
@@ -744,7 +827,7 @@ Two buttons in **Reset & help** reset custom device icons and bring back every h
 
 ### Battery pills
 
-A setting that costs battery has a small pill under it with its level, *High battery use*, *Some battery use* or *Light on battery*, and one line saying why (the scan duration, the headset *Always connected* engine, the visualizer motion, ambient motion). A setting with no real cost has none. The pill is still: nothing runs for it.
+A setting that costs battery has a small pill under it with its level, *High battery use*, *Some battery use* or *Light on battery*, and one line saying why (automatic scans, the headset *Always connected* engine, the visualizer motion, ambient motion). A setting with no real cost has none. The pill is still: nothing runs for it.
 
 ![The Scanning category with its battery pills](../screenshots/settings-battery.png)
 
@@ -776,20 +859,26 @@ The CPU figure is the whole shell (DMS and every plugin), not Orbit's share.
 - **No telemetry. No network access at all**: everything Orbit does stays on your computer.
 - **Listen together** runs one small local sound process per output beyond the first, only while a session lasts, and talks to the local sound server (PipeWire) only. It saves no session, no list of devices, no address and nothing in the journal; the only thing kept, with **Learn my groups** on (default), is described next. [More](#listen-together)
 - **Learned groups**: with **Learn my groups** on (default), Orbit keeps in its own settings, for at most 8 groups, only short hashes of the outputs you listened to together (no name, no address), how many times and the day of the last time. It never leaves your computer, **Forget what Orbit learned** or switching the option off erases it at once, and uninstalling Orbit erases it with the rest. [More](#learn-my-groups)
+- **New devices**: with **Offer new devices** on (default), Orbit keeps in DMS's state file for Orbit, for at most 64 headphones, earbuds or speakers it offered, only a short hash of each (no name, no address), the days it was seen, how many times you closed its card and until when it stays quiet; a device unseen for 90 days is forgotten. It never leaves your computer and uninstalling Orbit erases it. [More](#new-devices)
+- **Favourites**: the addresses of the starred devices (at most 64, nothing else) are kept in Orbit's own settings; the star also sets the device's *Trusted* flag, which BlueZ stores. Forget or the star removes Orbit's part; uninstalling Orbit erases it with the rest.
+- **First steps**: which first-use bubbles and arrows you have seen (one number) is kept in DMS's state file for Orbit; uninstalling Orbit erases it. [More](#first-steps)
 - **Hidden devices**: the list of what you hid in the black hole, Bluetooth devices and wired outputs (an address or a node name and the name it had, at most 64), is kept in Orbit's own settings; **Show** or the buttons of the settings empty it. [More](#hiding-devices-the-black-hole)
 - **The two volumes** talk to the local sound server (PipeWire) only, and the picture of the sound is read locally with `cava`.
+- **Codec and ring**: a headset's codec changes only when you click one on its card (`pactl set-card-profile`); WirePlumber remembers that choice for the headset, and *Auto* gives it back to the headset and PipeWire. The bell plays a sound shipped with Orbit through `pw-play`, to the headset only.
 - **One helper process**: the noise-control helper opens a local Bluetooth socket to your headset and nothing else, only while needed: while a card is open, or, with [Pause when you take the headset off](#pause-when-you-take-the-headset-off) on, for as long as a Sony headset with a wearing sensor is connected. That option reads and pauses your media players through MPRIS on the local D-Bus; it keeps nothing and sends nothing. `ORBIT_ANC_DEBUG=1` prints its raw packets on stderr; nothing is logged to a file (but a shell started as a systemd service sends stderr to the journal, so leave it unset there). The headset's address and name reach the helper through its environment, not its command line, which every user can read.
 - **The anonymous report** is built in memory only when you ask for it ([Report a problem](#report-a-problem)); the 200 last events vanish with the shell and nothing is written to disk.
-- **Nothing written to disk by Orbit**: connection times and battery history live in memory for the session.
-- **Files read**: only the sysfs `uevent` of kernel batteries, once each.
-- **Settings** (choices, custom icons, hidden devices, learned groups) are stored by DMS with your other plugin settings.
+- **Battery history**: the only file Orbit writes, `~/.cache/orbitBluetooth/battery/history.json` (yours only: mode 0600). Per device it holds a salted short hash (no name, no address) and, for each discharge, when it started and ended and the levels at both ends: at most 200 per device and 64 devices, none older than a year. It never leaves your computer, and uninstalling Orbit erases it. To erase it by hand, delete that file while the shell is stopped. [More](#battery-history)
+- **Notifications** go to DMS's notification center on your computer, through `dms notify`; Orbit keeps nothing of them. [More](#notifications)
+- **Nothing else written to disk by Orbit**: connection times live in memory for the session.
+- **Files read**: only the sysfs `uevent` of kernel batteries, once each, and Orbit's own battery history file.
+- **Settings** (choices, custom icons, favourites, hidden devices, learned groups) are stored by DMS with your other plugin settings.
 - **Device names** you set are stored by BlueZ, like any Bluetooth alias.
 
 ### Uninstalling
 
 Removing Orbit leaves your machine exactly as it was before:
 
-- Orbit changes nothing in your sound setup: no default output, no setting of PipeWire or WirePlumber. What it creates for the sound (the filter that carries this PC's level, the copies of [Listen together](#listen-together)) belongs to the shell and disappears with it, even after a crash.
+- Orbit changes nothing in your sound setup: no default output, no setting of PipeWire or WirePlumber. The one exception is a codec you picked on a headset's card, which WirePlumber keeps for that headset: pick *Auto* first to give the choice back. What it creates for the sound (the filter that carries this PC's level, the copies of [Listen together](#listen-together)) belongs to the shell and disappears with it, even after a crash.
 - DMS deletes the plugin folder but keeps what it stored for the plugin. So when Orbit is unloaded and finds its folder gone, it erases its settings, its widgets (bars, Control Center, desktop and their positions), its pictures cache and the link its sound processes read their settings through (`$XDG_RUNTIME_DIR/orbit-loopback.conf`, no data in it, gone at logout anyway).
 - It waits a few seconds first and checks again: an update that re-downloads the folder keeps everything.
 - Disabling Orbit, reloading or restarting the shell erase nothing.
@@ -814,5 +903,7 @@ Orbit costs nothing while you are not looking at it: no frames at rest, nothing 
 Since 1.11.2, *Ambient motion* pauses on a screen whose desktop is hidden by windows. Measured on two screens, both covered: 1.43 % with Orbit against 1.38 % without (1.11.1: 3.33 %). On a screen where the orbit is visible, its drift runs at 20 Hz and costs about one point.
 
 The card's picture of the sound runs only while the card is on screen; closed, `cava` is stopped and nothing redraws.
+
+The [living sky](#the-orbit) and the scene's other slow motions ride the scene's own 30 Hz loop, which only runs while the orbit is seen; the arcs' fill and the tether are short one-shots that play once per change. On the offscreen preview they add about half a point with the view open at rest, and 0.1 % with *Reduce motion*; inside the shell they have **not been measured yet**. The bar's mini-orbit runs for two seconds after a change, then nothing.
 
 How this is achieved, and earlier measurements, are in [CONTRIBUTING.md](../CONTRIBUTING.md#performance-rules).

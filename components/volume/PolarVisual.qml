@@ -86,6 +86,7 @@ Item {
 
     Canvas {
         id: canvas
+        Accessible.ignored: true
         x: Math.floor(vis.centerX - vis._reach)
         y: Math.floor(vis.centerY - vis._reach)
         width: 2 * vis._reach + 1

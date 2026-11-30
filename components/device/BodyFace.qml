@@ -11,6 +11,10 @@ Item {
     required property var body
 
     anchors.fill: parent
+    // A paired device out of range breathes slowly, each on its own phase.
+    // Here and not on the body's opacity, whose Behavior would restart every
+    // step; the clock stands still while asleep or with Reduce motion
+    opacity: face.body.dormant && face.body.scene.motion ? 0.85 + 0.15 * Math.sin(face.body.scene.clock * 0.5 + face.body.homeHash * 40) : 1
 
     // The halo, the glow and the disc: what a copy of a group gives up while it
     // is behind the source (body.solid, which changes every frame, so it is not

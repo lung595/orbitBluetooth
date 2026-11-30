@@ -282,6 +282,19 @@ Item {
             "sink": sinkOf(b)
         });
         tally.check("its output is back: the copy runs again", copies(), ["02<-01pc", "03<-01pc", "04<-01pc"]);
+        // A codec switch on the source: PipeWire re-creates its output, Orbit
+        // its filter; the session goes on and the same copies come back
+        const pc = route.devices[a].pc;
+        patch(a, {
+            "sink": null,
+            "pc": null
+        });
+        tally.check("the source's output is away: the session goes on", [session.active, session.members.length, h.ends], [true, 4, []]);
+        patch(a, {
+            "sink": sinkOf(a),
+            "pc": pc
+        });
+        tally.check("it is back: the same copies again", copies(), ["02<-01pc", "03<-01pc", "04<-01pc"]);
         patch(c, {
             "sink": {
                 "name": "bluez_output." + key(c) + ".1",

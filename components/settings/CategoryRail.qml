@@ -21,6 +21,7 @@ Item {
     // The trajectory runs from the first body's centre to the last one's;
     // 3 px dashes 3 px apart (a dash pattern counts in stroke widths)
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         ShapePath {
             fillColor: "transparent"

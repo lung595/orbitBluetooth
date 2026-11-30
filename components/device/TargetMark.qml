@@ -8,8 +8,11 @@ import QtQuick
 // the dot sits in its corner.
 Item {
     id: mark
+    objectName: "targetMark"
 
-    required property var body
+    // The body it belongs to: not named body, as a Loader's inline
+    // "body: body" would bind the property to itself (ScanEcho)
+    required property var owner
 
     Rectangle {
         anchors.right: parent.right
@@ -18,9 +21,9 @@ Item {
         width: Math.max(6, mark.width * 0.16)
         height: width
         radius: width / 2
-        color: mark.body.night.primary
+        color: mark.owner.night.primary
         // A thin sky-coloured rim keeps the dot readable on a pale disc
         border.width: 1.5
-        border.color: mark.body.night.sky
+        border.color: mark.owner.night.sky
     }
 }

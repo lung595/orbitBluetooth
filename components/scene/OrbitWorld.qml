@@ -8,9 +8,11 @@ import "../centre"
 import "../device"
 import "../radar"
 import "Depth.js" as Depth
+import "Knob.js" as Knob
 import "Physics.js" as Physics
+import "ScanWave.js" as ScanWave
 
-// The orbit itself, back to front: the two orbits, the radar ping, the
+// The orbit itself, back to front: the two orbits, the scan bubble, the
 // connection waves, the host core and its name, the device bodies, and the
 // cards that slide up over them. Bodies and cards are siblings so a
 // focused body can sit above its card as the card's glyph. While a Listen
@@ -34,12 +36,18 @@ Item {
     readonly property alias invitation: inviteLoader
     readonly property alias ring: ringLoader
     readonly property alias ghostView: ghostLoader
+    readonly property alias knob: ringKnob
 
     readonly property real dim: world.scene.cardOpen ? 0.12 : 1
     readonly property var centre: world.scene.centre
     // How far the host's system is from the camera: the camera's progress on the
     // group (a value that follows it, not an animation; Reduce motion: half way)
     readonly property real deep: Depth.level(world.centre.away, world.scene.motion)
+    // The scan sphere (ScanBubble, ScanWave.js) while a wave or an echo shows:
+    // the age of each of its two waves (-1: not in flight), read once for both halves
+    readonly property bool scanning: world.scene.scanBusy && world.scene.active
+    readonly property real scanAgeA: scanning && world.scene.motion ? ScanWave.wave(world.scene.fxTime, world.scene.scanFrom, world.scene.scanUntil, 0) : -1
+    readonly property real scanAgeB: scanning && world.scene.motion ? ScanWave.wave(world.scene.fxTime, world.scene.scanFrom, world.scene.scanUntil, 1) : -1
 
     // A ring wave from the connected orbit: outward when a device connects,
     // inward when one leaves. Two waves, so a quick second edge still shows.
@@ -70,6 +78,18 @@ Item {
                 return b;
         }
         return wiredRepeater.at(x, y);
+    }
+
+    // A group member (BodyWheel, WiredPointer) or the gauge around the source
+    // (CentreRing) under this point: their wheel moves a volume, not the zoom
+    function wheelTaken(x, y) {
+        if ((bodyAt(x, y)?.role ?? "") !== "")
+            return true;
+        const r = ringLoader.item;
+        if (!r)
+            return false;
+        const p = r.mapFromItem(world, x, y);
+        return Math.hypot(p.x - r.width / 2, p.y - r.height / 2) <= r.radius + r.band;
     }
 
     // The host's orbits and the waves thrown from them, drawn once in the
@@ -103,24 +123,41 @@ Item {
             }
         }
 
+        // The scan sphere's back half: behind the connected ring, the core and the devices
+        Loader {
+            objectName: "scanBack"
+            anchors.fill: parent
+            active: world.scanning
+            sourceComponent: ScanHalf {
+                orbit: world
+            }
+        }
+
         // Connected orbit ring
         Shape {
             id: innerRing
+            Accessible.ignored: true
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
-            opacity: world.dim * (world.scene.btOn ? 1 : 0.3)
+            // Pale while Bluetooth is off, and in between while the knob turns
+            opacity: world.dim * Knob.warmth(ringKnob.value)
 
             readonly property bool guiding: !!world.scene.dragBody && !world.scene.dragBody.holding
             readonly property bool armedIn: guiding && world.scene.dragBody.armed
+            // At rest the ring is drawn in depth (the halves below); a drag's
+            // guide stays one even line
+            readonly property bool deep: !guiding
 
+            // The knob in hand moves it at once
             Behavior on opacity {
+                enabled: !ringKnob.turning
                 NumberAnimation {
                     duration: 400
                 }
             }
 
             ShapePath {
-                strokeColor: innerRing.armedIn ? Theme.withAlpha(world.scene.night.primary, 0.85) : innerRing.guiding ? Theme.withAlpha(world.scene.night.primary, 0.45) : world.scene.night.ink(0.1)
+                strokeColor: innerRing.deep ? "transparent" : innerRing.armedIn ? Theme.withAlpha(world.scene.night.primary, 0.85) : innerRing.guiding ? Theme.withAlpha(world.scene.night.primary, 0.45) : world.scene.night.ink(0.1)
                 strokeWidth: innerRing.armedIn ? 1.8 : 1
                 fillColor: innerRing.armedIn ? Theme.withAlpha(world.scene.night.primary, 0.05) : "transparent"
                 PathAngleArc {
@@ -131,6 +168,149 @@ Item {
                     startAngle: 0
                     sweepAngle: 360
                 }
+            }
+
+            // The ring glows faintly while scanning: a soft light inside it and
+            // along it. No Behavior: its opacity follows the effects clock
+            Item {
+                objectName: "scanGlow"
+                anchors.fill: parent
+                opacity: !world.scanning ? 0 : world.scene.motion ? ScanWave.glow(world.scene.fxTime, world.scene.scanFrom, world.scene.scanUntil) : (world.scene.discovering ? 1 : 0)
+                visible: opacity > 0.005
+
+                // The gradient is round: drawn as a circle, squashed into the ring
+                Shape {
+                    Accessible.ignored: true
+                    anchors.fill: parent
+                    preferredRendererType: Shape.CurveRenderer
+                    transform: Scale {
+                        origin.x: world.scene.cx
+                        origin.y: world.centre.flat.ringCy
+                        yScale: world.centre.flat.ringRy / Math.max(1, world.scene.rx * world.scene.innerNorm)
+                    }
+                    ShapePath {
+                        strokeWidth: -1
+                        fillGradient: RadialGradient {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            centerRadius: world.scene.rx * world.scene.innerNorm
+                            focalX: centerX
+                            focalY: centerY
+                            GradientStop {
+                                position: 0
+                                color: Theme.withAlpha(world.scene.night.primary, 0)
+                            }
+                            GradientStop {
+                                position: 1
+                                color: Theme.withAlpha(world.scene.night.primary, 0.06)
+                            }
+                        }
+                        PathAngleArc {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            radiusX: world.scene.rx * world.scene.innerNorm
+                            radiusY: world.scene.rx * world.scene.innerNorm
+                            startAngle: 0
+                            sweepAngle: 360
+                        }
+                    }
+                }
+                Shape {
+                    Accessible.ignored: true
+                    anchors.fill: parent
+                    preferredRendererType: Shape.CurveRenderer
+                    ShapePath {
+                        strokeColor: Theme.withAlpha(world.scene.night.primary, 0.07)
+                        strokeWidth: 6
+                        fillColor: "transparent"
+                        PathAngleArc {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            radiusX: world.scene.rx * world.scene.innerNorm
+                            radiusY: world.centre.flat.ringRy
+                            startAngle: 0
+                            sweepAngle: 360
+                        }
+                    }
+                    ShapePath {
+                        strokeColor: Theme.withAlpha(world.scene.night.primary, 0.3)
+                        strokeWidth: 1.8
+                        fillColor: "transparent"
+                        PathAngleArc {
+                            centerX: world.scene.cx
+                            centerY: world.centre.flat.ringCy
+                            radiusX: world.scene.rx * world.scene.innerNorm
+                            radiusY: world.centre.flat.ringRy
+                            startAngle: 0
+                            sweepAngle: 360
+                        }
+                    }
+                }
+            }
+
+            // The ring in depth: the near half (bottom, 0° to 180° clockwise)
+            // bright, the far half faint, and a middle step at each side so
+            // the planets seem to come round from behind. Laid out once, never
+            // animated: moving an arc re-tessellates it.
+            Shape {
+                Accessible.ignored: true
+                anchors.fill: parent
+                visible: innerRing.deep
+                preferredRendererType: Shape.CurveRenderer
+
+                RingArc {
+                    orbit: world
+                    from: 12
+                    sweep: 156
+                    alpha: 0.16
+                }
+                RingArc {
+                    orbit: world
+                    from: 168
+                    sweep: 24
+                    alpha: 0.11
+                }
+                RingArc {
+                    orbit: world
+                    from: 192
+                    sweep: 156
+                    alpha: 0.06
+                }
+                RingArc {
+                    orbit: world
+                    from: 348
+                    sweep: 24
+                    alpha: 0.11
+                }
+            }
+        }
+
+        // The connected ring turned like a radio knob switches Bluetooth
+        RingKnob {
+            id: ringKnob
+            anchors.fill: parent
+            scene: world.scene
+        }
+
+        // A piece of the connected ring, for the ring in depth (an inline
+        // component does not see the file's ids: the world comes in)
+        component RingArc: ShapePath {
+            required property Item orbit
+            property real from
+            property real sweep
+            property real alpha
+            strokeColor: orbit.scene.night.ink(alpha)
+            strokeWidth: 1
+            fillColor: "transparent"
+            // Square caps would overlap the next piece into a brighter dot
+            capStyle: ShapePath.FlatCap
+            PathAngleArc {
+                centerX: orbit.scene.cx
+                centerY: orbit.centre.flat.ringCy
+                radiusX: orbit.scene.rx * orbit.scene.innerNorm
+                radiusY: orbit.centre.flat.ringRy
+                startAngle: from
+                sweepAngle: sweep
             }
         }
 
@@ -147,23 +327,56 @@ Item {
         }
     }
 
-    // Radar ping while discovering
-    Rectangle {
-        id: ping
-        x: world.centre.host.x - width / 2
-        y: world.centre.host.y - height / 2
-        width: world.scene.coreSize
-        height: width
-        radius: width / 2
-        color: "transparent"
-        border.width: 1
-        border.color: world.scene.night.primary
-        visible: world.scene.discovering && world.scene.active && world.scene.motion
-        // One ring every 2.6 s from the effects clock: grows (OutCubic)
-        // while it fades (OutQuad)
-        readonly property real t: (world.scene.fxTime % 2.6) / 2.6
-        scale: (1 + 2.2 * (1 - Math.pow(1 - t, 3))) * world.centre.host.scale
-        opacity: 0.35 * (1 - t) * (1 - t) * (world.centre.hostAway ? 0.6 : 1)
+    // The scan sphere's front half, over the core and the devices. It belongs
+    // to the host's system: carried like it, and behind the group (and its
+    // veil) while a group has the centre
+    Loader {
+        objectName: "scanFront"
+        width: parent.width
+        height: parent.height
+        transformOrigin: Item.TopLeft
+        scale: systemLayer.scale
+        opacity: systemLayer.opacity
+        x: systemLayer.x
+        y: systemLayer.y
+        z: world.centre.hostAway ? world.centre.groupZ - 4 : 4000
+        active: world.scanning
+        sourceComponent: ScanHalf {
+            orbit: world
+            front: true
+        }
+    }
+
+    // One half of the scan sphere (ScanBubble): its two waves in flight, and
+    // the one still sphere while scanning with Reduce motion. An inline
+    // component does not see the file's ids: the world comes in.
+    component ScanHalf: Item {
+        id: half
+        required property Item orbit
+        property bool front: false
+
+        ScanBubble {
+            scene: half.orbit.scene
+            geo: half.orbit.centre.flat
+            front: half.front
+            age: half.orbit.scanAgeA
+            dim: half.orbit.dim
+        }
+        ScanBubble {
+            scene: half.orbit.scene
+            geo: half.orbit.centre.flat
+            front: half.front
+            age: half.orbit.scanAgeB
+            dim: half.orbit.dim
+        }
+        ScanBubble {
+            scene: half.orbit.scene
+            geo: half.orbit.centre.flat
+            front: half.front
+            still: true
+            visible: half.orbit.scene.discovering && !half.orbit.scene.motion
+            dim: half.orbit.dim
+        }
     }
 
     Item {
@@ -280,12 +493,41 @@ Item {
         }
     }
 
+    // The known devices' ghosts while Bluetooth is off, under everything else
+    Loader {
+        anchors.fill: parent
+        active: world.scene.onOff.ghosts > 0
+        opacity: world.dim
+        sourceComponent: OffGhosts {
+            scene: world.scene
+        }
+    }
+
     // Host core
     OrbitCore {
         id: core
         scene: world.scene
         world: world
         z: world.centre.hostZ
+    }
+
+    // The big bang's light, out of the core over it (and a glint as the
+    // implosion ends); only while it shows. One fixed gradient, only scaled
+    // and faded, so it is a node update per frame and no new geometry
+    Loader {
+        active: world.scene.onOff.flash > 0
+        z: world.centre.hostZ + 1
+        sourceComponent: LabelGlow {
+            readonly property real span: world.scene.coreSize * 1.6
+            x: world.centre.host.x - span / 2
+            y: world.centre.host.y - span / 2
+            spanX: span
+            spanY: span
+            color: world.scene.night.primary
+            strength: 0.85
+            scale: world.scene.onOff.flashScale
+            opacity: world.scene.onOff.flash
+        }
     }
 
     LabelGlow {
@@ -297,9 +539,12 @@ Item {
         color: world.scene.night.primary
         strength: 0.16
         opacity: hostName.opacity
-        visible: hostName.text !== ""
+        // Only on the glass desktop, like the devices' names
+        visible: hostName.text !== "" && world.scene.glass
     }
 
+    // The label spread keeps the devices' names off it (OrbitPhysics)
+    readonly property alias hostLabel: hostName
     StyledText {
         id: hostName
         anchors.horizontalCenter: core.horizontalCenter
@@ -354,6 +599,7 @@ Item {
         id: focusSlide
         scene: world.scene
         shown: world.scene.detailOpen
+        pullable: true
         z: 15000
         width: world.scene.focusCardWidth
         height: Math.min(focusCardItem.implicitHeight, world.scene.height - world.scene.focusHeadroom - Theme.spacingM)
@@ -362,6 +608,7 @@ Item {
             id: focusCardItem
             anchors.fill: parent
             scene: world.scene
+            slide: focusSlide
         }
     }
 

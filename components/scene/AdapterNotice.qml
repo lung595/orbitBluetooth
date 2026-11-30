@@ -3,12 +3,12 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import "../common"
-import "../common/Guide.js" as Guide
 import "../../diagnostics/Log.js" as Log
 
 // Bluetooth off / missing adapter. Neither is a dead end (value 10): with
 // no adapter, the GitHub mark opens the guide; if "Turn on" changes nothing
-// within 3 s (airplane mode, a switch, rfkill), a note says why.
+// within 3 s (airplane mode, a switch, rfkill), a note says why (OrbitOnOff).
+// It waits for the implosion to finish before it shows.
 Column {
     id: notice
 
@@ -17,7 +17,7 @@ Column {
     anchors.horizontalCenter: parent.horizontalCenter
     y: scene.cy + scene.coreSize * 0.5 + 26
     spacing: Theme.spacingS
-    visible: !scene.btOn
+    visible: !scene.btOn && !scene.onOff.busy
     onVisibleChanged: if (visible)
         Log.event("ORB-W010", {
             "state": BluetoothService.available ? "off" : "missing"
@@ -59,20 +59,7 @@ Column {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                BluetoothService.setBluetoothEnabled(true);
-                stillOff.restart();
-            }
-        }
-    }
-
-    // One shot after a click, never running otherwise
-    Timer {
-        id: stillOff
-        interval: 3000
-        onTriggered: {
-            if (!notice.scene.btOn)
-                notice.scene.explain(Guide.blockedNote());
+            onClicked: notice.scene.onOff.turn(true)
         }
     }
 }

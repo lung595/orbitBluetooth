@@ -1,8 +1,10 @@
 import QtQuick
 import qs.Common
 import qs.Services
+import "../battery/BatterySessions.js" as Sessions
 import "../device/BeamStyle.js" as BeamStyle
 import "../together/Delay.js" as Delay
+import "Favourites.js" as Favourites
 import "Hidden.js" as Hidden
 import "../volume/Audiophile.js" as Audiophile
 import "../volume/Polar.js" as Polar
@@ -24,7 +26,7 @@ QtObject {
     // The settings that hold a map change only when their content does: a
     // fresh object on every save (a volume level, a hidden device) would
     // wake every view bound to any of them (P137)
-    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits"]
+    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits", "favouriteDevices"]
     function _load() {
         _data = SettingsData.getPluginSettingsForPlugin(pluginId) || ({});
         for (const key of _maps) {
@@ -33,25 +35,56 @@ QtObject {
                 root[key] = next;
         }
     }
-    Component.onCompleted: _load()
+    Component.onCompleted: {
+        _load();
+        _loadTips();
+        _loadOffers();
+    }
 
     readonly property bool showUnnamed: _get("showUnnamed", false)
     readonly property bool showLabels: _get("showLabels", true)
+    // What a device's caption reads under its name (BodyLabel)
+    readonly property bool labelBattery: _get("labelBattery", true)
+    readonly property bool labelAnc: _get("labelAnc", true)
+    readonly property bool labelCodec: _get("labelCodec", false)
     readonly property int maxDevices: parseInt(_get("maxDevices", "8"))
     // Offer to connect a new unpaired device found while scanning
     readonly property bool offerNew: _get("offerNew", true)
+    // What the offer remembers (Offers.js): hashed address -> days seen,
+    // closes, quiet until. Not "ignoredDevices", a retired key of 1.x. In
+    // DMS's plugin state file, as tipsSeen: a scan writes it with no user
+    // action, and a settings write would reload every surface mid-scan.
+    // shortcut: a 2.x copy stays in the settings, read only until the state
+    // has one, drop it with the savePluginData fallback
+    property var offerMemory: ({})
+    function _loadOffers() {
+        const next = (_stateApi ? PluginService.loadPluginState(pluginId, "offerMemory", null) : null) ?? _get("offerMemory", ({}));
+        if (JSON.stringify(next) !== JSON.stringify(offerMemory))
+            offerMemory = next;
+    }
+    function setOfferMemory(memory) {
+        offerMemory = memory;
+        if (_stateApi)
+            PluginService.savePluginState(pluginId, "offerMemory", memory);
+        else
+            set("offerMemory", memory);
+    }
     // Settings of features removed after 1.15: the pairing sheet under the
     // bar (and the addresses refused with "Don't offer again"), Orbit OSD,
-    // the old way the volume keys were taken, and the launcher's words. The daemon clears them
-    // once (null reads as unset)
-    readonly property var retiredKeys: ["offerPopup", "offerScan", "offerEvery", "offerMinBattery", "ignoredDevices", "popupMode", "popupSize", "popupScreens", "keysOffered", "keysGivenBack", "launcherWords"]
+    // the old way the volume keys were taken, the launcher's words, and the
+    // scan duration (a scan now lasts as long as the view is open, 3.0). The
+    // daemon clears them once (null reads as unset)
+    readonly property var retiredKeys: ["offerPopup", "offerScan", "offerEvery", "offerMinBattery", "ignoredDevices", "popupMode", "popupSize", "popupScreens", "keysOffered", "keysGivenBack", "launcherWords", "scanSeconds"]
     readonly property bool retiredSettings: retiredKeys.some(k => _data[k] !== undefined && _data[k] !== null)
     readonly property bool autoScan: _get("autoScan", true)
     // Hover × on connected devices; off by default (drag away or right-click instead)
     readonly property bool quickDisconnect: _get("quickDisconnect", false)
-    readonly property int scanSeconds: parseInt(_get("scanSeconds", "45"))
     readonly property bool sounds: _get("sounds", false)
     readonly property real soundVolume: _get("soundVolume", 60) / 100
+    // System notifications (Notifier): the low-battery percent (0 when off)
+    // and the connected / disconnected popups
+    readonly property int lowBattery: Sessions.thresholdOf(_get("lowBattery", "15"))
+    readonly property bool notifyConnections: _get("notifyConnections", true)
     readonly property bool shootingStars: _get("shootingStars", true)
     readonly property string starDensity: _get("starDensity", "normal")
     readonly property bool desktopAmbient: _get("desktopAmbient", false)
@@ -133,6 +166,26 @@ QtObject {
 
     readonly property bool reduceMotion: SettingsData.reduceMotion
 
+    // The first-use tips already seen (Coach.js bits), in DMS's plugin state
+    // file (<state>/plugins/orbitBluetooth_state.json), not the settings: a
+    // tip is no setting, and savePluginData would reload every surface.
+    // shortcut: a DMS without savePluginState keeps them in the settings, drop that once requires_dms has it
+    readonly property bool _stateApi: typeof PluginService.savePluginState === "function"
+    property int tipsSeen: 0
+    function _loadTips() {
+        tipsSeen = Number(_stateApi ? PluginService.loadPluginState(pluginId, "tipsSeen", 0) : _get("tipsSeen", 0)) || 0;
+    }
+    function seeTips(bits) {
+        const next = tipsSeen | bits;
+        if (next === tipsSeen)
+            return;
+        tipsSeen = next;
+        if (_stateApi)
+            PluginService.savePluginState(pluginId, "tipsSeen", next);
+        else
+            set("tipsSeen", next);
+    }
+
     function set(key, value) {
         PluginService.savePluginData(pluginId, key, value);
     }
@@ -152,6 +205,18 @@ QtObject {
 
     function setHidden(address, name, hidden) {
         set("hiddenDevices", Hidden.set(hiddenDevices, address, name, hidden));
+    }
+
+    // The card's star: address -> true, connected by Orbit when Bluetooth
+    // turns on (Favourites.js, FavouriteConnect.qml)
+    property var favouriteDevices: ({})
+    function isFavourite(address) {
+        return Favourites.isFavourite(favouriteDevices, address);
+    }
+    // Writes only on a change: a save rewrites the whole settings file
+    function setFavourite(address, on) {
+        if (isFavourite(address) !== !!on)
+            set("favouriteDevices", Favourites.set(favouriteDevices, address, on));
     }
 
     function imageFor(device) {
@@ -175,8 +240,23 @@ QtObject {
     property Connections _watch: Connections {
         target: PluginService
         function onPluginDataChanged(changedId) {
-            if (changedId === root.pluginId)
+            if (changedId === root.pluginId) {
                 root._load();
+                root._loadOffers();
+                if (!root._stateApi)
+                    root._loadTips();
+            }
+        }
+    }
+    // Another surface saw a tip: this one does not show it again
+    property Connections _watchState: Connections {
+        target: PluginService
+        ignoreUnknownSignals: true
+        function onPluginStateChanged(changedId) {
+            if (changedId === root.pluginId) {
+                root._loadTips();
+                root._loadOffers();
+            }
         }
     }
 }

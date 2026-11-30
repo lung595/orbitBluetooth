@@ -16,6 +16,8 @@ Item {
     readonly property PaperColors paper: PaperColors {}
 
     required property var scene
+    // The CardSlide it sits in, pulled down to close it (PullHandler)
+    property var slide: null
     readonly property var body: scene.focusBody
     readonly property var device: body ? body.device : null
     property bool picking: false
@@ -37,6 +39,17 @@ Item {
     // control panel for headsets with ANC
     readonly property var statItems: body?.connected ? Charge.statItems(body.charge ?? null, body.charging, scene.now) : []
 
+    // The tech details (the facts' rows and the charge stats): folded until
+    // clicked, then kept for the session (OrbitState.detailsUnfolded)
+    readonly property bool detailsOpen: scene.detailsUnfolded
+    readonly property bool hasDetails: !picking && (statItems.length > 0 || (volumes.factsLine !== "" && volumes.factsRows.length > 0))
+    function toggleDetails() {
+        scene.detailsUnfolded = !scene.detailsUnfolded;
+        // Fresh figures for the rows, as the ⓘ reads them
+        if (scene.detailsUnfolded)
+            volumes.refreshFacts();
+    }
+
     implicitHeight: frameContent.implicitHeight + scene.focusOverlap + Theme.spacingL
 
     onBodyChanged: {
@@ -54,6 +67,7 @@ Item {
         address: card.body && card.body.connected ? card.body.address : ""
         seen: card.visible && card.scene.awake && !card.picking
         live: seen && !card.volumeFolded
+        detailsOpen: card.detailsOpen
     }
     // In the menus the volumes start as a thin line, so the card fits
     // without scrolling; a click unfolds the scope
@@ -70,6 +84,16 @@ Item {
         color: card.paper.fill(0.86)
         border.width: 1
         border.color: card.paper.fg(0.07)
+    }
+
+    // The top strip, around the glyph and the corner buttons: pulled down, it
+    // closes the card (the name does too, NameBox)
+    Item {
+        width: parent.width
+        height: card.scene.focusOverlap
+        PullHandler {
+            slide: card.slide
+        }
     }
 
     CardActions {
@@ -111,8 +135,51 @@ Item {
                 width: parent.width
                 height: implicitHeight
                 source: volumes
+                foldable: false
                 ink: card.ink
                 muted: card.muted
+            }
+
+            Item {
+                visible: card.hasDetails
+                width: parent.width
+                height: 22
+                Row {
+                    id: detailsLabel
+                    anchors.centerIn: parent
+                    spacing: 2
+                    StyledText {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "Details"
+                        color: detailsArea.containsMouse ? card.ink : card.muted
+                        font.pixelSize: Theme.fontSizeSmall
+                    }
+                    DankIcon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: card.detailsOpen ? "expand_less" : "expand_more"
+                        size: 16
+                        color: detailsArea.containsMouse ? card.ink : card.muted
+                    }
+                }
+                MouseArea {
+                    id: detailsArea
+                    anchors.fill: detailsLabel
+                    anchors.margins: -4
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: card.toggleDetails()
+                }
+            }
+
+            // The headset's codecs (A2DP, two or more): the switch runs in the daemon
+            CodecSwitch {
+                id: codecSwitch
+                visible: offered
+                width: parent.width
+                topPadding: Theme.spacingXS
+                switcher: card.scene.codecs
+                address: card.body && card.body.connected ? card.body.address : ""
+                shown: card.visible && card.scene.awake && !card.picking
             }
 
             // One gap between the title block, the battery and the controls
@@ -161,7 +228,7 @@ Item {
             StatTiles {
                 width: parent.width
                 topPadding: Theme.spacingS
-                stats: card.ancShown ? card.statItems : []
+                stats: card.ancShown && card.detailsOpen ? card.statItems : []
             }
 
             Loader {

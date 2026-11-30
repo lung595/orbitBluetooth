@@ -62,6 +62,7 @@ Item {
     }
 
     Shape {
+        Accessible.ignored: true
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
         // A soft halo under the hero's level

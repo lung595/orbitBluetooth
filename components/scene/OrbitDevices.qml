@@ -13,6 +13,11 @@ Item {
     // address -> device for every body, leaving ones included
     property var deviceMap: ({})
     property bool anyConnected: false
+    // The paired devices BlueZ knows, on or off: their ghosts stand in for
+    // them while Bluetooth is off (OffGhosts)
+    property var known: []
+    // Picked devices that are neither connected nor paired (Orbit.found)
+    property int found: 0
     // Orbit.signature of the devices picked at the last refresh
     property string _listedAs: "\u0000"
 
@@ -26,7 +31,7 @@ Item {
     function refresh() {
         const s = devices.scene;
         const a = s.adapter;
-        const all = (a?.devices?.values ?? []).concat(s.previewDevices);
+        const all = (s.previewOnly ? [] : (a?.devices?.values ?? [])).concat(s.previewDevices);
         const list = Orbit.pick(all, {
             "isHidden": address => s.prefs.isHidden(address),
             "isUnnamed": Catalog.isUnnamed,
@@ -55,6 +60,7 @@ Item {
         if (Orbit.idle(next, deviceMap, list, _listedAs))
             return;
         _listedAs = Orbit.signature(list);
+        known = list.filter(d => d.paired || d.bonded);
         for (const [i, leaving] of next.marks)
             bodyModel.setProperty(i, "leaving", leaving);
         for (const address of next.added)
@@ -63,6 +69,7 @@ Item {
                 "leaving": false
             });
         deviceMap = next.devices;
+        found = s.btOn ? Orbit.found(list) : 0;
         listed(list);
         s.wake();
     }
@@ -105,7 +112,7 @@ Item {
     Timer {
         interval: 1500
         repeat: true
-        running: devices.scene.active && devices.scene.btOn && (devices.scene.awake || devices.scene.discovering)
+        running: devices.scene.active && devices.scene.btOn && (devices.scene.looking || devices.scene.discovering)
         onTriggered: {
             devices.refresh();
             devices.scene.ancSyncViews();

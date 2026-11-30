@@ -23,6 +23,8 @@ Column {
     readonly property string settingKey: "togetherFineDelay"
     // The saved correction (ms), always within Delay.cleanFine's range
     property int value: 0
+    // What "Reset this page" puts back
+    readonly property int defaultValue: 0
 
     function load() {
         if (settings.pluginService)

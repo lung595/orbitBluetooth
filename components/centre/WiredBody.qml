@@ -160,7 +160,7 @@ Item {
             anchors.centerIn: parent
             active: body.role === "copy" && body.hovered
             sourceComponent: MemberLevel {
-                body: body
+                owner: body
             }
         }
     }

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.Services
+import "components/battery"
 import "components/common"
 import "components/delay"
 import "components/noise"
@@ -18,8 +19,10 @@ import "diagnostics/Log.js" as Log
 // while a supported headset is connected and being controlled (or, with
 // "Pause when you take the headset off" on, while a Sony headset with a
 // wearing sensor is connected).
-// Privacy: all data stays in memory for the current session; nothing is
-// sent anywhere, and nothing here uses the network.
+// Privacy: all data stays in memory for the current session, except the
+// battery history file (BatteryHistoryStore: sessions under a salted hash,
+// no address, no name); nothing is sent anywhere, and nothing here uses the
+// network.
 Item {
     id: root
 
@@ -84,6 +87,20 @@ Item {
     }
 
     readonly property alias route: audioRoute
+
+    // The card's codec switch: here, so a card closed mid-switch still
+    // resumes what was playing
+    CodecSwitcher {
+        id: codecSwitcher
+        route: audioRoute
+    }
+
+    readonly property alias codecs: codecSwitcher
+
+    // The card's star: Orbit connects the favourites when Bluetooth turns on
+    FavouriteConnect {
+        favourites: prefs.favouriteDevices
+    }
 
     // What the user listens to together, kept for the ghost group (D299)
     HabitLog {
@@ -163,5 +180,34 @@ Item {
     // Connection times, battery history and UPower facts of every device
     DeviceLog {
         publish: (name, value) => root._publish(name, value)
+        onLinked: (device, connected, initial) => {
+            batteryWatch.linked(device, connected);
+            notifier.linked(device, connected, initial);
+        }
+        onReading: (device, percent, charging) => batteryWatch.reading(device, percent, charging)
+    }
+
+    // Discharge sessions kept across restarts, for the "empty around" time
+    // and the settings chart; the daemon is the file's only writer
+    BatteryHistoryStore {
+        id: batteryHistory
+        pluginId: root.pluginId
+    }
+    BatteryWatch {
+        id: batteryWatch
+        store: batteryHistory
+        threshold: prefs.lowBattery
+        dnd: SessionData.doNotDisturb
+        publish: (name, value) => root._publish(name, value)
+        onLow: (device, percent) => notifier.lowBattery(device, percent)
+    }
+
+    // Connected / disconnected and low-battery popups, told once here
+    // whatever surfaces are open
+    Notifier {
+        id: notifier
+        prefs: prefs
+        dnd: SessionData.doNotDisturb
+        adapterOn: BluetoothService.enabled
     }
 }

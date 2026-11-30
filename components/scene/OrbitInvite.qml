@@ -1,12 +1,15 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
+import qs.Widgets
 import "Invite.js" as Invite
 
 // The invitation to listen together, while a connected audio device is
 // carried: each device it could join breathes a halo, and a thread of light
 // runs from the carried device to the nearest, stronger as they come closer
-// and solid while the pointer is over it. Everything is placed from the
+// and solid while the pointer is over it; then one halo wraps both and a
+// label says the drop (Drop to listen together, or Drop to join a device
+// already in the group). Everything is placed from the
 // scene's effects clock (no looping animation) and the world creates this
 // only while such a device is carried, so nothing runs at rest (value 6).
 Item {
@@ -26,6 +29,9 @@ Item {
     readonly property var nearBody: nearIndex >= 0 ? targets[nearIndex] : null
     readonly property var thread: carried && nearBody ? Invite.thread(carried, radiusOf(carried), nearBody, radiusOf(nearBody)) : null
     readonly property bool locked: !!nearBody && over === nearBody
+    readonly property var pair: locked ? Invite.pairHalo(carried, radiusOf(carried), nearBody, radiusOf(nearBody), 8) : null
+    readonly property var label: Invite.dropLabel(locked, carried, carried ? radiusOf(carried) : 0, nearBody, nearBody ? radiusOf(nearBody) : 0, 8)
+    readonly property real pairBreath: scene.motion ? Invite.breath(t, 0) : 0.5
 
     function radiusOf(b) {
         return b.diameter * b.baseScale / 2;
@@ -57,10 +63,35 @@ Item {
             width: size
             height: size
             radius: size / 2
+            // The shared halo takes over the one it would join
+            visible: !(taken && invite.locked)
             color: taken ? Theme.withAlpha(invite.night.primary, 0.1) : "transparent"
             border.width: taken ? 2 : 1.2
             border.color: Theme.withAlpha(invite.night.primary, taken ? 0.9 : 0.2 + 0.3 * breath)
         }
+    }
+
+    // The halo around both, once the pointer is over the one it would join
+    Rectangle {
+        visible: !!invite.pair
+        x: invite.pair ? invite.pair.x - width / 2 : 0
+        y: invite.pair ? invite.pair.y - height / 2 : 0
+        width: invite.pair ? invite.pair.length : 0
+        height: invite.pair ? invite.pair.thickness : 0
+        radius: height / 2
+        rotation: invite.pair ? invite.pair.angle : 0
+        color: Theme.withAlpha(invite.night.primary, 0.1)
+        border.width: 2
+        border.color: Theme.withAlpha(invite.night.primary, 0.6 + 0.3 * invite.pairBreath)
+    }
+    StyledText {
+        visible: !!invite.label
+        x: invite.label ? Math.max(4, Math.min(invite.width - width - 4, invite.label.x - width / 2)) : 0
+        y: invite.label ? Math.max(4, invite.label.y - height) : 0
+        text: invite.locked && invite.scene.together.isMember(invite.over.address ?? "") ? "Drop to join" : "Drop to listen together"
+        color: invite.night.primary
+        font.pixelSize: Theme.fontSizeSmall
+        font.weight: Font.Medium
     }
 
     // The thread of light, toward the nearest device

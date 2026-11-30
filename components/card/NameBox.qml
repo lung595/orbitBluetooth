@@ -2,8 +2,9 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 
-// The device's name. Paired devices: click to rename, Enter to save, Escape
-// to cancel, an empty name gives the device its own name back.
+// The device's name. Paired devices: click to rename (a pencil shows on
+// hover, so the click is found), Enter to save, Escape to cancel, an empty
+// name gives the device its own name back.
 Item {
     id: nameBox
     required property var card
@@ -15,7 +16,8 @@ Item {
     // Hover hint: a soft pill that hugs the name
     Rectangle {
         anchors.centerIn: nameLabel
-        width: Math.min(nameBox.width, (nameBox.editing ? nameInput.contentWidth : nameLabel.contentWidth) + Theme.spacingM * 2)
+        // Widened on both sides for the pencil, so it stays centred on the name
+        width: Math.min(nameBox.width, (nameBox.editing ? nameInput.contentWidth : nameLabel.contentWidth) + Theme.spacingM * 2 + (pencil.visible ? (pencil.width + 4) * 2 : 0))
         height: parent.height
         radius: height / 2
         color: nameBox.card.paper.fg(nameBox.editing ? 0.08 : 0.05)
@@ -32,6 +34,18 @@ Item {
         font.pixelSize: Theme.fontSizeLarge
         font.weight: Font.DemiBold
         visible: !nameBox.editing
+    }
+
+    DankIcon {
+        id: pencil
+        objectName: "renamePencil"
+        // Right after the centred text, kept inside the box for a long name
+        x: Math.min(nameBox.width - width, nameLabel.x + (nameLabel.width + nameLabel.contentWidth) / 2 + 4)
+        anchors.verticalCenter: nameLabel.verticalCenter
+        name: "edit"
+        size: 14
+        color: nameBox.card.paper.fg(0.5)
+        visible: nameHover.containsMouse && !nameBox.editing
     }
 
     MouseArea {
@@ -74,5 +88,14 @@ Item {
             nameBox.card.scene.renaming = false;
             event.accepted = true;
         }
+    }
+
+    // Pulled down, the name closes the card (CardSlide); a click still
+    // renames. On the box, not on an item above the MouseArea: there it
+    // would take the press and the click would be lost. Never while
+    // editing, where a drag selects text
+    PullHandler {
+        slide: nameBox.card.slide ?? null
+        enabled: !nameBox.editing && (slide?.pullable ?? false)
     }
 }

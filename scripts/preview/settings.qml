@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import qs.Common
+import qs.Services
 import "../.."
 
 // Offscreen renders of the real settings page (rail, search, pages) with
@@ -8,7 +9,8 @@ import "../.."
 // Usage: QT_QPA_PLATFORM=offscreen qml -I imports settings.qml -- <state> <out.png>
 // States: default, category (Pop-up open), search ("sound"), jump (Enter on "sound":
 //         the sounds switch lit), none (nothing matches), many (Audio details,
-//         20 switches), battery (Scanning, with its battery pills); suffixes: -light, -narrow, -reduce
+//         20 switches), battery (Scanning, with its battery pills), history (Battery,
+//         with made-up discharges); suffixes: -light, -narrow, -reduce
 Window {
     id: win
     readonly property var opts: Qt.application.arguments.slice(Qt.application.arguments.indexOf("--") + 1)
@@ -35,6 +37,36 @@ Window {
                 return found;
         }
         return null;
+    }
+
+    // What the daemon would publish: a headset that lasts about 30 h (five
+    // discharges this week), and a mouse still learning
+    function stageHistory() {
+        const H = 3600000, now = Date.now();
+        const s = (ago, hours, from, to) => ({
+                    "start": now - ago * H,
+                    "end": now - (ago - hours) * H,
+                    "from": from,
+                    "to": to
+                });
+        PluginService.globalVars = {
+            "orbitBluetooth": {
+                "batteryHistory": {
+                    "AA:00:00:00:00:01": {
+                        "name": "WH-1000XM6",
+                        "hours": 30.4,
+                        "usable": 6,
+                        "week": [s(150, 9, 100, 70), s(110, 4, 70, 57), s(80, 12, 95, 55), s(30, 6, 100, 80), s(8, 5, 80, 63)]
+                    },
+                    "AA:00:00:00:00:02": {
+                        "name": "MX Master 3S",
+                        "hours": 0,
+                        "usable": 1,
+                        "week": [s(140, 120, 90, 82)]
+                    }
+                }
+            }
+        };
     }
 
     Component.onCompleted: {
@@ -79,7 +111,12 @@ Window {
                 view.open("popup", "");
             else if (win.state === "battery")
                 view.open("scanning", "");
-            else if (win.state === "many")
+            else if (win.state === "look")
+                view.open("look", "");
+            else if (win.state === "history") {
+                win.stageHistory();
+                view.open("battery", "");
+            } else if (win.state === "many")
                 view.open("audio", "");
             else if (win.state === "search")
                 view.query = "sound";

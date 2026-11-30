@@ -76,6 +76,15 @@ function entries(hiddenDevices) {
     });
 }
 
+// What the black hole shows on hover: the first `max` hidden devices, in the
+// order of `entries`, each with what Orbit knows of it now (`deviceMap`), or
+// null when it is not around (out of range, a wired output): its icon is then
+// guessed from the name it was hidden under
+function preview(hiddenDevices, deviceMap, max) {
+    const map = _map(deviceMap);
+    return entries(hiddenDevices).slice(0, Math.max(0, max | 0)).map(e => ({ "id": e.id, "name": e.name, "device": _has(map, e.id) ? map[e.id] : null }));
+}
+
 // The chooser's Hidden section is folded to start with. `pref` is what the user
 // last chose (true open, false folded, null never chosen). It opens by itself
 // once, right after the first device is hidden (`before` -> `after` hidden), so
