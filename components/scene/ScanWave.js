@@ -50,9 +50,10 @@ function scale(u, s0) {
     return s0 + (REACH - s0) * grow(u);
 }
 
-// Its opacity: a quick fade in at the core, then it thins out as it grows
+// Its opacity: a quick fade in at the core, then it thins out as it grows.
+// Half strength at most: the scan is a background hint, not the focus
 function alpha(u) {
-    return u < 0 ? 0 : 0.7 * Math.pow(1 - u, 1.2) * Math.min(1, u / 0.06);
+    return u < 0 ? 0 : 0.35 * Math.pow(1 - u, 1.2) * Math.min(1, u / 0.06);
 }
 
 // When a wave born at `born` reaches a device n ring radii away (-1: never)

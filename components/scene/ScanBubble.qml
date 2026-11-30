@@ -29,7 +29,7 @@ Item {
 
     anchors.fill: parent
     visible: still || age >= 0
-    opacity: (still ? 0.28 : ScanWave.alpha(age)) * dim
+    opacity: (still ? 0.14 : ScanWave.alpha(age)) * dim
     // Scaled about the core: the ring's own centre in depth, so the equator
     // is the ring itself at size 1
     transform: Scale {

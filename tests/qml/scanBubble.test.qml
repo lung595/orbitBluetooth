@@ -91,7 +91,7 @@ Item {
         }, () => {
             const still = bubbles("scanBack")[2];
             tally.check("Reduce motion: only the still sphere, in both halves", [shown("scanBack"), shown("scanFront")], [[false, false, true], [false, false, true]]);
-            tally.check("a little past the ring, pale", [still.size, still.opacity], [ScanWave.STILL, 0.28]);
+            tally.check("a little past the ring, pale", [still.size, still.opacity], [ScanWave.STILL, 0.14]);
             tally.check("and the ring glows, still", glow().opacity, 1);
             BluetoothService.discovering = false;
         }, () => {
