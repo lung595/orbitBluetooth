@@ -28,6 +28,20 @@ function globals(mode, t) {
                 "02:00:00:00:10:06": [[t - 34 * m, 38], [t - 24 * m, 43], [t - 14 * m, 48], [t - 4 * m, 53], [t - 1 * m, 54]],
                 "98:7A:14:22:C1:0E": [[t - 95 * m, 81], [t - 60 * m, 77], [t - 20 * m, 73], [t - 5 * m, 72]]
             },
+            // What the daemon learned of the controller's past discharges: its card
+            // reads "Empty around" from them (OrbitDaemonData.learnedLifeFor)
+            "batteryHistory": {
+                "98:7A:14:22:C1:0E": {
+                    "name": "Xbox Wireless Controller",
+                    "hours": 31.5,
+                    "usable": 3,
+                    "week": [
+                        { "start": t - 70 * 60 * m, "end": t - 52 * 60 * m, "from": 100, "to": 43 },
+                        { "start": t - 40 * 60 * m, "end": t - 31 * 60 * m, "from": 98, "to": 70 },
+                        { "start": t - 95 * m, "end": t - 5 * m, "from": 81, "to": 72 }
+                    ]
+                }
+            },
             "power": {},
             "anc": {
                 // The demo headset
