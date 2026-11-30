@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import "../common"
 import "ScanWave.js" as ScanWave
+import "ScanPing.js" as ScanPing
 
 // The scene's own state, as the base type of OrbitScene: what the host sets,
 // the geometry the size gives, the clocks, the black hole's state and the
@@ -100,7 +101,9 @@ Item {
         // widget nobody points at would ring each wave again
         if (born > scanPingAt && (!freezeWhenIdle || interacting)) {
             scanPingAt = born;
-            sounds.play("ping");
+            // Another view awake at the same time may have rung this wave
+            if (ScanPing.due(Date.now()))
+                sounds.play("ping");
         }
     }
     Component.onCompleted: if (discovering)
