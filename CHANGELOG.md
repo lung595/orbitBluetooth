@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+## 3.0.0 - 2026-11-30
+
 ### Added
 
 - **A living sky.** The biggest stars twinkle, the nebulae breathe and drift over a minute or more, a nearer plane of stars drifts slowly and leans twice as far when you drag a device, and with *Shooting stars* on a satellite crosses now and then (`Sky.js`, `Starfield.qml`; test: `tests/sky.test.js`).
