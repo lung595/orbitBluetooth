@@ -83,11 +83,11 @@ Item {
                 offer._pick(offer._last, s.prefs.offerMemory, offer.today());
         });
     }
-    // Only when it changed: a write rewrites DMS's settings and reloads every surface
+    // Only when it changed: each write rewrites DMS's plugin state file
     function _remember(memory, day) {
         const prefs = offer.scene.prefs;
         if (JSON.stringify(memory) !== JSON.stringify(Offers.clean(prefs.offerMemory, day)))
-            prefs.set("offerMemory", memory);
+            prefs.setOfferMemory(memory);
     }
     // The × of the card: not again for a week, then a month
     function dismiss() {

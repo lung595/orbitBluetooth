@@ -75,7 +75,7 @@ Item {
         return find(b, i => i.fresh !== undefined && i.flying !== undefined).fresh;
     }
     function entry(address) {
-        return (PluginService.saved.offerMemory || {})[Offers.tag(address)];
+        return (PluginService.state.offerMemory || {})[Offers.tag(address)];
     }
     // Whether a wave or an echo still shows, and the last wave born (-1: none yet)
     function waves() {

@@ -26,7 +26,7 @@ QtObject {
     // The settings that hold a map change only when their content does: a
     // fresh object on every save (a volume level, a hidden device) would
     // wake every view bound to any of them (P137)
-    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits", "offerMemory", "favouriteDevices"]
+    readonly property var _maps: ["glyphOverrides", "hiddenDevices", "pcLevels", "togetherHabits", "favouriteDevices"]
     function _load() {
         _data = SettingsData.getPluginSettingsForPlugin(pluginId) || ({});
         for (const key of _maps) {
@@ -38,6 +38,7 @@ QtObject {
     Component.onCompleted: {
         _load();
         _loadTips();
+        _loadOffers();
     }
 
     readonly property bool showUnnamed: _get("showUnnamed", false)
@@ -50,8 +51,24 @@ QtObject {
     // Offer to connect a new unpaired device found while scanning
     readonly property bool offerNew: _get("offerNew", true)
     // What the offer remembers (Offers.js): hashed address -> days seen,
-    // closes, quiet until. Not "ignoredDevices", a retired key of 1.x
+    // closes, quiet until. Not "ignoredDevices", a retired key of 1.x. In
+    // DMS's plugin state file, as tipsSeen: a scan writes it with no user
+    // action, and a settings write would reload every surface mid-scan.
+    // shortcut: a 2.x copy stays in the settings, read only until the state
+    // has one, drop it with the savePluginData fallback
     property var offerMemory: ({})
+    function _loadOffers() {
+        const next = (_stateApi ? PluginService.loadPluginState(pluginId, "offerMemory", null) : null) ?? _get("offerMemory", ({}));
+        if (JSON.stringify(next) !== JSON.stringify(offerMemory))
+            offerMemory = next;
+    }
+    function setOfferMemory(memory) {
+        offerMemory = memory;
+        if (_stateApi)
+            PluginService.savePluginState(pluginId, "offerMemory", memory);
+        else
+            set("offerMemory", memory);
+    }
     // Settings of features removed after 1.15: the pairing sheet under the
     // bar (and the addresses refused with "Don't offer again"), Orbit OSD,
     // the old way the volume keys were taken, the launcher's words, and the
@@ -225,6 +242,7 @@ QtObject {
         function onPluginDataChanged(changedId) {
             if (changedId === root.pluginId) {
                 root._load();
+                root._loadOffers();
                 if (!root._stateApi)
                     root._loadTips();
             }
@@ -235,8 +253,10 @@ QtObject {
         target: PluginService
         ignoreUnknownSignals: true
         function onPluginStateChanged(changedId) {
-            if (changedId === root.pluginId)
+            if (changedId === root.pluginId) {
                 root._loadTips();
+                root._loadOffers();
+            }
         }
     }
 }

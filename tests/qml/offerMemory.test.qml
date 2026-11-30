@@ -64,7 +64,7 @@ Item {
         scene.refresh();
     }
     function entry(address) {
-        return (PluginService.saved.offerMemory || {})[Offers.tag(address)];
+        return (PluginService.state.offerMemory || {})[Offers.tag(address)];
     }
     function body(address) {
         return scene.world.bodyList().find(b => b.address === address);
