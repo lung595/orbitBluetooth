@@ -4,6 +4,7 @@ import qs.Services
 import qs.Widgets
 // Not "as Text": that would hide the Text type and its enums
 import "../common/Text.js" as Clean
+import "../battery/BatterySessions.js" as Sessions
 
 // The last 7 days of each device's discharges, as the daemon publishes them
 // ("batteryHistory", BatteryWatch): one small chart per device, a line from
@@ -135,26 +136,25 @@ Column {
                     ctx.fillStyle = Qt.rgba(ink.r, ink.g, ink.b, 0.7);
                     ctx.strokeStyle = Qt.rgba(ink.r, ink.g, ink.b, 0.15);
                     ctx.lineWidth = 1;
-                    const midnight = new Date(now);
-                    midnight.setHours(0, 0, 0, 0);
-                    for (let m = midnight.getTime(); m > t0 - row.day; m -= row.day) {
+                    const days = Sessions.midnights(now, t0);
+                    days.forEach((m, k) => {
                         if (m > t0) {
                             ctx.beginPath();
                             ctx.moveTo(Math.round(X(m)) + 0.5, 0);
                             ctx.lineTo(Math.round(X(m)) + 0.5, h);
                             ctx.stroke();
                         }
-                        const mid = (X(Math.max(t0, m)) + X(Math.min(now, m + row.day))) / 2;
-                        if (X(Math.min(now, m + row.day)) - X(Math.max(t0, m)) > 12)
-                            ctx.fillText(Qt.locale().dayName(new Date(m).getDay(), Locale.NarrowFormat), mid, height - 2);
-                    }
+                        const a = X(Math.max(t0, m)), b = X(k ? days[k - 1] : now);
+                        if (b - a > 12)
+                            ctx.fillText(Qt.locale().dayName(new Date(m).getDay(), Locale.NarrowFormat), (a + b) / 2, height - 2);
+                    });
                     ctx.beginPath();
                     ctx.moveTo(0, h + 0.5);
                     ctx.lineTo(width, h + 0.5);
                     ctx.stroke();
 
                     // Each discharge: its line, and a soft fill down to the axis
-                    for (const s of device.entry.week || []) {
+                    for (const s of (device.entry.week || []).map(w => Sessions.clip(w, t0)).filter(w => w)) {
                         const x0 = X(s.start), x1 = Math.max(x0 + 1, X(s.end));
                         ctx.beginPath();
                         ctx.moveTo(x0, h);

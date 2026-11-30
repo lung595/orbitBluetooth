@@ -148,4 +148,21 @@ const partly = S.parse(JSON.stringify({ v: 1, salt: "c".repeat(32), devices: { [
 eq("bad rows and devices are dropped, good ones kept", [Object.keys(partly.devices), partly.devices[key].sessions], [[key], [[1, 2, 90, 80]]]);
 eq("parse keeps the salt", partly.salt, "c".repeat(32));
 
+// The settings chart's days: calendar midnights, also across a clock change
+// (the last Sunday of March in most of Europe: run with TZ=Europe/Paris to
+// see the 23 h day; in a zone without one the checks hold all the same)
+const noon = new Date(2026, 2, 31, 12, 0, 0).getTime(), weekAgo = noon - S.WEEK_MS;
+const days = S.midnights(noon, weekAgo);
+eq("a week of columns: 7 midnights after t0 and the one before", days.length, 8);
+eq("each at local midnight", days.map(m => new Date(m).getHours() + ":" + new Date(m).getMinutes()), Array(8).fill("0:0"));
+eq("one calendar day apart, Tuesday back to Tuesday", days.map(m => new Date(m).getDay()), [2, 1, 0, 6, 5, 4, 3, 2]);
+eq("the last one at or before t0, the one after it past t0", [days[7] <= weekAgo, days[6] > weekAgo], [true, true]);
+eq("now at midnight: that day has a column of its own", S.midnights(days[1], days[1] - S.WEEK_MS)[0], days[1]);
+
+// The chart draws a published week from its own now
+const t0 = T0 - S.WEEK_MS;
+eq("a session ended before t0 is not drawn", S.clip({ start: t0 - 3 * H, end: t0 - H, from: 90, to: 70 }, t0), null);
+eq("one inside the window is drawn as it is", S.clip({ start: t0 + H, end: t0 + 2 * H, from: 90, to: 70 }, t0), { start: t0 + H, end: t0 + 2 * H, from: 90, to: 70 });
+eq("one across t0 starts there, at its level then", S.clip({ start: t0 - H, end: t0 + 3 * H, from: 100, to: 60 }, t0), { start: t0, end: t0 + 3 * H, from: 90, to: 60 });
+
 done();

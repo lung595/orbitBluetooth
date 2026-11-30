@@ -123,6 +123,37 @@ function summary(sessions, now) {
     };
 }
 
+// The chart's day columns from t0 to now (ms), newest first: the local
+// midnight each one starts at, the last one at or before t0. Calendar days,
+// not 24 h steps: the days around a clock change last 23 or 25 h.
+function midnights(now, t0) {
+    var out = [];
+    for (var k = 0; ; k++) {
+        var d = new Date(now);
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - k);
+        out.push(d.getTime());
+        if (d.getTime() <= t0)
+            return out;
+    }
+}
+
+// A discharge as the chart draws it from t0 on: null once it ended before
+// t0 (the published week is as old as the daemon's last publish), cut at t0
+// with the level on its line there when it began before.
+function clip(s, t0) {
+    if (s.end < t0)
+        return null;
+    if (s.start >= t0)
+        return s;
+    return {
+        start: t0,
+        end: s.end,
+        from: s.from + (s.to - s.from) * (t0 - s.start) / (s.end - s.start),
+        to: s.to
+    };
+}
+
 // ---- Low battery ---------------------------------------------------------
 
 // Percent above the threshold at which a discharge counts as over
