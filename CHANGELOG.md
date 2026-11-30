@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+## 3.0.1 - 2026-11-30
+
 ### Changed
 
 - **A quieter scan sphere.** The bubble that leaves the core while scanning is drawn at half its former opacity (and the still sphere of *Reduce motion* too), so it stays a hint behind the devices (`ScanWave.alpha`, `ScanBubble.qml`).
