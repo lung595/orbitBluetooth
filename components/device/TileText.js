@@ -11,19 +11,6 @@ var WATCH_UNDER = 240;      // px: a desktop widget whose smaller side is under 
 // The word the tile gives a noise-control mode; off says nothing
 var ANC_WORDS = { "nc": "ANC", "ambient": "Ambient", "adaptive": "Adaptive" };
 
-// A Material Symbols name for each glyph kind (Catalog.resolve), for the tile
-var ICONS = {
-    headphones: "headphones", headphonesSlim: "headphones", headphonesPremium: "headphones",
-    headset: "headset_mic",
-    earbudsStem: "earbuds", earbudsRound: "earbuds", earbudsCase: "earbuds",
-    speaker: "speaker", speakerTall: "speaker", soundbar: "speaker",
-    mouse: "mouse", mouseErgo: "mouse", mouseGaming: "mouse", trackpad: "trackpad_input",
-    keyboard: "keyboard", gamepad: "sports_esports", pen: "stylus",
-    watch: "watch", watchRound: "watch", glasses: "eyeglasses", vr: "view_in_ar",
-    tablet: "tablet", phone: "smartphone", laptop: "laptop", desktop: "desktop_windows",
-    tv: "tv", car: "directions_car"
-};
-
 // A device's battery in %, or -1: BlueZ's own, else UPower's reading that the
 // daemon publishes (`power`, by address)
 // shortcut: a headset that reports its level only over its noise-control
@@ -75,10 +62,10 @@ function subtitle(available, enabled, devices, overrides, globals, ancOn) {
     return parts.join(" · ");
 }
 
-// The tile's icon while Bluetooth is on: what the first device is, else the plain rune
-function icon(devices, overrides) {
-    const d = top(devices, overrides);
-    return d ? ICONS[Catalog.resolve(d, overrides)] || "bluetooth_connected" : "bluetooth";
+// The tile's icon: always the Bluetooth rune, never the device's kind, so it
+// is not mistaken for DMS's audio output tile, which shows the headphones too
+function icon(enabled, devices) {
+    return !enabled ? "bluetooth_disabled" : (devices || []).length ? "bluetooth_connected" : "bluetooth";
 }
 
 // The desktop widget shows its watch face, not the orbit

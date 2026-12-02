@@ -23,10 +23,8 @@ eq("noise control off, ambient, adaptive", ["off", "ambient", "adaptive"].map(m 
 eq("no mode word with noise control turned off in the settings, or before the headset told", [T.subtitle(true, true, [sony], {}, nc, false), T.subtitle(true, true, [sony], {}, { "anc": { "AA:01": { "error": "x" } } }, true)], ["WH-1000XM6 · 72%", "WH-1000XM6 · 72%"]);
 eq("a renamed device shows its new name", T.subtitle(true, true, [dev("AA:01", "My cans", { "deviceName": "WH-1000XM6", "icon": "audio-headphones" })], {}, {}, true), "My cans");
 
-eq("icon by kind", [[sony], [mouse], [pad], [dev("AA:05", "Galaxy Buds2 Pro", { "icon": "audio-headset" })], [dev("AA:06", "Pixel 8", { "icon": "phone" })]].map(l => T.icon(l, {})), ["headphones", "mouse", "sports_esports", "earbuds", "smartphone"]);
-eq("icon: the audio device leads, a glyph override counts, an unknown kind falls back", [T.icon([mouse, sony], {}), T.icon([mouse], { "AA:02": "keyboard" }), T.icon([dev("AA:07", "Thing")], {})], ["headphones", "keyboard", "bluetooth_connected"]);
-eq("icon: nothing connected is the plain rune", T.icon([], {}), "bluetooth");
-eq("every kind the catalog draws has an icon", Object.keys(load("DeviceCatalog.js").families).concat(["pen", "watch", "watchRound", "glasses", "vr", "tablet", "tv", "car"]).filter(k => !T.ICONS[k]), []);
+eq("icon: the Bluetooth rune whatever is connected", [T.icon(true, [sony]), T.icon(true, [mouse, pad])], ["bluetooth_connected", "bluetooth_connected"]);
+eq("icon: on with nothing connected, then off", [T.icon(true, []), T.icon(false, [sony])], ["bluetooth", "bluetooth_disabled"]);
 
 eq("lowest battery: BlueZ or UPower, unknown ones skipped, -1 when none", [T.lowest([sony, mouse, pad], {}), T.lowest([sony, pad], { "AA:03": { "percentage": 9 } }), T.lowest([pad], {}), T.lowest([], {})], [40, 9, -1, -1]);
 
