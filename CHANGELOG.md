@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+## 3.0.2 - 2026-12-02
+
+### Changed
+
+- **The Control Center tile always shows the Bluetooth rune.** It used to show the connected device's kind, so with headphones on it looked just like DMS's audio output tile next to it. Now it shows `bluetooth_connected` while a device is connected, `bluetooth` when none is and `bluetooth_disabled` when Bluetooth is off. The name, battery and noise-control mode stay in the tile's line (`TileText.icon`).
+- **The battery gauge's streaks only show while charging.** At rest they stood still beside the bar and read as a frozen animation; now the bar stands alone, and the streaks appear and flow only when the device charges (`BatteryCard.qml`).
+
+### Fixed
+
+- **The Bluetooth ring's dial no longer shows through a card.** Opening a card while the pointer was on the ring left its detents, knob and ON / OFF labels drawn under the translucent card. The dial now needs the knob enabled, which no card allows (`RingKnob.qml`).
+
 ## 3.0.1 - 2026-11-30
 
 ### Changed

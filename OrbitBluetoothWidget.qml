@@ -42,7 +42,7 @@ PluginComponent {
     // --- Control Center -------------------------------------------------------
     // Off keeps the plain rune, as DMS's own Bluetooth tile does: the struck-out
     // one read as broken, and the tile's unfilled look already says off
-    ccWidgetIcon: !BluetoothService.enabled ? "bluetooth" : TileText.icon(connectedDevices, overrides)
+    ccWidgetIcon: TileText.icon(BluetoothService.enabled, connectedDevices)
     ccWidgetPrimaryText: "OrbitBluetooth"
     ccWidgetSecondaryText: TileText.subtitle(BluetoothService.available, BluetoothService.enabled, connectedDevices, overrides, globals, pluginData.ancEnabled ?? true)
     ccWidgetIsActive: BluetoothService.enabled
