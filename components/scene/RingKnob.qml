@@ -171,10 +171,12 @@ Item {
     }
 
     // The dial: detents, the knob's mark and ON / OFF, only while it is in
-    // hand or the pointer is on the ring. Static geometry, no clock
+    // hand or the pointer is on the ring. Static geometry, no clock.
+    // Hover counts only while the knob is enabled: a card opened over the ring
+    // disables it with the hover still set, and the dial showed through the card
     Loader {
         anchors.fill: parent
-        active: knob.hovered || knob.turning
+        active: (knob.hovered && knob.enabled) || knob.turning
         sourceComponent: Item {
             id: dial
             readonly property color armedTone: knob.scene.btOn ? knob.scene.night.error : knob.scene.night.primary
