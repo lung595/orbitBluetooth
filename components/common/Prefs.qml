@@ -77,6 +77,10 @@ QtObject {
     readonly property var retiredKeys: ["offerPopup", "offerScan", "offerEvery", "offerMinBattery", "ignoredDevices", "popupMode", "popupSize", "popupScreens", "keysOffered", "keysGivenBack", "launcherWords", "scanSeconds"]
     readonly property bool retiredSettings: retiredKeys.some(k => _data[k] !== undefined && _data[k] !== null)
     readonly property bool autoScan: _get("autoScan", true)
+    // Power the adapter off after this many minutes with nothing connected
+    // (AutoOff, in the daemon); on by default to save a laptop's battery
+    readonly property bool autoOff: _get("autoOff", true)
+    readonly property int autoOffMinutes: Math.min(60, Math.max(1, Math.round(Number(_get("autoOffMinutes", 5)) || 5)))
     // Hover × on connected devices; off by default (drag away or right-click instead)
     readonly property bool quickDisconnect: _get("quickDisconnect", false)
     readonly property bool sounds: _get("sounds", false)

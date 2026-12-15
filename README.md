@@ -171,6 +171,7 @@ In the **Control Center**, the tile icon turns Bluetooth on or off and the arrow
 | | Engine: *On demand* or *Always connected* ⚡ | On demand |
 | Battery | Low battery warning: Off, 10, 15, 20 or 30 % (a silent notification, once per discharge, [more](docs/GUIDE.md#notifications)) | 15 % |
 | | Connection popups (silent) | On |
+| | Turn Bluetooth off when unused (nothing connected; a scan or a pairing holds it back; never turned back on by Orbit) / after | On / 5 min (1 to 60) |
 | | Battery history: the last 7 days of each device ([more](docs/GUIDE.md#battery-history)) | — |
 | Volume | Separate PC volume (the device's level and this PC's, [more](docs/GUIDE.md#separate-pc-volume)) | On |
 | | Steps: *Smart* or *Fixed* ([more](docs/GUIDE.md#smart-volume-steps)) / Speed-up / Step | Smart / Balanced / 5 % |

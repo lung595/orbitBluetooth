@@ -85,6 +85,8 @@ var ENTRIES = [
     // --- battery ----------------------------------------------------------------
     _entry("lowBattery", "battery", "Low battery warning", "A notification when a device drops to this level, once per discharge", ["notification", "notify", "alert", "warning", "low", "percent", "threshold", "popup"]),
     _entry("notifyConnections", "battery", "Connection popups", "A silent notification when a device connects or disconnects", ["notification", "notify", "popup", "toast", "connected", "disconnected", "alert", "message"]),
+    _entry("autoOff", "battery", "Turn Bluetooth off when unused", "Saves battery when nothing has been connected for a while; never turns it back on", ["power", "save", "saving", "idle", "auto", "sleep", "timeout", "radio", "adapter", "disable"]),
+    _entry("autoOffMinutes", "battery", "Turn off after", "Minutes with nothing connected; a scan or a pairing holds it back", ["delay", "minutes", "timer", "idle", "timeout", "power"]),
     _entry("batteryHistory", "battery", "Battery history", "The last 7 days of each device's discharges, kept on this computer only", ["history", "chart", "graph", "battery life", "week", "hours", "estimate", "discharge", "drain"]),
 
     // --- volume -----------------------------------------------------------------

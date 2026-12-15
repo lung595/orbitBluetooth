@@ -84,7 +84,9 @@ var SETTINGS = {
     "togetherFineDelay": "int",
     "volumeStep": "int",
     "lowBattery": ["off", "10", "15", "20", "30"],
-    "notifyConnections": "bool"
+    "notifyConnections": "bool",
+    "autoOff": "bool",
+    "autoOffMinutes": "int"
 };
 
 // What the plugin reports about itself at the moment of the report (counts of
