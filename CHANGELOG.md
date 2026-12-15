@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+### Added
+
+- **Bluetooth turns itself off when unused.** With Bluetooth on and no device connected for 5 minutes (1 to 60, *Settings → Battery*), Orbit powers the adapter off to save a laptop's battery. A scan, a pairing or a connection in progress holds the countdown back, turning Bluetooth on again starts a fresh one, and Orbit never turns it back on itself. Event-driven, one timer while idle, no poll (`AutoOff.qml`; test: `tests/qml/autoOff.test.qml`).
+
 ## 3.0.2 - 2026-12-02
 
 ### Changed

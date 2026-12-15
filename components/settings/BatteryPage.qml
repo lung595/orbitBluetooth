@@ -2,8 +2,9 @@ import QtQuick
 import qs.Modules.Plugins
 
 // Battery life and Orbit's notifications: the low-battery warning, the
-// connection popups and the last 7 days of discharges. Nothing here costs
-// battery: the daemon only reacts to the levels BlueZ and UPower report.
+// connection popups, the last 7 days of discharges and turning Bluetooth off
+// when unused. Nothing here costs battery: the daemon only reacts to the
+// levels and states BlueZ and UPower report.
 CategoryPage {
     id: page
     category: "battery"
@@ -44,6 +45,25 @@ CategoryPage {
         label: page.label("notifyConnections")
         description: page.help("notifyConnections")
         defaultValue: true
+    }
+
+    ToggleSetting {
+        settingKey: "autoOff"
+        visible: page.shown("autoOff")
+        label: page.label("autoOff")
+        description: page.help("autoOff")
+        defaultValue: true
+    }
+
+    SliderSetting {
+        settingKey: "autoOffMinutes"
+        visible: page.shown("autoOffMinutes")
+        label: page.label("autoOffMinutes")
+        description: page.help("autoOffMinutes")
+        defaultValue: 5
+        minimum: 1
+        maximum: 60
+        unit: " min"
     }
 
     BatteryWeek {

@@ -102,6 +102,12 @@ Item {
         favourites: prefs.favouriteDevices
     }
 
+    // Bluetooth turns itself off when nothing has been connected for a while
+    AutoOff {
+        active: prefs.autoOff
+        minutes: prefs.autoOffMinutes
+    }
+
     // What the user listens to together, kept for the ghost group (D299)
     HabitLog {
         session: audioRoute.together
